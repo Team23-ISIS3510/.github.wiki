@@ -1,17 +1,17 @@
 # MS2 Delivery
 
-### Selected problems as a team
+## Selected problems as a team
 
-### Interview Structure 
+## Interview Structure 
 
-### Interviews Evidence per team member
+## Interviews Evidence per team member
 
-### Interview Summary
+## Interview Summary
 
-### Situations per interview
+## Situations per interview
 
-### Journey Maps
+## Journey Maps
 
-### Solutions and Brainstorming
+## Solutions and Brainstorming
 
-### Prototype
+## Prototype
