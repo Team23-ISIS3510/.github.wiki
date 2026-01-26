@@ -12,6 +12,7 @@ Team:
 # Deliveries
 
 ### Sprint 1 
+[MS2: Design thinking process practic](https://github.com/Team23-ISIS3510/.github/wiki/MS2)
 
 ### Sprint 2
 
