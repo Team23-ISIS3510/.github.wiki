@@ -2,8 +2,11 @@
 
 Team: 
 > Daniel Camilo Quimbay Velasquez d.quimbay@uniandes.edu.co
+
 > Nikol Katherine Rodriguez Ortiz nk.rodriguez@uniandes.edu.co
+
 > Catherine Paola Jimenez Jaque p.jimenezj@uniandes.edu.co
+
 > Maria Lucia Benavides Domínguez m.benavidesd@uniandes.edu.co
 
 # Deliveries
