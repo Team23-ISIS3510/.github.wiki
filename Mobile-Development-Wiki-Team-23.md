@@ -1,0 +1,17 @@
+# Mobile Development Wiki Team 23
+
+Team: 
+> Daniel Camilo Quimbay Velasquez d.quimbay@uniandes.edu.co
+> Nikol Katherine Rodriguez Ortiz nk.rodriguez@uniandes.edu.co
+> Catherine Paola Jimenez Jaque p.jimenezj@uniandes.edu.co
+> Maria Lucia Benavides Domínguez m.benavidesd@uniandes.edu.co
+
+# Deliveries
+
+### Sprint 1 
+
+### Sprint 2
+
+### Sprint 3
+
+### Sprint 4
