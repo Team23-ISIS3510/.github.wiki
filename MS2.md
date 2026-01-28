@@ -49,11 +49,11 @@
     * *Purpose: To capture emotional data (pains)*
 
 **Phase 4: Concept Validation (Confrontational Curiosity)**
-* **[All - Hypothesis] If an app showed a list of tutors and a real-time calendar, how would that change the way you coordinate these sessions?**
+* **If an app showed a list of tutors and a real-time calendar, how would that change the way you coordinate these sessions?**
     * *Purpose: To validate if the proposed features solve the "Trust" and "Scheduling" problems.*
-* **[All - Hypothesis] How would you feel about paying a small service fee to ensure the session is confirmed and the payment is secure?**
+* **How would you feel about paying a small service fee to ensure the session is confirmed and the payment is secure?**
     * *Purpose: To test the willingness to pay and the commission-based business model.*
-* **[All] What is the one feature this app must have for you to actually download it?**
+* **What is the one feature this app must have for you to actually download it?**
     * *Purpose: To identify the most important feature and prioritize the MVP.*
 
 ---
