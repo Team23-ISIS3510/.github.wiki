@@ -20,7 +20,6 @@
 ## 2. Interview Structure
 
 ### **Problem 1: Tutoring Appointment**
-### 2. Interview Structure
 
 **Phase 1: Introduction & Profile**
 * **Protocol:** Present the team, explain the project, and request permission to record audio.
