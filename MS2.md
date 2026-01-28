@@ -33,6 +33,8 @@
 **Phase 2: Understanding the Problem (General Curiosity)**
 * **[Student Side] Think of the last time you felt "stuck" in a class. Walk me through the exact steps you took to find help.**
     * *Purpose: To map the current "What" and "How" for the Student Journey Map.*
+* **[Tutor Side] How do you get contacted to help someone?**
+    * *Purpose: To identify the Tutor's main channels.*
 * **[Tutor Side] When someone asks you for help, how do you decide if you have time for them and how do you organize the meeting?**
     * *Purpose: To identify the Tutor's workflow and current decision-making friction.*
 * **[Student Side] How did you find the person to help you, and how did you manage to agree on a specific time and place?**
