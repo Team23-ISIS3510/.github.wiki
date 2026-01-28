@@ -5,12 +5,14 @@
 
 ## 1. Selected Problems as a Team
 
-- **Problem 1:**  
+- **Problem 1: Tutoring Appointment** Students lack a centralized, reliable way to coordinate peer tutoring, leading to wasted time and academic frustration. Meanwhile, high-performing students have no formal platform to efficiently manage their availability and monetize their knowledge.
 - **Problem 2:**  
 - **Problem 3:** 
 - **Problem 4:** 
 
 ### Why These Problems?
+
+- **Problem 1: Tutoring Appointment** It has a high frequency of occurrence in our daily university environment so we can solve a real pain point with a simple digital coordination tool.
 
 
 ---
