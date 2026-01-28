@@ -20,45 +20,42 @@
 ## 2. Interview Structure
 
 ### **Problem 1: Tutoring Appointment**
+### 2. Interview Structure
 
-#### Phase 1: Introduction & Profile 
+**Phase 1: Introduction & Profile**
+* **Protocol:** Present the team, explain the project, and request permission to record audio.
+* **[All] What is your major and current semester?**
+    * *Purpose: To establish the interviewee profile for the "Who" analysis.*
+* **[All - Filter Question] In your experience at university, do you usually seek academic help, offer help to others as a tutor, or have you done both?**
+    * *Purpose: To determine which user journey (Student, Tutor, or both) to explore.*
+* **[All] On a scale of 1–10, how stressed do you feel about your academic performance this semester?**
+    * *Purpose: To gauge the intensity of the problem and the user's emotional state.*
 
-Present the interviewer and **request permission to record audio**.
+**Phase 2: Understanding the Problem (General Curiosity)**
+* **[Student Side] Think of the last time you felt "stuck" in a class. Walk me through the exact steps you took to find help.**
+    * *Purpose: To map the current "What" and "How" for the Student Journey Map.*
+* **[Tutor Side] When someone asks you for help, how do you decide if you have time for them and how do you organize the meeting?**
+    * *Purpose: To identify the Tutor's workflow and current decision-making friction.*
+* **[Student Side] How did you find the person to help you, and how did you manage to agree on a specific time and place?**
+    * *Purpose: To identify existing touchpoints (WhatsApp, friends) and coordination pain points.*
+* **[All] Once the session was agreed upon (or completed), how was the payment or "thank you" handled afterward?**
+    * *Purpose: To understand current transaction behaviors and friction regarding monetization.*
 
-* **Question (Closed):** What is your major and current semester?
-    * *Purpose: To establish the interviewee profile.*
-* **Question (Closed):** Have you ever acted as a tutor or sought help for a difficult course?
-    * *Purpose: To determine if the user is a "Provider" or "Consumer" of the service.*
-* **Question (Open):** On a scale of 1–10, how stressed do you feel about your academic performance this semester?
-    * *Purpose: To understand the intensity of the problem.*
+**Phase 3: Deep Dive (Focused Curiosity)**
+* **[All] What is the most frustrating part about the current way tutoring is organized at this university?**
+    * *Purpose: To pinpoint the core "Why" and the biggest obstacle in the current system.*
+* **[All] How do you feel during the "waiting period" between the request and the actual confirmation of the session?**
+    * *Purpose: To capture emotional data (pains) for the Journey Map.*
+* **[All - Checking Question] "So, if I understood correctly, the hardest part for you is [mention a specific pain they said], am I correct?"**
+    * *Purpose: To confirm or correct your understanding and avoid misunderstandings.*
 
-#### Phase 2: Understanding the Problem (General Curiosity)
-
-* **Question (Open):** Think of the last time you felt "stuck" in a class. **Walk me through** the exact steps you took to find help.
-    * *Purpose: To map the current user journey from start to finish.*
-* **Question (Open):** How did you find the person to help you, and how did you both agree on a time and place?
-    * *Purpose: To identify current touchpoints (WhatsApp, friends) and scheduling friction.*
-* **Question (Open):** How was the payment or "thank you" handled after the session?
-    * *Purpose: To understand the current transaction process.*
-
-#### Phase 3: Deep Dive (Focused Curiosity)
-
-* **Question (Probing):** What is the most frustrating part about the current way tutoring is organized at this university?
-    * *Purpose: To pinpoint the core friction in the current system.*
-* **Question (Probing):** How do you feel during the "waiting period" between asking for help and actually getting a response?
-    * *Purpose: To capture emotional data for the Journey Map.*
-* **Question (Checking):** "So, if I understood correctly, the hardest part isn't the session itself, but the coordination beforehand. Am I correct?"
-    * *Purpose: To confirm or correct your understanding (per Slide 25).*
-
-#### Phase 4: Concept Validation (Confrontational Curiosity)
-
-* **Question (Hypothesis/Probing):** If an app showed you a tutor’s verified grade and their real-time calendar, how would that change your habits?
-    * *Purpose: To validate the value of trust (grades) and efficiency (calendar).*
-* **Question (Hypothesis/Probing):** How would you feel about paying a small service fee if it meant the session was confirmed and the payment was secure?
-    * *Purpose: To test the commission-based monetization model.*
-* **Question (Open):** What is the one feature this app **must have** for you to actually download it?
-    * *Purpose: To identify the "Killer Feature" for the MVP.*
-
+**Phase 4: Concept Validation (Confrontational Curiosity)**
+* **[All - Hypothesis] If an app showed a tutor’s verified grade and a real-time calendar, how would that change the way you coordinate these sessions?**
+    * *Purpose: To validate if the proposed features solve the "Trust" and "Scheduling" problems.*
+* **[All - Hypothesis] How would you feel about paying a small service fee to ensure the session is confirmed and the payment is secure?**
+    * *Purpose: To test the willingness to pay and the commission-based business model.*
+* **[All] What is the one feature this app must have for you to actually download it?**
+    * *Purpose: To identify the "Killer Feature" and prioritize the MVP.*
 
 ---
 
