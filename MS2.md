@@ -60,11 +60,10 @@
 
 ## 3. Interview Evidence per Team Member
 
-### Team Member A
-Link: 
-- Key insights:
-  - Insight 1  
-  - Insight 2  
+### Camilo
+
+Complete audio: [SilvanaInterview.mp3](https://github.com/user-attachments/files/24950402/SilvanaInterview.mp3)
+Summary: 
 
 ### Team Member B
 Link: 
