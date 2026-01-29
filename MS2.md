@@ -58,49 +58,41 @@
 
 ---
 
-## 3. Interview Evidence per Team Member
+## 3. Interview Evidence and Summaries per Team Member
 
 ### Camilo
 
 - Complete audio: [CamiloInterview.mp3](https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/CamiloInterview.mp3)
 - Summary audio: [CamiloInterviewSummary]()
-Summary: 
 
-### Team Member B
-Link: 
-- Key insights:
-  - Insight 1  
-  - Insight 2  
+### MaLu
 
-### Team Member C
-Link: 
-- Key insights:
-  - Insight 1  
-  - Insight 2  
+- Complete audio: []()
+- Summary audio: []()
 
-### Team Member D
-Link: 
-- Key insights:
-  - Insight 1  
-  - Insight 2  
+
+### Niko
+
+- Complete audio: []()
+- Summary audio: []() 
+
+### MaLu
+
+- Complete audio: []()
+- Summary audio: []()
 
 ---
 
-## 4. Interview Summary
-
-
----
-
-## 5. Situations per Interview
+## 4. Situations per Interview
 
 ---
 
-## 6. Journey Maps
+## 5. Journey Maps
 ---
 
-## 7. Solutions and Brainstorming
+## 6. Solutions and Brainstorming
 
 ---
 
-## 8. Prototype
+## 7. Prototype
 
