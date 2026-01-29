@@ -62,7 +62,8 @@
 
 ### Camilo
 
-Complete audio: [SilvanaInterview.mp3](https://github.com/user-attachments/files/24950402/SilvanaInterview.mp3)
+- Complete audio: [CamiloInterview.mp3](https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/CamiloInterview.mp3)
+- Summary audio: [CamiloInterviewSummary]()
 Summary: 
 
 ### Team Member B
