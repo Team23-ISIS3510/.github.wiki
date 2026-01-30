@@ -283,6 +283,50 @@
 | **Why** | There is no clear reward, recognition, feedback, or economic incentive for sharing. The student also doubts the usefulness or quality of their projects and does not perceive them as valuable assets. |
 | **Who** | A student who uses repositories mainly for coursework compliance and does not maintain a professional portfolio or structured public project showcase. |
 
+### Nikol Katherin Rodríguez Ortiz
+
+#### Situation 1: Arriving Very Early to Secure a Parking Spot
+
+| Dimension | Description |
+| :--- | :--- |
+| **What** | Nicolás arrives at the university before 6:00 a.m. to secure a parking spot inside the campus. |
+| **How** | He behaves proactively but under constant pressure. He wakes up much earlier than desired and rushes his morning routine. Although this strategy is usually effective, it negatively impacts his comfort and daily rhythm. |
+| **Why** | Parking availability is extremely limited and unpredictable. Arriving early is the only reliable method he has found to avoid long queues or being denied entry, thereby reducing uncertainty. |
+| **Who** | Nicolás, a Civil Engineering student who commutes daily by car from Funza. He values efficiency but feels constrained by the inadequacies of the parking system. |
+
+---
+
+#### Situation 2: Waiting in Long Lines Without Information
+
+| Dimension | Description |
+| :--- | :--- |
+| **What** | Nicolás arrives after 6:00 a.m. and encounters a long queue of cars waiting to enter the parking lot. |
+| **How** | He feels frustrated and stressed. He constantly checks the time and experiences anxiety due to the unknown waiting duration and uncertainty about ultimately securing a spot. |
+| **Why** | There is no real-time information regarding parking availability or estimated wait times. This lack of transparency exacerbates stress and makes the entire process highly inefficient. |
+| **Who** | A student driver who depends entirely on securing parking to attend classes punctually and has no viable alternatives once caught in the queue. |
+
+---
+
+#### Situation 3: Academic Schedule Conditioned by Parking Availability
+
+| Dimension | Description |
+| :--- | :--- |
+| **What** | Nicolás opts for early-morning class schedules specifically to improve his chances of finding parking. |
+| **How** | He behaves resignedly, adapting his academic life to this constraint despite a personal dislike for early mornings. This generates chronic stress and long-term dissatisfaction. |
+| **Why** | Driving is the fastest and most practical commuting option from Funza, and he hasn't seriously considered alternatives. Parking availability thus becomes a critical factor dictating his schedule. |
+| **Who** | A student with a demanding academic load who prioritizes punctuality and practicality over personal comfort and preferred routines. |
+
+---
+
+#### Situation 4: Lack of Infrastructure for Electric Vehicles
+
+| Dimension | Description |
+| :--- | :--- |
+| **What** | Nicolás searches for parking spots suitable for his electric car, ideally those equipped with charging stations. |
+| **How** | He feels concerned and limited by the current infrastructure. The absence of charging stations and reservable spots increases his "range anxiety" and significantly reduces convenience. |
+| **Why** | Access to charging stations would make his commute more efficient and sustainable. The lack of such infrastructure feels like a missed opportunity for the university to support modern and eco-friendly transportation. |
+| **Who** | An electric vehicle owner who values sustainability and expects the university's infrastructure to align with contemporary transportation needs. |
+
 ### Paola Catherine Jimenez Jaque
 
 ### ***Interview 1 - Adrian Hermoso***
@@ -363,21 +407,7 @@
 | **Why** | Payment/contract is the highest-risk point; third-party validation + clear total cost/rules reduces uncertainty enough to commit.|
 | **Who** | Sergio + friend verifier; selected landlord; final room near CU.|
 
-<html>
-<body>
-<!--StartFragment--><h2 data-start="275" data-end="308">Nikol Katherin Rodríguez Ortiz</h2>
-<h3 data-start="310" data-end="371">Situation 1: Arriving Very Early to Secure a Parking Spot</h3>
-<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
-Dimension | Description
--- | --
-What | Nicolás arrives at the university before 6:00 a.m. to secure a parking spot inside the campus.
-How | He behaves proactively but under constant pressure. He wakes up much earlier than desired and rushes his morning routine. Although this strategy is usually effective, it negatively impacts his comfort and daily rhythm.
-Why | Parking availability is extremely limited and unpredictable. Arriving early is the only reliable method he has found to avoid long queues or being denied entry, thereby reducing uncertainty.
-Who | Nicolás, a Civil Engineering student who commutes daily by car from Funza. He values efficiency but feels constrained by the inadequacies of the parking system.
 
-</div></div><!--EndFragment-->
-</body>
-</html>
 
 ## 5. Journey Maps
 
