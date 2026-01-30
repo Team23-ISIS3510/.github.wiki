@@ -63,7 +63,7 @@
 ### Camilo
 
 - Complete audio: [CamiloInterview.mp3](https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/CamiloInterview.mp3)
-- Summary audio: [CamiloInterviewSummary]()
+- Summary audio: [CamiloInterviewSummary.mp3](https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/CamiloInterviewSummary.mp3)
 
 ### MaLu
 
