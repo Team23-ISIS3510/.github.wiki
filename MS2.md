@@ -182,14 +182,14 @@
 
 ### MaLu - App Repository
 
-- Complete audio: []()
-- Summary audio: []()
+- Complete audio: [NikolInterview.mp3](https://github.com/Team23-ISIS3510/.github/blob/main/entrevista_completa.mp3)
+- Summary audio: 
 
 
 ### Niko
 
-- Complete audio: 
-- Summary audio: []() 
+- Complete audio: [NikolInterview.mp3](https://github.com/Team23-ISIS3510/.github/blob/main/entrevista_completa.mp3)
+- Summary audio: [NikolInterviewSumary.mp3](https://github.com/Team23-ISIS3510/.github/blob/main/resumen_entrevista.mp3)
 
 ### Catherine Jaque - Student Housing Trust
 
@@ -294,7 +294,7 @@
 | **Why** | Parking availability is extremely limited and unpredictable. Arriving early is the only reliable method he has found to avoid long queues or being denied entry, thereby reducing uncertainty. |
 | **Who** | Nicolás, a Civil Engineering student who commutes daily by car from Funza. He values efficiency but feels constrained by the inadequacies of the parking system. |
 
----
+
 
 #### Situation 2: Waiting in Long Lines Without Information
 
@@ -305,7 +305,7 @@
 | **Why** | There is no real-time information regarding parking availability or estimated wait times. This lack of transparency exacerbates stress and makes the entire process highly inefficient. |
 | **Who** | A student driver who depends entirely on securing parking to attend classes punctually and has no viable alternatives once caught in the queue. |
 
----
+
 
 #### Situation 3: Academic Schedule Conditioned by Parking Availability
 
@@ -316,7 +316,7 @@
 | **Why** | Driving is the fastest and most practical commuting option from Funza, and he hasn't seriously considered alternatives. Parking availability thus becomes a critical factor dictating his schedule. |
 | **Who** | A student with a demanding academic load who prioritizes punctuality and practicality over personal comfort and preferred routines. |
 
----
+
 
 #### Situation 4: Lack of Infrastructure for Electric Vehicles
 
