@@ -122,6 +122,11 @@
 ---
 
 ## 5. Journey Maps
+
+### Tutoring appointments
+
+<img width="1920" height="1080" alt="Customer Journey Map Whiteboard" src="https://github.com/user-attachments/assets/813e7dbd-7327-447c-a724-5a8bfa5c6af2" />
+
 ---
 
 ## 6. Solutions and Brainstorming
