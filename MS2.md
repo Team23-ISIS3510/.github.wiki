@@ -59,9 +59,7 @@
 
 ### ***Problem 2: Project App Repository***
 
----
-
-## Phase 1: Introduction & Profile
+** Phase 1: Introduction & Profile
 
 **Protocol:**  
 Present the interviewer, explain the objective of the interview, and request permission to take notes or record.
@@ -72,9 +70,8 @@ Present the interviewer, explain the objective of the interview, and request per
 * **Follow-up (optional): What kind of project did you invest the most time or effort in?**  
   * *Purpose:* Identify projects with higher perceived value.
 
----
 
-## Phase 2: Understanding the Problem (General Curiosity)
+** Phase 2: Understanding the Problem (General Curiosity)
 
 * **What usually happens to your software projects once the course where they were created ends?**  
   * *Purpose:* Understand the typical lifecycle of academic projects and confirm abandonment behavior.
@@ -82,9 +79,7 @@ Present the interviewer, explain the objective of the interview, and request per
 * **Do you usually save these projects somewhere specific (GitHub, local storage, cloud)?**  
   * *Purpose:* Identify current preservation habits and tools.
 
----
-
-## Phase 3: Emotional & Motivational Context (Focused Curiosity)
+** Phase 3: Emotional & Motivational Context (Focused Curiosity)
 
 * **How do you feel about leaving those projects behind after investing significant time and effort into them?**  
   * *Purpose:* Explore emotional responses and pain points related to abandonment.
@@ -92,9 +87,7 @@ Present the interviewer, explain the objective of the interview, and request per
 * **Were there any projects you felt had more potential than others? Why?**  
   * *Purpose:* Detect emotional attachment and perceived long-term value.
 
----
-
-## Phase 4: Reuse & Continuity (Focused Curiosity)
+** Phase 4: Reuse & Continuity (Focused Curiosity)
 
 * **Have you ever wanted to continue, improve, or reuse a project after the semester ended? Why or why not?**  
   * *Purpose:* Validate motivation for project continuation and identify barriers.
@@ -102,9 +95,7 @@ Present the interviewer, explain the objective of the interview, and request per
 * **What usually prevents you from doing so?**  
   * *Purpose:* Surface constraints such as time, workload, or lack of incentives.
 
----
-
-## Phase 5: External Validation & Value (Focused Curiosity)
+** Phase 5: External Validation & Value (Focused Curiosity)
 
 * **Has anyone outside the course (students, professors, companies) ever shown interest in one of your projects?**  
   * *Purpose:* Identify external validation and real-world value.
@@ -112,9 +103,7 @@ Present the interviewer, explain the objective of the interview, and request per
 * **What happened after that interest was shown?**  
   * *Purpose:* Understand missed opportunities or friction points.
 
----
-
-## Phase 6: Discovery & Visibility Problem (General Curiosity)
+** Phase 6: Discovery & Visibility Problem (General Curiosity)
 
 * **Do you know of any platform or space where students can currently find or showcase past academic projects from the department?**  
   * *Purpose:* Confirm the absence or limitations of existing solutions.
@@ -122,9 +111,7 @@ Present the interviewer, explain the objective of the interview, and request per
 * **How easy do you think it is for students to discover useful past projects today?**  
   * *Purpose:* Evaluate discoverability and accessibility issues.
 
----
-
-## Phase 7: Barriers to Sharing (Focused Curiosity)
+** Phase 7: Barriers to Sharing (Focused Curiosity)
 
 * **What would stop you from sharing your past projects with other students or developers?**  
   * *Purpose:* Identify concerns, risks, or effort-related barriers.
@@ -132,9 +119,7 @@ Present the interviewer, explain the objective of the interview, and request per
 * **Would concerns like plagiarism or misuse affect your decision?**  
   * *Purpose:* Clarify trust and ownership issues.
 
----
-
-## Phase 8: Value Perception (Focused Curiosity)
+** Phase 8: Value Perception (Focused Curiosity)
 
 * **What value do you think old academic projects could have for future students or developers?**  
   * *Purpose:* Validate the perceived usefulness of a project repository.
@@ -142,9 +127,7 @@ Present the interviewer, explain the objective of the interview, and request per
 * **How do you think they would mainly be used?**  
   * *Purpose:* Understand expected use cases (learning, starting point, reference).
 
----
-
-## Phase 9: Incentives & Motivation (Confrontational Curiosity)
+** Phase 9: Incentives & Motivation (Confrontational Curiosity)
 
 * **What would motivate you to upload or maintain one of your past projects after finishing a course?**  
   * *Purpose:* Identify incentives such as recognition, feedback, income, or institutional support.
@@ -152,9 +135,7 @@ Present the interviewer, explain the objective of the interview, and request per
 * **Which of these would matter the most to you?**  
   * *Purpose:* Prioritize motivations.
 
----
-
-## Phase 10: Concept Validation (Confrontational Curiosity)
+** Phase 10: Concept Validation (Confrontational Curiosity)
 
 * **If there were a platform where students could upload, discover, and build upon past projects, how would that change your behavior?**  
   * *Purpose:* Validate the proposed solution’s relevance.
@@ -162,9 +143,7 @@ Present the interviewer, explain the objective of the interview, and request per
 * **What is one feature this platform must have for you to actually use it?**  
   * *Purpose:* Identify critical features for an MVP.
 
----
-
-## Phase 11: Wrap-up
+** Phase 11: Wrap-up
 
 * **Is there anything else about your projects or this problem that we didn’t talk about but you think is important?**  
   * *Purpose:* Capture unexpected insights and close the interview openly.
