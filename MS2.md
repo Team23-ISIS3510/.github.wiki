@@ -427,6 +427,32 @@
 
 ## 6. Solutions and Brainstorming
 
+### Nikol's Idea Selection and Analysis
+
+After conducting the brainstorming session with the team, from all the proposals presented, the ones that most caught my attention were the following:
+
+#### Selected Ideas:
+1. **Calendar-based scheduling for tutoring sessions**  
+   A feature that allows students to schedule tutoring sessions according to tutor availability, facilitating organization and avoiding coordination problems.
+
+2. **Ratings or reviews to build trust between students and tutors**  
+   A rating and review system that helps build trust between students and tutors based on previous experiences.
+
+3. **App with student profiles showing skills and passed courses**  
+   Student profiles that display their skills and passed courses, allowing for better identification of academic strengths and compatibility with tutors.
+
+#### Proposed Solution:
+After analyzing these ideas, I consider that the best solution is to create an application that integrates these functionalities. This way, a more comprehensive solution is proposed that combines:
+- Organization of tutoring sessions
+- Building trust among users
+- Visibility of students' academic capabilities
+
+#### Decision Rationale:
+This decision is based on:
+- The results obtained during the brainstorming session
+- The problems identified throughout the analysis process
+- The need for an integrated approach rather than isolated features
+
 ---
 
 ## 7. Prototype
