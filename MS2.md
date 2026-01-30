@@ -7,7 +7,7 @@
 
 - **Problem 1: Tutoring Appointment** Students lack a centralized, reliable way to coordinate peer tutoring, leading to wasted time and academic frustration. Meanwhile, high-performing students have no formal platform to efficiently manage their availability and monetize their knowledge.
 - **Problem 2: Proyect Repository App** Many student software projects are abandoned after each semester, causing valuable ideas and code to be lost. A centralized app could preserve these projects and allow others to reuse or further develop them. 
-- **Problem 3:** 
+- **Problem 3: University Parking Availability** Students who commute by car face long lines and high uncertainty due to the limited parking spaces on campus. The lack of real-time information about parking availability forces students to arrive excessively early, waste time waiting, and experience stress that negatively impacts their daily schedules.
 - **Problem 4:** 
 
 ### Why These Problems?
