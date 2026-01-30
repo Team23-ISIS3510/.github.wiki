@@ -83,11 +83,9 @@
 
 ---
 
-## 4. Situations per Interview
+## 4. Situations per Interview (What? How? Why? Who? Methodology)
 
 ### Camilo
-
-### 3. Interview Analysis (What? How? Why? Who? Methodology)
 
 #### Situation 1: The Initial Academic Crisis
 | Dimension | Description |
