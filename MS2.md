@@ -4,252 +4,183 @@
 ---
 
 ## 1. Selected Problems as a Team
+## Problem Statements
 
-- **Problem 1: Tutoring Appointment** Students lack a centralized, reliable way to coordinate peer tutoring, leading to wasted time and academic frustration. Meanwhile, high-performing students have no formal platform to efficiently manage their availability and monetize their knowledge.
-- **Problem 2: Proyect Repository App** Many student software projects are abandoned after each semester, causing valuable ideas and code to be lost. A centralized app could preserve these projects and allow others to reuse or further develop them. 
-- **Problem 3: University Parking Availability** Students who commute by car face long lines and high uncertainty due to the limited parking spaces on campus. The lack of real-time information about parking availability forces students to arrive excessively early, waste time waiting, and experience stress that negatively impacts their daily schedules.
-- **Problem 4:** 
-
-### Why These Problems?
-
-- **Problem 1: Tutoring Appointment** It has a high frequency of occurrence in our daily university environment so we can solve a real pain point with a simple digital coordination tool.
-- **Problem 2: Proyect Repository App** This problem has a lot of value within Software Engineering Students, I have seen so many project thrown away that have a lot of potential and a lot of hours of work dedicated. 
-- **Problem 3: University Parking Availability** This problem affects a large number of commuting students on a daily basis. The lack of parking availability and information generates stress, time loss, and schedule constraints, making it a relevant and impactful issue to address through a technological solution.
+| Problem ID | Title                  | Description | Why this problem? |
+|------------|------------------------|-------------|-----------|
+| Problem 1  | Tutoring Appointment   | Students lack a centralized and reliable system to coordinate peer tutoring sessions, which often leads to wasted time and academic frustration. High-performing students also lack a formal platform to manage their availability and share their expertise in a structured manner. | This issue occurs frequently in the university environment and represents a recurring coordination challenge. A simple digital tool could directly address a real and impactful pain point for both tutors and students. |
+| Problem 2  | Project Repository App | Many student software projects are abandoned at the end of each academic term, resulting in the loss of valuable ideas, codebases, and development effort. | Given the significant time and technical investment involved, preserving these projects would maximize their long-term value and enable reuse or continued development, particularly within Software Engineering programs. |
+| Problem 3  | Student Housing Trust     | Students searching for affordable housing near campus rely on informal channels (WhatsApp/Facebook), which increases scam risk and makes it hard to detect hidden issues (noise, maintenance, unclear rules). Landlords also face uncertainty about tenant reliability and property care. | Common, high-impact problem with real financial and safety consequences. A student-focused platform with verified identities (university email), verified listings, and structured reviews could reduce fraud and improve matching quality for both students and landlords. |
+| Problem 4  | TBD                    | To be defined. | To be defined. |
 
 
 ---
 
 ## 2. Interview Structure
 
-### **Problem 1: Tutoring Appointment**
+### ***Problem 1: Tutoring Appointment — Interview Guide***
+
+**Protocol:** Present the team, explain the project, and request permission to record audio.
 
 **Phase 1: Introduction & Profile**
-* **Protocol:** Present the team, explain the project, and request permission to record audio.
-* **What is your major and current semester?**
-    * *Purpose: To establish the interviewee profile for the "Who" analysis.*
-* **In your experience at university, do you usually seek academic help, offer help to others as a tutor, or have you done both?**
-    * *Purpose: To determine which user journey (Student, Tutor, or both) to explore.*
-* **On a scale of 1–10, how stressed do you feel about your academic performance through your major?**
-    * *Purpose: To gauge the intensity of the problem.*
+
+| Question | Purpose |
+|---|---|
+| What is your major and current semester? | Establish the interviewee profile for the “Who” analysis. |
+| In your experience at university, do you usually seek academic help, offer help to others as a tutor, or have you done both? | Determine which user journey (Student, Tutor, or both) to explore. |
+| On a scale of 1–10, how stressed do you feel about your academic performance through your major? | Gauge the intensity of the problem. |
 
 **Phase 2: Understanding the Problem (General Curiosity)**
-* **[Student] Think of the last time you felt "stuck" in a class. Walk me through the exact steps you took to find help.**
-    * *Purpose: To map the current "What" and "How" for the Student Journey Map.*
-* **[Tutor] How do you get contacted to help someone?**
-    * *Purpose: To identify the Tutor's main channels.*
-* **[Tutor] When someone asks you for help, how do you decide if you have time for them and how do you organize the meeting?**
-    * *Purpose: To identify the Tutor's workflow and decision-making.*
-* **[Student] How did you find the person to help you, and how did you manage to agree on a specific time and place?**
-    * *Purpose: To identify existing touchpoints (WhatsApp, friends) and coordination pain points.*
-* **Once the session was agreed upon, how was the payment handled afterward?**
-    * *Purpose: To understand current transaction behaviors and friction regarding monetization.*
+
+| Question | Purpose |
+|---|---|
+| [Student] Think of the last time you felt “stuck” in a class. Walk me through the exact steps you took to find help. | Map the current “What” and “How” for the Student Journey Map. |
+| [Tutor] How do you get contacted to help someone? | Identify the Tutor’s main channels. |
+| [Tutor] When someone asks you for help, how do you decide if you have time for them and how do you organize the meeting? | Identify the Tutor’s workflow and decision-making. |
+| [Student] How did you find the person to help you, and how did you manage to agree on a specific time and place? | Identify existing touchpoints (WhatsApp, friends) and coordination pain points. |
+| Once the session was agreed upon, how was the payment handled afterward? | Understand current transaction behaviors and friction regarding monetization. |
 
 **Phase 3: Deep Dive (Focused Curiosity)**
-* **What is the most frustrating part about the current way tutoring is organized at this university?**
-    * *Purpose: To pinpoint the core "Why" and the biggest obstacle in the current system.*
-* **How do you feel during the "waiting period" between the request and the actual confirmation of the session?**
-    * *Purpose: To capture emotional data (pains)*
+
+| Question | Purpose |
+|---|---|
+| What is the most frustrating part about the current way tutoring is organized at this university? | Pinpoint the core “Why” and the biggest obstacle in the current system. |
+| How do you feel during the “waiting period” between the request and the actual confirmation of the session? | Capture emotional data (pains). |
 
 **Phase 4: Concept Validation (Confrontational Curiosity)**
-* **If an app showed a list of tutors and a real-time calendar, how would that change the way you coordinate these sessions?**
-    * *Purpose: To validate if the proposed features solve the "Trust" and "Scheduling" problems.*
-* **How would you feel about paying a small service fee to ensure the session is confirmed and the payment is secure?**
-    * *Purpose: To test the willingness to pay and the commission-based business model.*
-* **What is the one feature this app must have for you to actually download it?**
-    * *Purpose: To identify the most important feature and prioritize the MVP.*
 
-### ***Problem 2: Project App Repository***
+| Question | Purpose |
+|---|---|
+| If an app showed a list of tutors and a real-time calendar, how would that change the way you coordinate these sessions? | Validate if the proposed features solve the “Trust” and “Scheduling” problems. |
+| How would you feel about paying a small service fee to ensure the session is confirmed and the payment is secure? | Test willingness to pay and the commission-based business model. |
+| What is the one feature this app must have for you to actually download it? | Identify the most important feature and prioritize the MVP. |
+
+
+### ***Problem 2: Project App Repository — Interview Guide***
+
+**Protocol:** Present the interviewer, explain the objective of the interview, and request permission to take notes or record.
 
 **Phase 1: Introduction & Profile**
 
-**Protocol:**  
-Present the interviewer, explain the objective of the interview, and request permission to take notes or record.
-
-* **Can you briefly tell me about your academic background and the types of software projects you have worked on during your degree?**  
-  * *Purpose:* Establish the interviewee profile and level of exposure to academic software projects.
-
-* **Follow-up (optional): What kind of project did you invest the most time or effort in?**  
-  * *Purpose:* Identify projects with higher perceived value.
-
+| Question | Purpose |
+|---|---|
+| Can you briefly tell me about your academic background and the types of software projects you have worked on during your degree? | Establish the interviewee profile and level of exposure to academic software projects. |
+| Follow-up (optional): What kind of project did you invest the most time or effort in? | Identify projects with higher perceived value. |
 
 **Phase 2: Understanding the Problem (General Curiosity)**
 
-* **What usually happens to your software projects once the course where they were created ends?**  
-  * *Purpose:* Understand the typical lifecycle of academic projects and confirm abandonment behavior.
-
-* **Do you usually save these projects somewhere specific (GitHub, local storage, cloud)?**  
-  * *Purpose:* Identify current preservation habits and tools.
+| Question | Purpose |
+|---|---|
+| What usually happens to your software projects once the course where they were created ends? | Understand the typical lifecycle of academic projects and confirm abandonment behavior. |
+| Do you usually save these projects somewhere specific (GitHub, local storage, cloud)? | Identify current preservation habits and tools. |
 
 **Phase 3: Emotional & Motivational Context (Focused Curiosity)**
 
-* **How do you feel about leaving those projects behind after investing significant time and effort into them?**  
-  * *Purpose:* Explore emotional responses and pain points related to abandonment.
-
-* **Were there any projects you felt had more potential than others? Why?**  
-  * *Purpose:* Detect emotional attachment and perceived long-term value.
+| Question | Purpose |
+|---|---|
+| How do you feel about leaving those projects behind after investing significant time and effort into them? | Explore emotional responses and pain points related to abandonment. |
+| Were there any projects you felt had more potential than others? Why? | Detect emotional attachment and perceived long-term value. |
 
 **Phase 4: Reuse & Continuity (Focused Curiosity)**
 
-* **Have you ever wanted to continue, improve, or reuse a project after the semester ended? Why or why not?**  
-  * *Purpose:* Validate motivation for project continuation and identify barriers.
-
-* **What usually prevents you from doing so?**  
-  * *Purpose:* Surface constraints such as time, workload, or lack of incentives.
+| Question | Purpose |
+|---|---|
+| Have you ever wanted to continue, improve, or reuse a project after the semester ended? Why or why not? | Validate motivation for project continuation and identify barriers. |
+| What usually prevents you from doing so? | Surface constraints such as time, workload, or lack of incentives. |
 
 **Phase 5: External Validation & Value (Focused Curiosity)**
 
-* **Has anyone outside the course (students, professors, companies) ever shown interest in one of your projects?**  
-  * *Purpose:* Identify external validation and real-world value.
-
-* **What happened after that interest was shown?**  
-  * *Purpose:* Understand missed opportunities or friction points.
+| Question | Purpose |
+|---|---|
+| Has anyone outside the course (students, professors, companies) ever shown interest in one of your projects? | Identify external validation and real-world value. |
+| What happened after that interest was shown? | Understand missed opportunities or friction points. |
 
 **Phase 6: Discovery & Visibility Problem (General Curiosity)**
 
-* **Do you know of any platform or space where students can currently find or showcase past academic projects from the department?**  
-  * *Purpose:* Confirm the absence or limitations of existing solutions.
-
-* **How easy do you think it is for students to discover useful past projects today?**  
-  * *Purpose:* Evaluate discoverability and accessibility issues.
+| Question | Purpose |
+|---|---|
+| Do you know of any platform or space where students can currently find or showcase past academic projects from the department? | Confirm the absence or limitations of existing solutions. |
+| How easy do you think it is for students to discover useful past projects today? | Evaluate discoverability and accessibility issues. |
 
 **Phase 7: Barriers to Sharing (Focused Curiosity)**
 
-* **What would stop you from sharing your past projects with other students or developers?**  
-  * *Purpose:* Identify concerns, risks, or effort-related barriers.
-
-* **Would concerns like plagiarism or misuse affect your decision?**  
-  * *Purpose:* Clarify trust and ownership issues.
+| Question | Purpose |
+|---|---|
+| What would stop you from sharing your past projects with other students or developers? | Identify concerns, risks, or effort-related barriers. |
+| Would concerns like plagiarism or misuse affect your decision? | Clarify trust and ownership issues. |
 
 **Phase 8: Value Perception (Focused Curiosity)**
 
-* **What value do you think old academic projects could have for future students or developers?**  
-  * *Purpose:* Validate the perceived usefulness of a project repository.
-
-* **How do you think they would mainly be used?**  
-  * *Purpose:* Understand expected use cases (learning, starting point, reference).
+| Question | Purpose |
+|---|---|
+| What value do you think old academic projects could have for future students or developers? | Validate the perceived usefulness of a project repository. |
+| How do you think they would mainly be used? | Understand expected use cases (learning, starting point, reference). |
 
 **Phase 9: Incentives & Motivation (Confrontational Curiosity)**
 
-* **What would motivate you to upload or maintain one of your past projects after finishing a course?**  
-  * *Purpose:* Identify incentives such as recognition, feedback, income, or institutional support.
-
-* **Which of these would matter the most to you?**  
-  * *Purpose:* Prioritize motivations.
+| Question | Purpose |
+|---|---|
+| What would motivate you to upload or maintain one of your past projects after finishing a course? | Identify incentives such as recognition, feedback, income, or institutional support. |
+| Which of these would matter the most to you? | Prioritize motivations. |
 
 **Phase 10: Concept Validation (Confrontational Curiosity)**
 
-* **If there were a platform where students could upload, discover, and build upon past projects, how would that change your behavior?**  
-  * *Purpose:* Validate the proposed solution’s relevance.
-
-* **What is one feature this platform must have for you to actually use it?**  
-  * *Purpose:* Identify critical features for an MVP.
+| Question | Purpose |
+|---|---|
+| If there were a platform where students could upload, discover, and build upon past projects, how would that change your behavior? | Validate the proposed solution’s relevance. |
+| What is one feature this platform must have for you to actually use it? | Identify critical features for an MVP. |
 
 **Phase 11: Wrap-up**
 
-* **Is there anything else about your projects or this problem that we didn’t talk about but you think is important?**  
-  * *Purpose:* Capture unexpected insights and close the interview openly.
+| Question | Purpose |
+|---|---|
+| Is there anything else about your projects or this problem that we didn’t talk about but you think is important? | Capture unexpected insights and close the interview openly. |
 
-### **Problem 3: University Parking Availability**
+
+### ***Problem 3: Student Housing Trust Bridge — Interview Guide***
+
+**Protocol:** Present the interviewer with the objective of the interview
 
 **Phase 1: Introduction & Profile**
 
-* **Protocol:** Present the interviewer, explain the objective of the interview, and request permission to record audio.
-
-* **What is your major, current semester, and where do you commute from?**  
-  * *Purpose:* Establish the interviewee profile and understand commuting context.
-
-* **Do you usually come to campus by car, and how often do you park at the university?**  
-  * *Purpose:* Confirm the user type and frequency of exposure to the problem.
-
-* **On a scale from 1 to 10, how stressful is parking at the university for you?**  
-  * *Purpose:* Measure perceived intensity of the problem.
-
-
+| Question | Purpose |
+|---|---|
+| What is your name, city and current major? | Establish the interviewee profile for the “Who” analysis. |
+| Where are you looking for a room/apartment near campus (city + university/campus area)? | Establish the interviewee context for the journey map. |
 
 **Phase 2: Understanding the Problem (General Curiosity)**
 
-* **Can you walk me through a typical day when you come to campus by car, from leaving home to parking?**  
-  * *Purpose:* Map the current journey and identify key moments.
+| Question | Purpose |
+|---|---|
+| Tell me about the last time you looked for a room/apartment near campus. Walk me step by step. | Map the current workflow (“What” + “How”) for the journey map. |
+| Where did you search (WhatsApp, FB, friends, agencies) and why those channels? | Identify key touchpoints and channel selection logic. |
+| Describe the moment you felt “this could be a scam” or “this feels safe.” What signals did you use? | Identify trust/distrust triggers and decision heuristics. |
 
-* **At what time do you usually arrive, and why do you choose that schedule?**  
-  * *Purpose:* Understand behavioral adaptations caused by parking limitations.
+**Phase 3: Deep Dive (Focused Curiosity)**
 
-* **What usually happens when you arrive after peak hours?**  
-  * *Purpose:* Identify failure scenarios and negative outcomes.
+| Question | Purpose |
+|---|---|
+| Have you (or a friend) been scammed or almost scammed? What happened and what would have prevented it? | Extract failure modes and prevention requirements. |
+| What are the top 5 criteria you use to decide? Rank them (price, distance, safety, noise, roommates, landlord reliability, contract). | Prioritize decision drivers and tradeoffs. |
+| What do you do today to verify a place/person? (video call, contract, ID, referrals, visits, deposits) | Document the current verification workflow and friction points. |
+| What’s your biggest fear: losing money, unsafe neighborhood, bad roommates, landlord conflict, contract traps? | Identify the core perceived risk driving behavior (“Why”). |
 
+**Phase 4: Concept Validation (Confrontational Curiosity)**
 
-
-**Phase 3: Emotional & Behavioral Impact (Focused Curiosity)**
-
-* **How does the uncertainty of finding parking affect your daily routine or academic schedule?**  
-  * *Purpose:* Explore emotional and practical consequences.
-
-* **Have you ever changed class schedules or personal plans because of parking availability?**  
-  * *Purpose:* Detect long-term behavioral impact.
-
-* **How do you feel when you realize there is no available parking space?**  
-  * *Purpose:* Capture emotional pain points (stress, frustration, anxiety).
-
-
-
-**Phase 4: Information & Decision-Making (Focused Curiosity)**
-
-* **Before arriving at campus, do you usually know if parking will be available? Why or why not?**  
-  * *Purpose:* Identify information gaps.
-
-* **What information would be most useful for you before deciding to come by car?**  
-  * *Purpose:* Validate information needs (availability, waiting time, capacity).
-
-
-
-**Phase 5: Alternatives & Constraints (Focused Curiosity)**
-
-* **Have you considered alternative transportation methods because of this issue?**  
-  * *Purpose:* Understand why alternatives are or are not adopted.
-
-* **What prevents you from using public transportation or other options?**  
-  * *Purpose:* Identify constraints and dependencies.
-
-
-
-**Phase 6: Special Needs & Opportunities (Focused Curiosity)**
-
-* **Do you have any specific needs related to your vehicle, such as electric charging?**  
-  * *Purpose:* Identify niche but high-value requirements.
-
-* **How useful would it be to have parking spots with charging stations that could be reserved?**  
-  * *Purpose:* Explore opportunities for differentiated solutions.
-
-
-
-**Phase 7: Concept Validation (Confrontational Curiosity)**
-
-* **If an app showed real-time parking availability and estimated waiting time, how would that change your decisions?**  
-  * *Purpose:* Validate the core value proposition.
-
-* **How would you feel about reserving a parking spot in advance through an app?**  
-  * *Purpose:* Test acceptance of reservation-based solutions.
-
-* **What is the one feature this app must have for you to actually use it?**  
-  * *Purpose:* Identify MVP priorities.
-
-
-
-**Phase 8: Wrap-up**
-
-* **Is there anything else about your parking experience that we haven’t discussed but you think is important?**  
-  * *Purpose:* Capture additional insights and close openly.
+| Question | Purpose |
+|---|---|
+| If a platform required university email verification + identity check, would you do it? Where would you drop off? | Validate adoption willingness and acceptable friction in verification. |
 
 ---
 
 ## 3. Interview Evidence and Summaries per Team Member
 
-### Camilo
+### Camilo - Tutoring Appointemnt
 
 - Complete audio: [CamiloInterview.mp3](https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/CamiloInterview.mp3)
 - Summary audio: [CamiloInterviewSummary.mp3](https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/CamiloInterviewSummary.mp3)
 
-### MaLu
+### MaLu - App Repository
 
 - Complete audio: []()
 - Summary audio: []()
@@ -257,13 +188,15 @@ Present the interviewer, explain the objective of the interview, and request per
 
 ### Niko
 
-- Complete audio: []()
+- Complete audio: 
 - Summary audio: []() 
 
-### Catherine
+### Cathe - Student Housing Trust
 
-- Complete audio: []()
+1. Interview 1 - Adrian Hermoso
+- Complete audio: 
 - Summary audio: []()
+2. Interview 2 - Sergio Zavaleta
 
 ---
 
@@ -347,8 +280,30 @@ Present the interviewer, explain the objective of the interview, and request per
 | **Why** | There is no clear reward, recognition, feedback, or economic incentive for sharing. The student also doubts the usefulness or quality of their projects and does not perceive them as valuable assets. |
 | **Who** | A student who uses repositories mainly for coursework compliance and does not maintain a professional portfolio or structured public project showcase. |
 
----
+### Paola Catherine Jimenez Jaque
 
+Interview 1 - Adrian Hermoso
+
+#### Situation 1: 
+
+| Dimension | Description |
+| :--- | :--- |
+| **What** | Adrian searches for a room in Lyon near Université Claude Bernard Lyon 1 (La Doua) while he is still in Denmark, and sends multiple applications/messages on platforms (e.g., Studapart) and listings (e.g., LeBonCoin)|
+| **How** | He feels stressed and disadvantaged; competition is intense and he worries landlords prefer people who can visit immediately |
+| **Why** | Student housing is competitive in Lyon, and being abroad reduces credibility and speed; he must secure something before returning|
+| **Who** | Adrian (20), from Lyon, exchange/visiting student currently in Denmark; limited budget (400 EUR); needs easy access to La Doua. |
+
+#### Situation 2: 
+
+| Dimension | Description |
+| :--- | :--- |
+| **What** | Adrian searches for a room in Lyon near Université Claude Bernard Lyon 1 (La Doua) while he is still in Denmark, and sends multiple applications/messages on platforms (e.g., Studapart) and listings (e.g., LeBonCoin)|
+| **How** | He feels stressed and disadvantaged; competition is intense and he worries landlords prefer people who can visit immediately |
+| **Why** | Student housing is competitive in Lyon, and being abroad reduces credibility and speed; he must secure something before returning|
+| **Who** | Adrian (20), from Lyon, exchange/visiting student currently in Denmark; limited budget (400 EUR); needs easy access to La Doua. |
+
+---
+ 
 ## 5. Journey Maps
 
 ### Tutoring appointments
