@@ -7,15 +7,45 @@ Its goal is to ensure **clarity, quality, and collaboration** while keeping proc
 
 ## 1. Core Principles
 
-- We prioritize **code quality over speed**.
-- We communicate early and clearly.
-- We respect each other’s time and feedback.
-- We leave the codebase better than we found it.
-- If something is unclear, we document it.
+- We prioritize **code quality over speed**
+- We communicate early and clearly
+- We respect each other’s time and feedback
+- We leave the codebase better than we found it
+- If something is unclear, we document it
 
 ---
 
-## 2. Git Branching Strategy
+## 2. Team Culture
+
+- Reviews are about the **code**, not the person
+- Feedback must be:
+  - Respectful
+  - Constructive
+  - Actionable
+- Asking questions is encouraged
+- Asking for help early is a strength, not a weakness
+- Knowledge sharing is part of everyone’s responsibility
+- We value consistency, transparency, and ownership
+
+---
+
+## 3. Team Meetings
+
+### Weekly Sync Meeting
+
+- **Day:** Tuesday  
+- **Time:** 7:00 PM  
+- **Purpose:**
+  - Align on priorities
+  - Review progress and blockers
+  - Coordinate upcoming work
+  - Raise technical or organizational concerns
+
+Attendance is expected unless previously communicated.
+
+---
+
+## 4. Git Branching Strategy
 
 We use a **simple and effective branching model**, suitable for small teams.
 
@@ -34,7 +64,7 @@ We use a **simple and effective branching model**, suitable for small teams.
 
 ---
 
-## 3. Pull Request Workflow
+## 5. Pull Request Workflow
 
 Even in a small team, **Pull Requests are mandatory**.
 
@@ -42,7 +72,7 @@ Even in a small team, **Pull Requests are mandatory**.
 
 - Every change must be submitted via a PR
 - Minimum **1 reviewer** required
-- Author is responsible for:
+- The author is responsible for:
   - Clear description
   - Linking related issues
   - Addressing feedback
@@ -58,7 +88,7 @@ Before requesting a review, ensure:
 
 ---
 
-## 4. Issues and Work Organization
+## 6. Issues and Work Organization
 
 ### Issues
 
@@ -85,7 +115,7 @@ Each issue should include:
 
 ---
 
-## 5. Project Board (Kanban)
+## 7. Project Board (Kanban)
 
 We use a **GitHub Project Board** to visualize work.
 
@@ -99,24 +129,24 @@ We use a **GitHub Project Board** to visualize work.
 ### Rules
 
 - Every issue must be in the board
-- Tasks should move across columns as work progresses
+- Tasks must move across columns as work progresses
 - Avoid working on tasks not visible on the board
 
 ---
 
-## 6. Task Ownership & Responsibility
+## 8. Task Ownership & Responsibility
 
 - Each issue has **one clear owner**
 - Ownership means:
   - Driving the task to completion
   - Communicating blockers
-  - Keeping the issue updated
+  - Keeping the issue and board status updated
 
-Helping is encouraged, but ownership is explicit.
+Collaboration is encouraged, ownership is explicit.
 
 ---
 
-## 7. Automation & Continuous Integration
+## 9. Automation & Continuous Integration
 
 We rely on **free GitHub Actions** to maintain quality.
 
@@ -138,30 +168,18 @@ CI failures must be fixed before merging.
 
 ---
 
-## 8. Code Quality & Standards
+## 10. Code Quality & Standards
 
 - Follow existing project conventions
 - Prefer clarity over cleverness
-- Small, focused commits
-- Meaningful commit messages
+- Keep commits small and focused
+- Use meaningful commit messages
 
-If a rule is unclear, propose improvements.
-
----
-
-## 9. Team Culture
-
-- Reviews are about the **code**, not the person
-- Feedback should be:
-  - Respectful
-  - Constructive
-  - Actionable
-- Ask for help early
-- Knowledge sharing is part of the job
+If a rule is unclear or missing, propose improvements.
 
 ---
 
-## 10. Continuous Improvement
+## 11. Continuous Improvement
 
 This contract is a **living document**.
 
