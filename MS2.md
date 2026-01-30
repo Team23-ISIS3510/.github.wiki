@@ -194,9 +194,11 @@
 ### Cathe - Student Housing Trust
 
 1. Interview 1 - Adrian Hermoso
-- Complete audio: 
+- Complete audio: [AdrianHermoso(Interview).mp3](https://github.com/user-attachments/files/24970943/AdrianHermoso.Interview.mp3)
 - Summary audio: []()
 2. Interview 2 - Sergio Zavaleta
+- Complete audio: [SergioZavaleta (Interview).mp3](https://github.com/user-attachments/files/24970973/SergioZavaleta.Interview.mp3)
+- Summary audio: []()
 
 ---
 
@@ -282,13 +284,13 @@
 
 ### Paola Catherine Jimenez Jaque
 
-Interview 1 - Adrian Hermoso
+### ***Interview 1 - Adrian Hermoso***
 
 #### Situation 1: 
 
 | Dimension | Description |
 | :--- | :--- |
-| **What** | Adrian searches for a room in Lyon near Université Claude Bernard Lyon 1 (La Doua) while he is still in Denmark, and sends multiple applications/messages on platforms (e.g., Studapart) and listings (e.g., LeBonCoin)|
+| **What** | Adrian searches for a room in Lyon near University Lumiere Lyon 2 while he is still in Denmark, and sends multiple applications/messages on platforms (e.g., Studapart) and listings (e.g., LeBonCoin)|
 | **How** | He feels stressed and disadvantaged; competition is intense and he worries landlords prefer people who can visit immediately |
 | **Why** | Student housing is competitive in Lyon, and being abroad reduces credibility and speed; he must secure something before returning|
 | **Who** | Adrian (20), from Lyon, exchange/visiting student currently in Denmark; limited budget (400 EUR); needs easy access to La Doua. |
@@ -297,13 +299,69 @@ Interview 1 - Adrian Hermoso
 
 | Dimension | Description |
 | :--- | :--- |
-| **What** | Adrian searches for a room in Lyon near Université Claude Bernard Lyon 1 (La Doua) while he is still in Denmark, and sends multiple applications/messages on platforms (e.g., Studapart) and listings (e.g., LeBonCoin)|
-| **How** | He feels stressed and disadvantaged; competition is intense and he worries landlords prefer people who can visit immediately |
-| **Why** | Student housing is competitive in Lyon, and being abroad reduces credibility and speed; he must secure something before returning|
-| **Who** | Adrian (20), from Lyon, exchange/visiting student currently in Denmark; limited budget (400 EUR); needs easy access to La Doua. |
+| **What** | Adrian prepares and repeatedly submits a “housing file” (ID, proof of funds/guarantor info if needed) and waits for responses, often getting rejected or ghosted|
+| **How** | He feels frustrated and exhausted; high effort with low feedback, and uncertainty about why he loses options |
+| **Why** | Many landlords require documentation to filter tenants; he has to comply to be considered, especially at a low budget.
+| **Who** | Adrian; platform/landlords; sometimes a guarantor or family member supporting documents |
+
+#### Situation 3: 
+
+| Dimension | Description |
+| :--- | :--- |
+| **What** | During a promising option, the landlord pushes for quick payment or refuses a proper video tour; Adrian insists on a live walkthrough and clear lease terms (charges, deposit, condition report).|
+| **How** | He becomes cautious and slows down; he is firm about “no payment before paperwork,” even if it risks losing the room |
+| **Why** | Many landlords require documentation to filter tenants; he has to comply to be considered, especially at a low budget.
+| **Who** | Adrian; potential landlord; remote negotiation context |
+
+#### Situation 4: 
+
+| Dimension | Description |
+| :--- | :--- |
+| **What** | Adrian asks a cousin/friend in Lyon to visit the place, check the neighborhood and building, and confirm details like heating, noise insulation, and what “charges” include.|
+| **How** | He feels relief but also pressure and guilt about relying on someone else; coordination across schedules/time zones is hard. |
+| **Why** | He can’t verify physical conditions from Denmark; a trusted in-person check reduces hidden-issue risk (heating, noise, building condition). |
+| **Who** | Adrian + cousin in Lyon acting as verifier; along a direct tram line. | 
 
 ---
- 
+
+### ***Interview 2 - Sergio Zavaleta***
+
+#### Situation 1: 
+
+| Dimension | Description |
+| :--- | :--- |
+| **What** | Sergio starts searching from abroad: joins 3–4 UNAM housing WhatsApp groups, checks Facebook, asks friends/older students about realistic areas near CU, and builds a shortlist by neighborhood.|
+| **How** | Urgent, overwhelmed, uncertain; feels he must organize everything to not lose track. |
+| **Why** | He needs a place secured before landing, but informal channels are noisy and time pressure is high.|
+| **Who** | Sergio (25), Mexico City, Technology bachelor student; returning soon; low budget; relies on WhatsApp/FB + peer advice. |
+
+#### Situation 2: 
+
+| Dimension | Description |
+| :--- | :--- |
+| **What** | Sergio contacts and shortlists: messages ~20 posts, gets ~10 replies, keeps only options that match budget/location/recommendations, and avoids agencies due to higher deposits.|
+| **How** | Impatient and frustrated by slow replies; feels pushed to move fast to not lose options. |
+| **Why** | WhatsApp is fastest/cheapest, Facebook has more supply but more risk, agencies don’t fit his budget; he needs quick filtering. |
+| **Who** | Sergio; listing posters in WhatsApp/FB; friends/older students providing referrals. |
+
+#### Situation 3: 
+
+| Dimension | Description |
+| :--- | :--- |
+| **What** | Sergio verifies trust (scam vs safe): does 4 live video calls with a required tour, asks for ID + lease draft + proof of authorization, checks the address on Maps, and refuses to send a deposit without paperwork.|
+| **How** | Suspicious when there is pressure; cautious confidence when evidence is provided. |
+| **Why** | Scams are hard to detect remotely; inconsistent info, refusal to show ID, or “send deposit today” pressure are major red flags.
+| **Who** | Sergio; potential landlord/poster; remote negotiation context. |
+
+#### Situation 4: 
+
+| Dimension | Description |
+| :--- | :--- |
+| **What** | Sergio decides and commits: asks a friend to visit 2 places to validate the condition, compares the total cost (rent + utilities) and rules across finalists, chooses one option, and signs digitally to secure it before returning.|
+| **How** | Peak anxiety at the commitment step; relief after signing, but still alert to deposit/contract issues. |
+| **Why** | Payment/contract is the highest-risk point; third-party validation + clear total cost/rules reduces uncertainty enough to commit.|
+| **Who** | Sergio + friend verifier; selected landlord; final room near CU.|
+
 ## 5. Journey Maps
 
 ### Tutoring appointments
@@ -311,9 +369,10 @@ Interview 1 - Adrian Hermoso
 <img width="1440" height="810" alt="Customer Journey Map Whiteboard" src="https://github.com/user-attachments/assets/292da007-c04a-4f80-9d5a-43d831b4a554" />
 
 ### Project Repository App
+<img width="1920" height="1080" alt="JourneyMap" src="https://github.com/user-attachments/assets/63903355-fb84-4d9a-8bdf-619afd6a3ad9" />
 
+### Student Housing Trust
 <img width="1440" height="900" alt="Customer Journey Map Whiteboard" src="https://github.com/user-attachments/assets/331a8a78-dd49-4bc7-a345-b0f891a23259" />
-
 
 
 ---
