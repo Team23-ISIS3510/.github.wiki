@@ -149,6 +149,97 @@ Present the interviewer, explain the objective of the interview, and request per
 * **Is there anything else about your projects or this problem that we didn’t talk about but you think is important?**  
   * *Purpose:* Capture unexpected insights and close the interview openly.
 
+### **Problem 3: University Parking Availability**
+
+**Phase 1: Introduction & Profile**
+
+* **Protocol:** Present the interviewer, explain the objective of the interview, and request permission to record audio.
+
+* **What is your major, current semester, and where do you commute from?**  
+  * *Purpose:* Establish the interviewee profile and understand commuting context.
+
+* **Do you usually come to campus by car, and how often do you park at the university?**  
+  * *Purpose:* Confirm the user type and frequency of exposure to the problem.
+
+* **On a scale from 1 to 10, how stressful is parking at the university for you?**  
+  * *Purpose:* Measure perceived intensity of the problem.
+
+---
+
+**Phase 2: Understanding the Problem (General Curiosity)**
+
+* **Can you walk me through a typical day when you come to campus by car, from leaving home to parking?**  
+  * *Purpose:* Map the current journey and identify key moments.
+
+* **At what time do you usually arrive, and why do you choose that schedule?**  
+  * *Purpose:* Understand behavioral adaptations caused by parking limitations.
+
+* **What usually happens when you arrive after peak hours?**  
+  * *Purpose:* Identify failure scenarios and negative outcomes.
+
+---
+
+**Phase 3: Emotional & Behavioral Impact (Focused Curiosity)**
+
+* **How does the uncertainty of finding parking affect your daily routine or academic schedule?**  
+  * *Purpose:* Explore emotional and practical consequences.
+
+* **Have you ever changed class schedules or personal plans because of parking availability?**  
+  * *Purpose:* Detect long-term behavioral impact.
+
+* **How do you feel when you realize there is no available parking space?**  
+  * *Purpose:* Capture emotional pain points (stress, frustration, anxiety).
+
+---
+
+**Phase 4: Information & Decision-Making (Focused Curiosity)**
+
+* **Before arriving at campus, do you usually know if parking will be available? Why or why not?**  
+  * *Purpose:* Identify information gaps.
+
+* **What information would be most useful for you before deciding to come by car?**  
+  * *Purpose:* Validate information needs (availability, waiting time, capacity).
+
+---
+
+**Phase 5: Alternatives & Constraints (Focused Curiosity)**
+
+* **Have you considered alternative transportation methods because of this issue?**  
+  * *Purpose:* Understand why alternatives are or are not adopted.
+
+* **What prevents you from using public transportation or other options?**  
+  * *Purpose:* Identify constraints and dependencies.
+
+---
+
+**Phase 6: Special Needs & Opportunities (Focused Curiosity)**
+
+* **Do you have any specific needs related to your vehicle, such as electric charging?**  
+  * *Purpose:* Identify niche but high-value requirements.
+
+* **How useful would it be to have parking spots with charging stations that could be reserved?**  
+  * *Purpose:* Explore opportunities for differentiated solutions.
+
+---
+
+**Phase 7: Concept Validation (Confrontational Curiosity)**
+
+* **If an app showed real-time parking availability and estimated waiting time, how would that change your decisions?**  
+  * *Purpose:* Validate the core value proposition.
+
+* **How would you feel about reserving a parking spot in advance through an app?**  
+  * *Purpose:* Test acceptance of reservation-based solutions.
+
+* **What is the one feature this app must have for you to actually use it?**  
+  * *Purpose:* Identify MVP priorities.
+
+---
+
+**Phase 8: Wrap-up**
+
+* **Is there anything else about your parking experience that we haven’t discussed but you think is important?**  
+  * *Purpose:* Capture additional insights and close openly.
+
 ---
 
 ## 3. Interview Evidence and Summaries per Team Member
