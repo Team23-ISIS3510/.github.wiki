@@ -14,6 +14,7 @@
 
 - **Problem 1: Tutoring Appointment** It has a high frequency of occurrence in our daily university environment so we can solve a real pain point with a simple digital coordination tool.
 - **Problem 2: Proyect Repository App** This problem has a lot of value within Software Engineering Students, I have seen so many project thrown away that have a lot of potential and a lot of hours of work dedicated. 
+- **Problem 3: University Parking Availability** This problem affects a large number of commuting students on a daily basis. The lack of parking availability and information generates stress, time loss, and schedule constraints, making it a relevant and impactful issue to address through a technological solution.
 
 
 ---
