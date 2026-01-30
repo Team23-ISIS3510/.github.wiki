@@ -5,7 +5,7 @@ Team:
 
 > Nikol Katherine Rodriguez Ortiz nk.rodriguez@uniandes.edu.co
 
-> Catherine Paola Jimenez Jaque p.jimenezj@uniandes.edu.co
+> Paola Catherine Jimenez Jaque p.jimenezj@uniandes.edu.co
 
 > Maria Lucia Benavides Domínguez m.benavidesd@uniandes.edu.co
 
