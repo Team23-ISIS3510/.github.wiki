@@ -195,7 +195,8 @@
 
 1. Interview 1 - Adrian Hermoso
 - Complete audio: [AdrianHermoso(Interview).mp3](https://github.com/user-attachments/files/24970943/AdrianHermoso.Interview.mp3)
-- Summary audio: []()
+- Summary audio: [AdrianHerSummary.mp3](https://github.com/user-attachments/files/24971945/AdrianHerSummary.mp3)
+
 2. Interview 2 - Sergio Zavaleta
 - Complete audio:[SergioZavaleta (Interview).mp3](https://github.com/user-attachments/files/24970973/SergioZavaleta.Interview.mp3)
 - Summary audio: [SergioZavSummary.mp3](https://github.com/user-attachments/files/24971901/SergioZavSummary.mp3)
