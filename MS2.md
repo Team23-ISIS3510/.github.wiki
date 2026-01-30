@@ -164,7 +164,7 @@ Present the interviewer, explain the objective of the interview, and request per
 * **On a scale from 1 to 10, how stressful is parking at the university for you?**  
   * *Purpose:* Measure perceived intensity of the problem.
 
----
+
 
 **Phase 2: Understanding the Problem (General Curiosity)**
 
@@ -177,7 +177,7 @@ Present the interviewer, explain the objective of the interview, and request per
 * **What usually happens when you arrive after peak hours?**  
   * *Purpose:* Identify failure scenarios and negative outcomes.
 
----
+
 
 **Phase 3: Emotional & Behavioral Impact (Focused Curiosity)**
 
@@ -190,7 +190,7 @@ Present the interviewer, explain the objective of the interview, and request per
 * **How do you feel when you realize there is no available parking space?**  
   * *Purpose:* Capture emotional pain points (stress, frustration, anxiety).
 
----
+
 
 **Phase 4: Information & Decision-Making (Focused Curiosity)**
 
@@ -200,7 +200,7 @@ Present the interviewer, explain the objective of the interview, and request per
 * **What information would be most useful for you before deciding to come by car?**  
   * *Purpose:* Validate information needs (availability, waiting time, capacity).
 
----
+
 
 **Phase 5: Alternatives & Constraints (Focused Curiosity)**
 
@@ -210,7 +210,7 @@ Present the interviewer, explain the objective of the interview, and request per
 * **What prevents you from using public transportation or other options?**  
   * *Purpose:* Identify constraints and dependencies.
 
----
+
 
 **Phase 6: Special Needs & Opportunities (Focused Curiosity)**
 
@@ -220,7 +220,7 @@ Present the interviewer, explain the objective of the interview, and request per
 * **How useful would it be to have parking spots with charging stations that could be reserved?**  
   * *Purpose:* Explore opportunities for differentiated solutions.
 
----
+
 
 **Phase 7: Concept Validation (Confrontational Curiosity)**
 
@@ -233,7 +233,7 @@ Present the interviewer, explain the objective of the interview, and request per
 * **What is the one feature this app must have for you to actually use it?**  
   * *Purpose:* Identify MVP priorities.
 
----
+
 
 **Phase 8: Wrap-up**
 
