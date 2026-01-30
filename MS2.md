@@ -85,6 +85,42 @@
 
 ## 4. Situations per Interview
 
+### Camilo
+
+### 3. Interview Analysis (What? How? Why? Who? Methodology)
+
+#### Situation 1: The Initial Academic Crisis
+| Dimension | Description |
+| :--- | :--- |
+| **What** | A freshman student feels completely lost and "stuck" in their very first programming class ever, needing help to pass the course. |
+| **How** | The student is behaving with visible uncertainty and a lack of navigation skills. She is suffering from the "first-semester shock" and handles the situation by turning to her parents to find a private teacher, unaware of university resources. This affects her negatively as it is an inefficient and disconnected way to find a tutor. |
+| **Why** | She is doing this because of a deep fear of failing her first major and a lack of a central "hub" for information. She is unaware that a student who already passed the class would actually be a more effective and relatable mentor. |
+| **Who** | A Computing Engineering student in her early semesters. She is inexperienced with the university ecosystem, slightly anxious about performance, and relies on external family support for academic problem-solving. |
+
+#### Situation 2: The Scheduling Back-and-Forth
+| Dimension | Description |
+| :--- | :--- |
+| **What** | The student is actively negotiating through WhatsApp with a monitor to try and find a compatible hour and day for a session. |
+| **How** | She is behaving in a reactive and passive way, constantly checking her phone and waiting for hours or even days for a response. She is in "scheduling pain" feeling frustrated and anxious while she waits to fit the tutor's rigid availability. |
+| **Why** | She is struggling because the current system is purely manual and asynchronous. Her motivation is the urgent need for help, which forces her to tolerate the "uncomfortable" and "difficult" coordination. |
+| **Who** | Now a more advanced student (3th semester) who is very busy. She is a "time-sensitive" user who values efficiency but is forced to use informal, disorganized tools like WhatsApp. |
+
+#### Situation 3: Evaluating Tutor Quality
+| Dimension | Description |
+| :--- | :--- |
+| **What** | The student is assessing the performance of a tutor during a session, specifically checking if the explanation is "deep" enough or "superficial." |
+| **How** | She is behaving as a critical evaluator. She is "suffering" through sessions where the tutor only provides the front-end answer. She shows positive engagement only when a tutor explains the foundation. If the tutor is bad, she simply stops calling them, acting decisively to protect her academic progress. |
+| **Why** | She does this because her ultimate goal isn't just to finish a homework assignment, but to build a strong foundation for her career. She assumes that many tutors are only in it for the money and don't care about her actual learning. She is looking for a "mentor" figure, not just a "solver." |
+| **Who** |  An intellectually curious and demanding student. She prioritizes long-term understanding over short-term task completion. |
+
+#### Situation 4: Seeking Trust through Peer Validation
+| Dimension | Description |
+| :--- | :--- |
+| **What** | Before hiring someone, the student is looking for signs of credibility, recommendations, or strengths to decide if the tutor is right for her. |
+| **How** | She is behaving with caution and "selection-fatigue". She is guessing the tutor's ability based on one-to-one contact without any proof. The situation affects her negatively because it feels like a gamble; she is searching for "verified" information but it currently doesn't exist in an organized way. |
+| **Why** | She is seeking this because "knowing a little bit more about the tutor" reduces her emotional stress and the risk of wasting time. She assumes that a tutor's previous grades and reviews from other students are the only true indicators of whether that person will be a "good" or "bad" match for her specific needs. |
+| **Who** | A user who values social proof and peer reputation. She is a "Risk-Averse" consumer who needs transparency and description to feel secure in her academic and financial choices. |
+
 ---
 
 ## 5. Journey Maps
