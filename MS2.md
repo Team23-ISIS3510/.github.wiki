@@ -182,14 +182,14 @@
 
 ### MaLu - App Repository
 
-- Complete audio: [NikolInterview.mp3](https://github.com/Team23-ISIS3510/.github/blob/main/entrevista_completa.mp3)
+- Complete audio: 
 - Summary audio: 
 
 
 ### Niko
 
-- Complete audio: [NikolInterview.mp3](https://github.com/Team23-ISIS3510/.github/blob/main/entrevista_completa.mp3)
-- Summary audio: [NikolInterviewSumary.mp3](https://github.com/Team23-ISIS3510/.github/blob/main/resumen_entrevista.mp3)
+- Complete audio: [NikolInterview.mp3](https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/entrevista_completa.mp3)
+- Summary audio: [NikolInterviewSumary.mp3](https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/resumen_entrevista.mp3)
 
 ### Catherine Jaque - Student Housing Trust
 
