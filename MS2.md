@@ -6,13 +6,14 @@
 ## 1. Selected Problems as a Team
 
 - **Problem 1: Tutoring Appointment** Students lack a centralized, reliable way to coordinate peer tutoring, leading to wasted time and academic frustration. Meanwhile, high-performing students have no formal platform to efficiently manage their availability and monetize their knowledge.
-- **Problem 2:**  
+- **Problem 2: Proyect Repository App** Many student software projects are abandoned after each semester, causing valuable ideas and code to be lost. A centralized app could preserve these projects and allow others to reuse or further develop them. 
 - **Problem 3:** 
 - **Problem 4:** 
 
 ### Why These Problems?
 
 - **Problem 1: Tutoring Appointment** It has a high frequency of occurrence in our daily university environment so we can solve a real pain point with a simple digital coordination tool.
+- **Problem 2: Proyect Repository App** This problem has a lot of value within Software Engineering Students, I have seen so many project thrown away that have a lot of potential and a lot of hours of work dedicated. 
 
 
 ---
