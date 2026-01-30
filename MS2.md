@@ -211,6 +211,50 @@ Present the interviewer, explain the objective of the interview, and request per
 | **Why** | She is seeking this because "knowing a little bit more about the tutor" reduces her emotional stress and the risk of wasting time. She assumes that a tutor's previous grades and reviews from other students are the only true indicators of whether that person will be a "good" or "bad" match for her specific needs. |
 | **Who** | A user who values social proof and peer reputation. She is a "Risk-Averse" consumer who needs transparency and description to feel secure in her academic and financial choices. |
 
+### Maria Lucia Benavides Domínguez
+
+#### Situation 1: Project Abandonment After the Semester
+
+| Dimension | Description |
+| :--- | :--- |
+| **What** | A student finishes a course software project and leaves it stored in a repository with no further use once the semester ends. |
+| **How** | The student behaves passively and routinely abandons the project. There is little to no emotional conflict; the behavior feels normalized within the academic culture. The project remains inactive, undocumented beyond grading requirements, and disconnected from any future use. |
+| **Why** | The project was created primarily to fulfill academic requirements. Once the grade is obtained, there is no perceived obligation, incentive, or immediate value in continuing or maintaining the work. |
+| **Who** | Systems and Computing students with experience in multiple academic software projects, including technical exercises and startup-oriented ideas, who are accustomed to short-term, course-driven deliverables. |
+
+---
+
+#### Situation 2: Desire to Continue Projects but Lack of Direction and Support
+
+| Dimension | Description |
+| :--- | :--- |
+| **What** | After completing a course, the student feels motivated to continue working on certain projects to improve skills or explore their potential, but never initiates further development. |
+| **How** | The student shows initial enthusiasm but quickly disengages. They postpone work, feel uncertain about where or how to continue, and eventually redirect their attention entirely to new academic responsibilities. Motivation fades due to inaction and lack of structure. |
+| **Why** | The student lacks time, clear direction, and external support. Without feedback, milestones, or incentives, continuing a project feels optional and overwhelming when compared to mandatory coursework with fixed deadlines. |
+| **Who** | A Systems and Computing student enrolled in multiple project-based courses, managing heavy academic workloads and struggling to prioritize optional personal development efforts. |
+
+---
+
+#### Situation 3: External Interest That Cannot Be Capitalized On
+
+| Dimension | Description |
+| :--- | :--- |
+| **What** | A company expresses interest in a student’s academic project during an innovation event, but the project is never adapted, delivered, or transformed into a real-world solution. |
+| **How** | The student initially reacts with excitement and validation, but gradually disengages. Due to lack of follow-up, time constraints, and institutional guidance, the opportunity fades and is ultimately lost. |
+| **Why** | Converting an academic prototype into a real product requires additional effort, mentorship, and resources. Once the course ends, the student no longer has access to the structure or support needed to move forward. |
+| **Who** | A student who has participated in innovation-focused academic events and developed projects with real-world potential, but lacks post-course support systems to sustain momentum. |
+
+---
+
+#### Situation 4: Lack of Incentives and Structured Sharing Mechanisms
+
+| Dimension | Description |
+| :--- | :--- |
+| **What** | The student does not actively preserve or share past academic projects for reuse by others, except through informal and limited exchanges with friends. |
+| **How** | The student behaves with indifference and low engagement toward public sharing. Projects are rarely documented or published, and sharing occurs only when directly asked, without visibility or long-term maintenance. |
+| **Why** | There is no clear reward, recognition, feedback, or economic incentive for sharing. The student also doubts the usefulness or quality of their projects and does not perceive them as valuable assets. |
+| **Who** | A student who uses repositories mainly for coursework compliance and does not maintain a professional portfolio or structured public project showcase. |
+
 ---
 
 ## 5. Journey Maps
