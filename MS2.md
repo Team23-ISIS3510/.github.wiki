@@ -191,14 +191,14 @@
 - Complete audio: 
 - Summary audio: []() 
 
-### Cathe - Student Housing Trust
+### Catherine Jaque - Student Housing Trust
 
 1. Interview 1 - Adrian Hermoso
 - Complete audio: [AdrianHermoso(Interview).mp3](https://github.com/user-attachments/files/24970943/AdrianHermoso.Interview.mp3)
 - Summary audio: []()
 2. Interview 2 - Sergio Zavaleta
-- Complete audio: [SergioZavaleta (Interview).mp3](https://github.com/user-attachments/files/24970973/SergioZavaleta.Interview.mp3)
-- Summary audio: []()
+- Complete audio:[SergioZavaleta (Interview).mp3](https://github.com/user-attachments/files/24970973/SergioZavaleta.Interview.mp3)
+- Summary audio: [SergioZavSummary.mp3](https://github.com/user-attachments/files/24971901/SergioZavSummary.mp3)
 
 ---
 
