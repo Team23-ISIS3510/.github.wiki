@@ -363,6 +363,22 @@
 | **Why** | Payment/contract is the highest-risk point; third-party validation + clear total cost/rules reduces uncertainty enough to commit.|
 | **Who** | Sergio + friend verifier; selected landlord; final room near CU.|
 
+<html>
+<body>
+<!--StartFragment--><h2 data-start="275" data-end="308">Nikol Katherin Rodríguez Ortiz</h2>
+<h3 data-start="310" data-end="371">Situation 1: Arriving Very Early to Secure a Parking Spot</h3>
+<div class="TyagGW_tableContainer"><div tabindex="-1" class="group TyagGW_tableWrapper flex flex-col-reverse w-fit">
+Dimension | Description
+-- | --
+What | Nicolás arrives at the university before 6:00 a.m. to secure a parking spot inside the campus.
+How | He behaves proactively but under constant pressure. He wakes up much earlier than desired and rushes his morning routine. Although this strategy is usually effective, it negatively impacts his comfort and daily rhythm.
+Why | Parking availability is extremely limited and unpredictable. Arriving early is the only reliable method he has found to avoid long queues or being denied entry, thereby reducing uncertainty.
+Who | Nicolás, a Civil Engineering student who commutes daily by car from Funza. He values efficiency but feels constrained by the inadequacies of the parking system.
+
+</div></div><!--EndFragment-->
+</body>
+</html>
+
 ## 5. Journey Maps
 
 ### Tutoring appointments
