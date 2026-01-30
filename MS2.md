@@ -373,7 +373,8 @@
 <img width="1920" height="1080" alt="JourneyMap" src="https://github.com/user-attachments/assets/63903355-fb84-4d9a-8bdf-619afd6a3ad9" />
 
 ### Student Housing Trust
-<img width="1440" height="900" alt="Customer Journey Map Whiteboard" src="https://github.com/user-attachments/assets/331a8a78-dd49-4bc7-a345-b0f891a23259" />
+<img width="1920" height="1080" alt="JourneyMap" src="https://github.com/user-attachments/assets/58ebddc3-04c3-403d-8035-527aae8edf11" />
+
 
 
 ---
