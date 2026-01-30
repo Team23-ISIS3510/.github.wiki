@@ -125,7 +125,8 @@
 
 ### Tutoring appointments
 
-<img width="1024" height="768" alt="Customer Journey Map Whiteboard" src="https://github.com/user-attachments/assets/813e7dbd-7327-447c-a724-5a8bfa5c6af2" />
+<img width="1440" height="810" alt="Customer Journey Map Whiteboard" src="https://github.com/user-attachments/assets/292da007-c04a-4f80-9d5a-43d831b4a554" />
+
 
 ---
 
