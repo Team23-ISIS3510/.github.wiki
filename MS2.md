@@ -182,8 +182,8 @@
 
 ### MaLu - App Repository
 
-- Complete audio: 
-- Summary audio: 
+- Complete audio: [MariaLuciaInterview.mp3](https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/MariaLuciaInterview.mp3)
+- Summary audio: [MariaLuciaSummary](https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/MariaLuciaSummary.mp4)
 
 
 ### Niko
@@ -461,5 +461,5 @@ Designed to professionalize the tutoring experience and manage administrative ov
 Link to navigate the mockup: https://www.figma.com/proto/3OUqJ6kqdpREnNbEri6Gef/Tutoring-Appointments---Calico?node-id=27-79&p=f&t=dpvpkp0ayTiZefbS-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=7%3A5
 
 
-Video:
+Video:https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/TeamPrototype.mp4
 
