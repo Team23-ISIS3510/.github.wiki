@@ -427,31 +427,31 @@
 
 ## 6. Solutions and Brainstorming
 
-### Nikol's Idea Selection and Analysis
+### 6.1 Procedure: Ideation and The "Cutting Room"
+The brainstorming process was initiated as an open exercise to capture all possible functionalities that could solve the academic friction identified in our research. We adopted a two-phase strategy:
 
-After conducting the brainstorming session with the team, from all the proposals presented, the ones that most caught my attention were the following:
+1. **Divergent Ideation:** We began by listing a wide array of features without technical restrictions. This included everything from AI-driven tutoring to physical "waitline" tickets and manual phone number directories.
+2. **Convergence & Filtering:** To arrive at a cohesive solution, we utilized a "Cutting Room" board to evaluate each idea against our interview insights. We focused on eliminating features that did not solve the root causes of student frustration.
 
-#### Selected Ideas:
-1. **Calendar-based scheduling for tutoring sessions**  
-   A feature that allows students to schedule tutoring sessions according to tutor availability, facilitating organization and avoiding coordination problems.
+**Selection & Rejection Logic:**
+* **Rejected Ideas:** We rejected **WhatsApp-based coordination** and **random phone lists** because they perpetuate the "asynchronous waiting" pain and the lack of privacy. **AI Tutors** and **pre-recorded lessons** were discarded because our research showed that users prioritize "Deep Foundational Learning," which is best achieved through high-quality human interaction.
+* **Selected Ideas:** We prioritized **Calendar-based scheduling** and **Two-sided profiles** as the core pillars of the solution. These features directly address the coordination bottleneck and the "trust gamble" identified in our user journey maps.
 
-2. **Ratings or reviews to build trust between students and tutors**  
-   A rating and review system that helps build trust between students and tutors based on previous experiences.
+### 6.2 The Proposed Solution: Integrated Peer-Tutoring Ecosystem
+Based on the synthesized ideas, we have designed an application that bridges the gap between students and tutors through two optimized flows:
 
-3. **App with student profiles showing skills and passed courses**  
-   Student profiles that display their skills and passed courses, allowing for better identification of academic strengths and compatibility with tutors.
+#### **Student Journey Flow**
+Designed to transform the "Discovery" and "Coordination" stages into a seamless experience:
+* **Subject Search & Tutor Selection:** Students can browse subjects, view verified tutor profiles, and check specific academic credentials.
+* **Availability & Scheduling:** Students view the tutor's real-time availability (events) and schedule appointments directly within the app, bypassing manual negotiation.
+* **Session Management & Review:** Users can manage upcoming or past sessions. For past sessions, students can leave reviews, providing the social proof necessary for future users to gauge teaching quality.
 
-#### Proposed Solution:
-After analyzing these ideas, I consider that the best solution is to create an application that integrates these functionalities. This way, a more comprehensive solution is proposed that combines:
-- Organization of tutoring sessions
-- Building trust among users
-- Visibility of students' academic capabilities
-
-#### Decision Rationale:
-This decision is based on:
-- The results obtained during the brainstorming session
-- The problems identified throughout the analysis process
-- The need for an integrated approach rather than isolated features
+#### **Tutor Journey Flow**
+Designed to professionalize the tutoring experience and manage administrative overhead:
+* **Availability Management:** Tutors define their availability by creating "events" that update their public calendar automatically.
+* **Dashboard & Monitoring:** A centralized view allows tutors to track upcoming and past sessions.
+* **Financial Statistics:** Tutors can view detailed stats regarding their earnings, with the ability to filter data by subject or date, and access their full payment history.
+* **Profile & Expansion:** Tutors manage their profiles and current subjects, with the option to apply to tutor new subjects as they advance in their major.
 
 ---
 
