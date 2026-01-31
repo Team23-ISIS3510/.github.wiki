@@ -433,7 +433,7 @@ The brainstorming process was initiated as an open exercise to capture all possi
 1. **Divergent Ideation:** We began by listing a wide array of features without technical restrictions. This included everything from AI-driven tutoring to physical "waitline" tickets and manual phone number directories.
 2. **Convergence & Filtering:** To arrive at a cohesive solution, we utilized a "Cutting Room" board to evaluate each idea against our interview insights. We focused on eliminating features that did not solve the root causes of student frustration.
 
-<img width="1339" height="1299" alt="Brainstorming" src="https://github.com/user-attachments/assets/160672c4-3d95-4e17-9e7b-cc6c091e6e69" />
+<img width="800" height="800" alt="Brainstorming" src="https://github.com/user-attachments/assets/160672c4-3d95-4e17-9e7b-cc6c091e6e69" />
 
 **Selection & Rejection Logic:**
 * **Rejected Ideas:** We rejected **WhatsApp-based coordination** and **random phone lists** because they perpetuate the "asynchronous waiting" pain and the lack of privacy. **AI Tutors** and **pre-recorded lessons** were discarded because our research showed that users prioritize "Deep Foundational Learning," which is best achieved through high-quality human interaction.
