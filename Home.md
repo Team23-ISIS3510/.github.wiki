@@ -13,6 +13,7 @@ Team:
 
 ### Sprint 1 
 [MS2: Design thinking process practic](https://github.com/Team23-ISIS3510/.github/wiki/MS2)
+[MS3: Defining a solution: problem, solution, empathy maps, and personas](https://github.com/Team23-ISIS3510/.github/wiki/MS3)
 
 ### Sprint 2
 
