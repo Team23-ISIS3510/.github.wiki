@@ -2,6 +2,8 @@
 *Defining a solution: problem, solution, empathy maps, and personas*
 
 ---
+###>  Selected Problem: Tutoring Appointment App: Students lack a centralized and reliable system to coordinate peer tutoring sessions, which often leads to wasted time and academic frustration. High-performing students also lack a formal platform to manage their availability and share their expertise in a structured manner.
+
 
 ## 1. Brainstorming Process
 
