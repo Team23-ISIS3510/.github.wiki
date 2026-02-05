@@ -94,20 +94,6 @@ Justify why the selected idea was chosen over the alternatives.
 
 ---
 
-## 3. Problem Description
-
-Describe the selected problem in a clear and structured way.
-
-- Who experiences the problem?
-- In what context does it occur?
-- What pain, inefficiency, or risk does it generate?
-- Why is this problem relevant to address?
-
-This problem description must be consistent with the findings from MS2
-(interviews, situations, and journey maps).
-
----
-
 ## 4. Empathy Maps
 
 Each empathy map corresponds to a different prospective user.
