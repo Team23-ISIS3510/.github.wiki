@@ -120,7 +120,7 @@ Group of 4 → Minimum 4 empathy maps required.
 #### Empathy Map: Felipe – [Tutor]
 
 <img width="900" height="1000" alt="Felipe&#39;s Empathy Map" src="https://github.com/user-attachments/assets/d6feb0a0-deef-4924-8543-164990f942b2" />
-
+>  Created by: Camilo Quimbay.
 ---
 
 ## 5. YX Personas
