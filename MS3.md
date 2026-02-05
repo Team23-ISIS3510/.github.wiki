@@ -94,16 +94,9 @@ Justify why the selected idea was chosen over the alternatives.
 
 ---
 
-## 4. Empathy Maps
+## 3. Empathy Maps
 
-Each empathy map corresponds to a different prospective user.
-Group of 4 → Minimum 4 empathy maps required.
-
----
-
-### Empathy Map Template
-
-#### Empathy Map: Felipe – [Tutor]
+### Empathy Map: Felipe – [Tutor]
 
 <img width="900" height="1100" alt="Felipe&#39;s Empathy Map" src="https://github.com/user-attachments/assets/d6feb0a0-deef-4924-8543-164990f942b2" />
 
@@ -111,36 +104,18 @@ Group of 4 → Minimum 4 empathy maps required.
 
 ---
 
-## 5. YX Personas
+## 4. Personas
 
-Personas are derived from the empathy maps and follow the template provided
-during the C2 workshop.
+### Persona 1 - [Student]
 
-Group of 4 → Minimum 2 personas required.
-
----
-
-### Persona Template
-
-#### Persona 1 - [Tutor]
-
-
-
-#### Persona 2 - [Tutor]
+### Persona 2 - [Tutor]
 
 
 ---
 
-### Personas Summary
+## 5. Solution Description
 
-- Persona 1 – 
-- Persona 2 – 
-
----
-
-## 6. Solution Description
-
-### 6.1 Solution Overview
+### 5.1 Solution Overview
 
 Provide a general description of the selected solution.
 
@@ -150,7 +125,7 @@ Provide a general description of the selected solution.
 
 ---
 
-### 6.2 How the Solution Works
+### 5.2 How the Solution Works
 
 Explain at a high level how the solution operates.
 
@@ -162,7 +137,7 @@ Avoid technical implementation details at this stage.
 
 ---
 
-### 6.3 Alignment with Research
+### 5.3 Alignment with Research
 
 Explicitly connect the solution to insights obtained in MS2.
 
@@ -170,23 +145,3 @@ Explicitly connect the solution to insights obtained in MS2.
 |----------------|------------------|
 | | |
 | | |
-
----
-
-## 7. Consistency and Evolution
-
-Briefly describe how this solution:
-- Is grounded in MS2 findings
-- Will evolve in future micro sprints
-- Maintains consistency in structure and reasoning across deliverables
-
----
-
-## 8. References and Assets
-
-- MS2 interviews and summaries
-- Journey maps
-- Brainstorming artifacts
-- Course-provided templates
-
----
