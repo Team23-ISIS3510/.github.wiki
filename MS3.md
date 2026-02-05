@@ -119,7 +119,7 @@ Group of 4 → Minimum 4 empathy maps required.
 
 #### Empathy Map: Felipe – [Tutor]
 
-<img width="3009" height="4178" alt="Felipe&#39;s Empathy Map" src="https://github.com/user-attachments/assets/d6feb0a0-deef-4924-8543-164990f942b2" />
+<img width="800" height="900" alt="Felipe&#39;s Empathy Map" src="https://github.com/user-attachments/assets/d6feb0a0-deef-4924-8543-164990f942b2" />
 
 ---
 
