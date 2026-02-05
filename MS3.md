@@ -108,7 +108,7 @@ This problem description must be consistent with the findings from MS2
 
 ---
 
-## 4. XY Empathy Maps
+## 4. Empathy Maps
 
 Each empathy map corresponds to a different prospective user.
 Group of 4 → Minimum 4 empathy maps required.
@@ -117,27 +117,9 @@ Group of 4 → Minimum 4 empathy maps required.
 
 ### Empathy Map Template
 
-#### Empathy Map X – [User Type]
+#### Empathy Map: Felipe – [Tutor]
 
-| Section | Description |
-|-------|-------------|
-| Says | |
-| Thinks | |
-| Does | |
-| Feels | |
-| Pains | |
-| Gains | |
-
-[Optional: insert empathy map image here]
-
----
-
-### Empathy Maps Included
-
-- Empathy Map 1 – 
-- Empathy Map 2 – 
-- Empathy Map 3 – 
-- Empathy Map 4 – 
+<img width="3009" height="4178" alt="Felipe&#39;s Empathy Map" src="https://github.com/user-attachments/assets/d6feb0a0-deef-4924-8543-164990f942b2" />
 
 ---
 
