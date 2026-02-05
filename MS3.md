@@ -113,35 +113,29 @@ Justify why the selected idea was chosen over the alternatives.
 
 ---
 
-## 5. Solution Description
+## 5. Selected Solution
 
-### 5.1 Solution Overview
+### 5.1 Solution Description
+The selected solution is a **Multi-Sided Peer-Tutoring App** specifically engineered to bridge the communication and trust gap within the university ecosystem. It moves beyond a simple directory by providing a structured environment where academic support is treated as a professional service rather than an informal favor.
 
-Provide a general description of the selected solution.
-
-- What problem does it solve?
-- Who is it designed for?
-- What core value does it provide?
+The solution is defined by three core value propositions:
+* **Trust Through Transparency:** By integrating review system, the app eliminates the "trust gamble" for students. Users can see exactly which subjects a tutor has mastered and how effectively they explain foundational concepts.
+* **Automated Logistics:** The app centralizes the entire scheduling and notification process. By replacing asynchronous tools like WhatsApp with a live booking engine, it removes the "coordination pain" and reduces the time-to-session from days to minutes.
+* **Professionalization of Peer Mentorship:** The platform provides tutors with a business-ready interface to manage their personal brand. Tutors gain access to performance analytics and financial tracking, transforming their academic knowledge into a scalable and organized source of income.
 
 ---
 
 ### 5.2 How the Solution Works
+The solution operates through two interconnected logic flows that resolve the friction identified in the user journey:
 
-Explain at a high level how the solution operates.
+#### **A. The Student Flow**
+1.  **Direct Subject Discovery:** Students enter the app during an "Academic Crisis." They can search by course name or specific topic to find a list of available tutors.
+2.  **Verified Evaluation:** Students view peer ratings. This ensures the student finds a mentor who matches their learning style.
+3.  **Instant Scheduling:** The student views the tutor’s availability displayed as blocks of free time. They select a slot that fits their own calendar and receive instant confirmation, bypassing the need for back-and-forth texting.
+4.  **Feedback & Quality Control:** After the session, the student can access their "Past Sessions" history to leave a review. This feedback loop incentivizes high-quality teaching and helps future students avoid "superficial" tutors.
 
-- Main components
-- Key user interactions
-- General user flow
-
-Avoid technical implementation details at this stage.
-
----
-
-### 5.3 Alignment with Research
-
-Explicitly connect the solution to insights obtained in MS2.
-
-| Research Insight | Solution Response |
-|----------------|------------------|
-| | |
-| | |
+#### **B. The Tutor Flow: Professional Service Management**
+1.  **Availability Broadcasting:** Tutors like Felipe no longer have to "wait to be found." They post their free hours as "Events" in the system and tag the subjects they are qualified to teach.
+2.  **Notice & Preparation:** Tutors can set "Booking Requirements," such as a 24-hour advance notice or a requirement for the student to upload study materials (Syllabus/Projects) before the session begins. This ensures the tutor is prepared to provide deep, foundational value.
+3.  **Earnings & Performance Analytics:** A private dashboard allows tutors to view their "Statistics," including total earnings, hours taught, and most popular subjects. They can filter these by date to manage their personal finances.
+4.  **Career Expansion:** Tutors can manage their active subject list and "Apply" to tutor new courses as they pass higher-level classes, allowing their tutoring business to grow alongside their academic career.
