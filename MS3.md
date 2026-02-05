@@ -136,20 +136,12 @@ Group of 4 → Minimum 2 personas required.
 
 ### Persona Template
 
-#### Persona Y – [Persona Name]
+#### Persona 1 - [Tutor]
 
-| Attribute | Description |
-|---------|-------------|
-| Age | |
-| Role / Context | |
-| Goals | |
-| Motivations | |
-| Frustrations | |
-| Behaviors | |
-| Technological Context | |
-| Quote | " " |
 
-[Optional: insert persona image here]
+
+#### Persona 2 - [Tutor]
+
 
 ---
 
