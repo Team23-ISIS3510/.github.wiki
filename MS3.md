@@ -1,4 +1,5 @@
-[# MS3 Delivery
+# MS3 Delivery
+
 *Defining a solution: problem, solution, empathy maps, and personas*
 
 ---
