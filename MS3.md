@@ -12,17 +12,17 @@
 
 The brainstorming process was conducted as a collaborative team activity, explicitly applying the ideation techniques learned in class (C2). The goal was to generate a wide range of ideas before narrowing them down during the convergence phase.
 
-The team held **one main brainstorming session** with an approximate duration of **30 minutes**. During this session, the following ideation rules were applied:
+The team held one main brainstorming session with an approximate duration of 30 minutes. During this session, the following ideation rules were applied:
 
 - No judgment or criticism of ideas during generation
 - Quantity over quality to encourage creative exploration
 - Equal participation from all team members
 
-The brainstorming process began with **divergent ideation**, where each team member independently generated ideas related to the problem space. Techniques such as **brainwriting** and **Crazy 8s** were used to quickly produce multiple ideas in a short period of time.
+The brainstorming process began with divergent ideation, where each team member independently generated ideas related to the problem space. Techniques such as brainwriting and Crazy 8s were used to quickly produce multiple ideas in a short period of time.
 
-After the divergent phase, the team applied **affinity mapping** to group similar ideas into thematic categories such as trust, scheduling, communication, and tutor management. Elements of the **SCAMPER** technique were also used to refine and improve existing ideas by modifying or combining features.
+After the divergent phase, the team applied affinity mapping to group similar ideas into thematic categories such as trust, scheduling, communication, and tutor management. Elements of the SCAMPER technique were also used to refine and improve existing ideas by modifying or combining features.
 
-Overall, the brainstorming process was **iterative and collaborative**, with ideas being discussed, merged, and refined collectively by the team to ensure alignment with user needs and research insights.
+Overall, the brainstorming process was iterative and collaborative, with ideas being discussed, merged, and refined collectively by the team to ensure alignment with user needs and research insights.
 
 ---
 
