@@ -123,6 +123,11 @@ The selected idea was chosen because it provides a balanced and comprehensive so
 
 ### Persona 2 - [Tutor]
 
+<img width="900" height="1100" alt="Empathy Map Tutor Moviles" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS3/PersonaTutorMoviles.drawio.png" />
+
+
+
+
 
 ---
 
