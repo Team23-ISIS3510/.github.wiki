@@ -108,6 +108,13 @@ The selected idea was chosen because it provides a balanced and comprehensive so
 <img width="900" height="1100" alt="Screenshot 2026-02-05 at 9 12 43 PM" src="https://github.com/user-attachments/assets/9afa9b4c-afa7-49a4-871f-b6f94513655d" />
 
 > Created by: Paola Jimenez
+
+### Empathy Map: Valentina – [Tutor]
+
+<img width="900" height="1100" alt="Empathy Map Nikol" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/Empathy%20map%20Nikol.jpg" />
+
+> Created by: Katherin Rodriguez
+
 ---
 
 ## 4. Personas
