@@ -127,7 +127,7 @@ The selected idea was chosen because it provides a balanced and comprehensive so
 ## 4. Personas
 
 ### Persona 1 - [Student]
-<img width="3419" height="3676" alt="Customer Journey Map Whiteboard (2)" src="https://github.com/user-attachments/assets/a6e8fb96-3029-488a-bb7b-11eb653a0265" />
+<img width="2400" height="2600" alt="Customer Journey Map Whiteboard (2)" src="https://github.com/user-attachments/assets/a6e8fb96-3029-488a-bb7b-11eb653a0265" />
 
 > Created by: Maria Lucia Benavides and Paola Jimenez
 
