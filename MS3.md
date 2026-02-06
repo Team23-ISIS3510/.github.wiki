@@ -30,15 +30,16 @@ Overall, the brainstorming process was **iterative and collaborative**, with ide
 
 List the main ideas derived from the brainstorming process.
 
-| ID | Nombre de la idea | Descripción |
-|----|------------------|-------------|
-| I1 | Sistema basado en WhatsApp para coordinar citas | Uso de WhatsApp como canal principal para la coordinación de sesiones de tutoría, permitiendo comunicación rápida entre estudiantes y tutores para confirmar horarios y resolver dudas logísticas. |
-| I2 | Calificaciones y reseñas entre estudiantes y tutores | Implementación de un sistema de calificaciones y reseñas que permita a los estudiantes evaluar a los tutores, fortaleciendo la confianza y la transparencia dentro de la plataforma. |
-| I3 | Agendamiento basado en calendario | Sistema de programación de sesiones de tutoría mediante un calendario que muestre la disponibilidad de los tutores en tiempo real. |
-| I4 | Flujo de reserva con disponibilidad y confirmación | Proceso de reserva que integra la disponibilidad del calendario con confirmaciones automáticas de citas o sesiones agendadas. |
-| I5 | Integración del calendario del estudiante | Conexión del calendario personal del estudiante para gestionar su disponibilidad de manera más rápida y evitar cruces de horarios. |
-| I6 | Estadísticas de desempeño e ingresos para tutores | Panel de estadísticas que informe a los tutores sobre su desempeño, número de sesiones dictadas e ingresos generados en la plataforma. |
-| I7 | Guardar favoritos para reagendar rápidamente | Funcionalidad que permite a los estudiantes guardar tutores favoritos para facilitar la reprogramación de futuras sesiones. |
+| ID | Idea Name | Description |
+|----|----------|-------------|
+| I1 | WhatsApp-based system for scheduling coordination | Use of WhatsApp as the main channel for coordinating tutoring sessions, enabling fast communication between students and tutors to confirm schedules and resolve logistical questions. |
+| I2 | Ratings and reviews between students and tutors | Implementation of a ratings and reviews system that allows students to evaluate tutors, strengthening trust and transparency within the platform. |
+| I3 | Calendar-based scheduling | Tutoring session scheduling system based on a calendar that displays tutors’ real-time availability. |
+| I4 | Booking flow with availability and confirmation | Booking process that integrates calendar availability with automatic confirmations of scheduled sessions or appointments. |
+| I5 | Student calendar integration | Integration with the student’s personal calendar to manage availability more quickly and avoid schedule conflicts. |
+| I6 | Performance and income statistics for tutors | Statistics dashboard that provides tutors with insights into their performance, number of sessions delivered, and income generated on the platform. |
+| I7 | Save favorites for quick rescheduling | Feature that allows students to save favorite tutors to easily reschedule future sessions. |
+
 
 
 ---
