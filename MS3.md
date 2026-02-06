@@ -22,6 +22,7 @@ The brainstorming process began with **divergent ideation**, where each team mem
 After the divergent phase, the team applied **affinity mapping** to group similar ideas into thematic categories such as trust, scheduling, communication, and tutor management. Elements of the **SCAMPER** technique were also used to refine and improve existing ideas by modifying or combining features.
 
 Overall, the brainstorming process was **iterative and collaborative**, with ideas being discussed, merged, and refined collectively by the team to ensure alignment with user needs and research insights.
+
 ---
 
 ### 1.2 Generated Ideas
