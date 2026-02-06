@@ -50,7 +50,7 @@ The brainstorming process was documented using a collaborative digital board whe
 During the session, ideas were visually organized to facilitate comparison and discussion. Clear evidence of this process is provided through screenshots of the digital board, showing individual ideas, their grouping, and the resulting analysis.
 
 
-<img width="2677" height="2598" alt="Customer Journey Map Whiteboard (1)" src="https://github.com/user-attachments/assets/34122fb9-758a-4af5-97bb-41cb61d4414f" />
+<img width="1600" height="1500" alt="Customer Journey Map Whiteboard (1)" src="https://github.com/user-attachments/assets/34122fb9-758a-4af5-97bb-41cb61d4414f" />
 
 ---
 
