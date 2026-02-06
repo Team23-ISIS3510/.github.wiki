@@ -112,7 +112,7 @@ The selected idea was chosen because it provides a balanced and comprehensive so
 
 ### Empathy Map: Valentina – [Tutor]
 
-<img width="900" height="1100" alt="Empathy Map Nikol" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/Empathy%20map%20Nikol.jpg" />
+<img width="900" height="1100" alt="Empathy Map Nikol" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS3/Empathy%20map%20Nikol.jpg" />
 
 > Created by: Katherin Rodriguez
 
