@@ -33,19 +33,24 @@ combined, and refined collectively by the team.
 
 List the main ideas derived from the brainstorming process.
 
-| Idea ID | Idea Name | Description |
-|--------|----------|-------------|
-| I1 | | |
-| I2 | | |
-| I3 | | |
-| I4 | | |
+| ID | Nombre de la idea | Descripción |
+|----|------------------|-------------|
+| I1 | Sistema basado en WhatsApp para coordinar citas | Uso de WhatsApp como canal principal para la coordinación de sesiones de tutoría, permitiendo comunicación rápida entre estudiantes y tutores para confirmar horarios y resolver dudas logísticas. |
+| I2 | Calificaciones y reseñas entre estudiantes y tutores | Implementación de un sistema de calificaciones y reseñas que permita a los estudiantes evaluar a los tutores, fortaleciendo la confianza y la transparencia dentro de la plataforma. |
+| I3 | Agendamiento basado en calendario | Sistema de programación de sesiones de tutoría mediante un calendario que muestre la disponibilidad de los tutores en tiempo real. |
+| I4 | Flujo de reserva con disponibilidad y confirmación | Proceso de reserva que integra la disponibilidad del calendario con confirmaciones automáticas de citas o sesiones agendadas. |
+| I5 | Integración del calendario del estudiante | Conexión del calendario personal del estudiante para gestionar su disponibilidad de manera más rápida y evitar cruces de horarios. |
+| I6 | Estadísticas de desempeño e ingresos para tutores | Panel de estadísticas que informe a los tutores sobre su desempeño, número de sesiones dictadas e ingresos generados en la plataforma. |
+| I7 | Guardar favoritos para reagendar rápidamente | Funcionalidad que permite a los estudiantes guardar tutores favoritos para facilitar la reprogramación de futuras sesiones. |
+
 
 ---
 
 ### 1.3 Brainstorming Evidence
 
-Provide clear evidence of the brainstorming process (e.g., screenshots of digital boards,
-photos of sketches, or post-its).
+The brainstorming process was documented using a collaborative digital board where all team members contributed ideas through virtual sticky notes. These ideas included proposed features, user flows, and value propositions related to tutoring coordination, trust-building, and availability management.
+
+During the session, ideas were visually organized to facilitate comparison and discussion. Clear evidence of this process is provided through screenshots of the digital board, showing individual ideas, their grouping, and the resulting analysis.
 
 [Insert brainstorming images here]
 
@@ -55,42 +60,42 @@ photos of sketches, or post-its).
 
 ### 2.1 Decision Criteria
 
-Explain the criteria used to evaluate and compare the ideas generated during
-brainstorming.
+To evaluate and compare the ideas generated during brainstorming, the team defined the following decision criteria:
 
-Examples:
-- Alignment with user pain points
-- Impact on users
-- Feasibility within the semester
-- Scope and complexity
-- Consistency with MS2 interviews, situations, and journey maps
+- **Alignment with user pain points:** Priority was given to ideas that directly addressed problems identified in MS2, such as scheduling difficulties, lack of trust in tutors, and inefficient communication.
+- **Impact on users:** The potential of each idea to significantly improve the experience of both students and tutors was considered.
+- **Feasibility within the semester:** Ideas were evaluated based on whether they could realistically be designed and prototyped within the available time and resources.
+- **Scope and complexity:** Ideas with excessive technical complexity were deprioritized to keep the project manageable.
+- **Consistency with MS2 research:** Preference was given to ideas supported by interviews, situations, and user journey maps from MS2.
+
 
 ---
 
 ### 2.2 Convergence Technique
 
-Describe the convergence strategy used, clearly referencing a technique taught in class.
+The team used a combination of **affinity mapping** and a **value vs. complexity matrix** as the convergence strategy.
 
-Examples:
-- Dot voting
-- Impact vs. effort matrix
-- Value vs. complexity matrix
-- MoSCoW prioritization
+**Step-by-step process:**
 
-Explain step by step how ideas were filtered and how the final idea emerged.
+1. All brainstorming ideas were grouped by affinity into categories such as trust, scheduling logistics, communication, and tutor management.
+2. Each idea was then evaluated using a **value vs. complexity matrix**.
+3. Ideas with **high user value and low to medium complexity** were prioritized, while ideas with low impact or high complexity were discarded or postponed.
+4. This filtering process highlighted the importance of a structured scheduling system supported by trust mechanisms such as ratings and reviews.
+5. The remaining ideas were consolidated into a single, coherent solution addressing the main user pain points.
+
 
 ---
 
 ### 2.3 Selected Idea Justification
 
-Justify why the selected idea was chosen over the alternatives.
+The selected idea was chosen because it provides a balanced and comprehensive solution compared to the alternatives.
 
 | Criterion | Justification |
 |---------|---------------|
-| User value | |
-| Feasibility | |
-| Research alignment | |
-| Semester scope | |
+| User value | The solution directly addresses core user problems, including tutoring coordination, lack of trust, and informal communication processes. |
+| Feasibility | The proposed features can be implemented and prototyped within the semester using familiar technologies and manageable complexity. |
+| Research alignment | The solution is strongly aligned with MS2 findings, including interviews and user journey maps that highlight the need for a centralized and reliable system. |
+| Semester scope | The scope is appropriate for an academic project, allowing depth in user experience design without exceeding time constraints. |
 
 ---
 
