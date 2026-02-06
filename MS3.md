@@ -49,7 +49,8 @@ The brainstorming process was documented using a collaborative digital board whe
 
 During the session, ideas were visually organized to facilitate comparison and discussion. Clear evidence of this process is provided through screenshots of the digital board, showing individual ideas, their grouping, and the resulting analysis.
 
-[Insert brainstorming images here]
+
+<img width="2677" height="2598" alt="Customer Journey Map Whiteboard (1)" src="https://github.com/user-attachments/assets/34122fb9-758a-4af5-97bb-41cb61d4414f" />
 
 ---
 
@@ -116,11 +117,19 @@ The selected idea was chosen because it provides a balanced and comprehensive so
 
 > Created by: Katherin Rodriguez
 
+### Empathy Map: Ana Maria – [Student]
+<img width="415" height="554" alt="image" src="https://github.com/user-attachments/assets/8a69c4b5-8473-43c0-b3a7-4aa6744f83e0" />
+
+> Created by: Maria Lucia Benavides Dominguez
+
 ---
 
 ## 4. Personas
 
 ### Persona 1 - [Student]
+<img width="3419" height="3676" alt="Customer Journey Map Whiteboard (2)" src="https://github.com/user-attachments/assets/a6e8fb96-3029-488a-bb7b-11eb653a0265" />
+
+> Created by: Maria Lucia Benavides and Paola Jimenez
 
 ### Persona 2 - [Tutor]
 
