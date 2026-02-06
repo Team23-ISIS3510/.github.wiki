@@ -1,4 +1,4 @@
-# MS3 Delivery
+[# MS3 Delivery
 *Defining a solution: problem, solution, empathy maps, and personas*
 
 ---
@@ -102,6 +102,11 @@ Justify why the selected idea was chosen over the alternatives.
 
 >  Created by: Camilo Quimbay.
 
+### Empathy Map: Indra – [Student]
+
+<img width="900" height="1100" alt="Screenshot 2026-02-05 at 9 12 43 PM" src="https://github.com/user-attachments/assets/9afa9b4c-afa7-49a4-871f-b6f94513655d" />
+
+> Created by: Paola Jimenez
 ---
 
 ## 4. Personas
@@ -139,3 +144,4 @@ The solution operates through two interconnected logic flows that resolve the fr
 2.  **Notice & Preparation:** Tutors can set "Booking Requirements," such as a 24-hour advance notice or a requirement for the student to upload study materials (Syllabus/Projects) before the session begins. This ensures the tutor is prepared to provide deep, foundational value.
 3.  **Earnings & Performance Analytics:** A private dashboard allows tutors to view their "Statistics," including total earnings, hours taught, and most popular subjects. They can filter these by date to manage their personal finances.
 4.  **Career Expansion:** Tutors can manage their active subject list and "Apply" to tutor new courses as they pass higher-level classes, allowing their tutoring business to grow alongside their academic career.
+](https://github.com/Team23-ISIS3510/.github.git)
