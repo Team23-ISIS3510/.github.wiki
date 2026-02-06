@@ -118,7 +118,7 @@ The selected idea was chosen because it provides a balanced and comprehensive so
 > Created by: Katherin Rodriguez
 
 ### Empathy Map: Ana Maria – [Student]
-<img width="415" height="554" alt="image" src="https://github.com/user-attachments/assets/8a69c4b5-8473-43c0-b3a7-4aa6744f83e0" />
+<img width="900" height="1100" alt="image" src="https://github.com/user-attachments/assets/8a69c4b5-8473-43c0-b3a7-4aa6744f83e0" />
 
 > Created by: Maria Lucia Benavides Dominguez
 
