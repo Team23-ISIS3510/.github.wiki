@@ -12,7 +12,7 @@
 
 The brainstorming process was conducted as a collaborative team activity, explicitly applying the ideation techniques learned in class (C2). The goal was to generate a wide range of ideas before narrowing them down during the convergence phase.
 
-The team held **one main brainstorming session** with an approximate duration of **60–90 minutes**. During this session, the following ideation rules were applied:
+The team held **one main brainstorming session** with an approximate duration of **30 minutes**. During this session, the following ideation rules were applied:
 
 - No judgment or criticism of ideas during generation
 - Quantity over quality to encourage creative exploration
