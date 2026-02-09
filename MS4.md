@@ -28,11 +28,15 @@ The proposed solution is a **Peer-Tutoring Marketplace** designed to professiona
 
 *Mapping core problems to existing workarounds and our proposed technical features.*
 
+## 3. Problems-Alternative-Solutions (PAS)
+
+*Mapping core problems to existing workarounds and our proposed technical features.*
+
 | # | Problem | Alternative (Current Workaround) | Proposed Solution (Feature) |
 |---|---------|---------------------------------|-----------------------------|
-| 1 |         |                                 |                             |
-| 2 |         |                                 |                             |
-| 3 |         |                                 |                             |
+| 1 | **Discovery Gap:** Difficulty finding students who specifically need help in his areas of expertise (e.g., Python). | Relying on "word of mouth" or waiting for students to approach him randomly in person or through fragmented groups. | **Public Tutor Profiles with Subject Tags:** A centralized marketplace where tutors broadcast their expertise, making them instantly discoverable to the right students. |
+| 2 | **Scheduling Friction:** The "delay" and manual labor required to sync his personal calendar with a student's via chat. | Manual back-and-forth negotiation through WhatsApp, leading to confusion and wasted time before a session is confirmed. | **Disponibility Events (Live Calendar):** Tutors post their free hours as bookable slots, allowing students to schedule instantly without the tutor needing to reply manually. |
+| 3 | **Lack of Professional Oversight:** Difficulty tracking total earnings, session history, and payment status across multiple students. | Manually tracking payments in notes or relying on bank app history (Nequi/Bancolombia) to remember who has paid and for what subject. | **Tutor Management Dashboard & Stats:** A private interface that organizes upcoming sessions, payment history, and provides earning statistics filterable by date and subject. |
 | 4 |         |                                 |                             |
 | 5 |         |                                 |                             |
 | 6 |         |                                 |                             |
