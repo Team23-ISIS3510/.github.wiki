@@ -28,11 +28,7 @@ The proposed solution is a **Peer-Tutoring Marketplace** designed to professiona
 
 *Mapping core problems to existing workarounds and our proposed technical features.*
 
-## 3. Problems-Alternative-Solutions (PAS)
-
-*Mapping core problems to existing workarounds and our proposed technical features.*
-
-| # | Problem | Alternative (Current Workaround) | Proposed Solution (Feature) |
+| # | Problem | Alternative | Proposed Solution (Feature) |
 |---|---------|---------------------------------|-----------------------------|
 | 1 | **Discovery Gap:** Difficulty finding students who specifically need help in his areas of expertise (e.g., Python). | Relying on "word of mouth" or waiting for students to approach him randomly in person or through fragmented groups. | **Public Tutor Profiles with Subject Tags:** A centralized marketplace where tutors broadcast their expertise, making them instantly discoverable to the right students. |
 | 2 | **Scheduling Friction:** The "delay" and manual labor required to sync his personal calendar with a student's via chat. | Manual back-and-forth negotiation through WhatsApp, leading to confusion and wasted time before a session is confirmed. | **Disponibility Events (Live Calendar):** Tutors post their free hours as bookable slots, allowing students to schedule instantly without the tutor needing to reply manually. |
