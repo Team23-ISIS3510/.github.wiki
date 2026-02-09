@@ -7,10 +7,10 @@
 ## 1. Problem and Solution Description
 
 ### 1.1 Selected Problem
-> [Insert description here] Example: Students lack a centralized and reliable system to coordinate peer tutoring sessions, leading to academic frustration and inefficient use of time for both tutors and students.
+Students face a fragmented and inefficient academic support ecosystem characterized by a "discovery gap" and significant "coordination friction." Currently, students in academic crisis rely on informal, decentralized channels like WhatsApp or word-of-mouth, which leads to long waiting periods—sometimes exceeding 48 hours—to confirm a simple tutoring session. Furthermore, there is a lack of transparency regarding teaching quality; students often "gamble" their time and money on tutors who provide superficial answers rather than the foundational understanding required for long-term academic success. This disorganization affects tutors as well, who struggle to find students in need despite having the availability and expertise to help.
 
 ### 1.2 Proposed Solution
-> [Insert description here] Example: A Multi-Sided Peer-Tutoring App that centralizes scheduling through a live booking engine, establishes trust via a peer-review system, and professionalizes mentorship with tutor performance analytics.
+The proposed solution is a **Multi-Sided Peer-Tutoring Marketplace** designed to professionalize and streamline the academic assistance process. The platform centralizes the tutor-student connection through a **Synchronous Booking Engine** that allows for real-time scheduling based on the tutor's pre-defined "disponibility events," eliminating the need for back-and-forth texting. To ensure high-quality mentorship, the system implements **Verified Academic Profiles** and a **Peer-Review System** focused on teaching depth and foundational mastery. Additionally, the solution empowers tutors with a **Professional Management Dashboard**, offering earning statistics and requirement settings (such as advance notice and study material requests), transforming peer-tutoring into a scalable, organized, and reliable academic economy.
 
 ---
 
