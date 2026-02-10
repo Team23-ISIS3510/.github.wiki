@@ -56,8 +56,8 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 | Type | ID | Business Question |
 |------|----|-------------------|
 | **Type 1** | BQ1 | |
-| **Type 2** | BQ2 | For a student currently searching for a subject, which available tutors have a 'Foundational Mastery' rating higher than 4.5 and an open slot within the next 4 hours to resolve the coordination gap? |
-|            | BQ3 | Based on the tutor's current 'disponibility events,' which high-demand time slots are currently missing from their schedule where students are most actively searching for their specific expertise? |
+| **Type 2** | BQ2 | For a student currently searching for a subject, which available tutors have a rating higher than 4.5 and an open slot within the next 4 hours to resolve the coordination gap? |
+|            | BQ3 | Based on the tutor's current disponibility events, which high-demand time slots are currently missing from their schedule where students are most actively searching for their specific expertise? |
 |            | BQ4 | |
 |            | BQ5 | |
 | **Type 3** | BQ6 | |
