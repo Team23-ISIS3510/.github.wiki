@@ -59,11 +59,11 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 | **Type 2** | BQ2 | For a student currently searching for a subject, which available tutors have a rating higher than 4.5 and an open slot within the next 4 hours to resolve the coordination gap? |
 |            | BQ3 | Based on the tutor's current disponibility events, which high-demand time slots are currently missing from their schedule where students are most actively searching for their specific expertise? |
 |            | BQ4 | For a student searching for help right now, which available tutors best match their topic, budget, and preferred modality, and can they book the earliest slot within the next few hours without any back-and-forth? |
-|            | BQ5 | |
+|            | BQ5 |For a student who has booked multiple sessions in the same subject, which tutors have historically provided the highest teaching-depth scores and lowest cancellation rates, in order to recommend the most reliable option for their next urgent booking? |
 | **Type 3** | BQ6 |Which core feature set is most used and most retained over time (reviews, scheduling, tutor dashboard), and which features show low adoption that suggest redesign or removal? |
-|            | BQ7 | |
+|            | BQ7 |Which tutor-side features (availability events, dashboard analytics, reviews, earnings tracking) correlate most strongly with higher tutor retention and increased session volume over time? |
 |            | BQ8 | |
-| **Type 4** | BQ9 | |
+| **Type 4** | BQ9 |Which tutor segments (by subject, rating, and demand level) are most likely to adopt premium visibility or featured placement options, and how would this impact overall marketplace revenue without degrading student trust? |
 | **Type 5** | BQ10| |
 
 ---
