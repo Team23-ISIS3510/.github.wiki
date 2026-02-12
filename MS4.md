@@ -37,7 +37,7 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 | 5 |**Uncertainty of Tutor Quality**: Students cannot assess whether a tutor will provide deep conceptual understanding or just quick answers. |Trial-and-error sessions that waste time and money, or relying on vague recommendations like “he’s good.”|Teaching-Depth Peer Reviews: Post-session reviews focused on clarity, depth, and conceptual mastery rather than generic star ratings.|
 | 6 |**Slow Response During Academic Crisis:** Students needing urgent help (e.g., before an exam) wait hours or days for tutor confirmation.|Posting repeatedly in multiple WhatsApp groups and hoping someone responds in time.|Real-Time Booking Engine: Students instantly book available tutors without waiting for manual confirmation.|
 | 7 |**Tutor Availability Is Invisible:** Tutors with free time remain idle because students don’t know they’re available right now.|Tutors broadcast availability manually via stories, messages, or repeated group posts.|Live Availability Broadcasting: Tutor disponibility events automatically surface to students searching at that moment.|
-| 8 |         |                                 |                             |
+| 8 |**Lack of Feedback Loop for Tutors:** Tutors have no structured visibility into their teaching performance, limiting continuous improvement and trust-building with students. | Tutors rely on informal comments from students or receive no feedback at all after sessions. | **Structured Post-Session Feedback & Analytics:** After each session, students submit structured feedback (clarity, depth, pacing). Aggregated analytics are displayed in the tutor dashboard to support continuous improvement and increase trust. |
 
 ---
 
