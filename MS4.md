@@ -56,8 +56,8 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 | Type | ID | Business Question |
 |------|----|-------------------|
 | **Type 1** | BQ1 | How stable and performant is the application during peak academic periods (crash rate, API latency, and failed booking/payment events)? |
-| **Type 2** | BQ2 | For a student currently searching for a subject, which available tutors have a rating higher than 4.5 and an open slot within the next 4 hours to resolve the coordination gap? |
-|            | BQ3 | Based on the tutor's current availability events, which high-demand time slots are currently missing from their schedule where students are most actively searching for their specific expertise? |
+| **Type 2** | BQ2 | Which tutors with a rating > 4.5 are available for a session within the next 4 hours? |
+|            | BQ3 | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? |
 |            | BQ4 | For a student searching for help right now, can they book the earliest slot within the next few hours without any back-and-forth? |
 |            | BQ5 |Which tutors have the highest teaching-depth scores and lowest cancellation rates for repeat subject bookings? |
 | **Type 3** | BQ6 |Which core feature set is most used and most retained over time (reviews, scheduling, tutor dashboard)? |
