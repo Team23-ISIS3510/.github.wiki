@@ -59,11 +59,11 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 | **Type 2** | BQ2 | For a student currently searching for a subject, which available tutors have a rating higher than 4.5 and an open slot within the next 4 hours to resolve the coordination gap? |
 |            | BQ3 | Based on the tutor's current availability events, which high-demand time slots are currently missing from their schedule where students are most actively searching for their specific expertise? |
 |            | BQ4 | For a student searching for help right now, can they book the earliest slot within the next few hours without any back-and-forth? |
-|            | BQ5 |For a student who has booked multiple sessions in the same subject, which tutors have historically provided the highest teaching-depth scores and lowest cancellation rates, in order to recommend the most reliable option for their next urgent booking? |
+|            | BQ5 |Which tutors have the highest teaching-depth scores and lowest cancellation rates for repeat subject bookings? |
 | **Type 3** | BQ6 |Which core feature set is most used and most retained over time (reviews, scheduling, tutor dashboard)? |
 |            | BQ7 |Which student-side features (tutor search filters, session reminders, saved tutors, and review visibility) correlate most strongly with higher booking frequency and repeat session rates over time? |
 |            | BQ8 |What percentage of booked sessions originate from the “Combined availability” view versus the standard search results with specific availability? |
-| **Type 4** | BQ9 |Which tutor segments (by subject, rating, and demand level) are most likely to adopt premium visibility or featured placement options, and how would this impact overall marketplace revenue without degrading student trust? |
+| **Type 4** | BQ9 |Which tutor segments are most likely to adopt premium visibility, and how would this affect marketplace revenue and student trust? |
 | **Type 5** | BQ10|What is the student drop-off rate at the pre-payment step of the tutoring session booking flow during exam weeks under the current mandatory pre-payment policy?|
 
 ---
