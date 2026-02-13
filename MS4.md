@@ -61,7 +61,7 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 |            | BQ4 | For a student searching for help right now, can they book the earliest slot within the next few hours without any back-and-forth? |
 |            | BQ5 |For a student who has booked multiple sessions in the same subject, which tutors have historically provided the highest teaching-depth scores and lowest cancellation rates, in order to recommend the most reliable option for their next urgent booking? |
 | **Type 3** | BQ6 |Which core feature set is most used and most retained over time (reviews, scheduling, tutor dashboard)? |
-|            | BQ7 |Which tutor-side features (availability events, dashboard analytics, reviews, earnings tracking) correlate most strongly with higher tutor retention and increased session volume over time? |
+|            | BQ7 |Which student-side features (tutor search filters, session reminders, saved tutors, and review visibility) correlate most strongly with higher booking frequency and repeat session rates over time? |
 |            | BQ8 |What percentage of booked sessions originate from the “Combined availability” view versus the standard search results with specific availability? |
 | **Type 4** | BQ9 |Which tutor segments (by subject, rating, and demand level) are most likely to adopt premium visibility or featured placement options, and how would this impact overall marketplace revenue without degrading student trust? |
 | **Type 5** | BQ10|What is the student drop-off rate at the pre-payment step of the tutoring session booking flow during exam weeks under the current mandatory pre-payment policy?|
