@@ -15,7 +15,7 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 ---
 
 ## 2. Analytics Persona
-<img width="1000" height="1000" alt="AnalyticsPersona" src="https://github.com/user-attachments/assets/68e9ef57-64ca-4f50-a1e7-b7f15dc282fa" />
+<img width="1500" height="1200" alt="AnalyticsPersona" src="https://github.com/user-attachments/assets/68e9ef57-64ca-4f50-a1e7-b7f15dc282fa" />
 
 ---
 
