@@ -30,34 +30,15 @@ Clearly state the value delivered to users and stakeholders.
 
 ## 2. PAS (Problem–Agitation–Solution)
 
-> Use the YX PAS structure as defined in class.
 
-### PAS 1
-- **Problem:**  
-- **Agitation:**  
-- **Solution:**  
 
-### PAS 2
-- **Problem:**  
-- **Agitation:**  
-- **Solution:**  
-
-### PAS 3
-- **Problem:**  
-- **Agitation:**  
-- **Solution:**  
-
-<!-- Repeat until the required number of PAS is completed -->
+<!-- Add table -->
 
 ---
 
 ## 3. Context Canvas
 
-> Must follow the MS3-O1 Context Canvas template provided by the course.
-
 ### Context Canvas
-Insert the Context Canvas image or diagram below.  
-Ensure the image is clear and readable.
 
 [Insert Context Canvas Image Here]
 
@@ -66,95 +47,38 @@ Ensure the image is clear and readable.
 
 ## 4. Personas
 
-> Use the official course persona template.
-
 ### Persona 1 – Prospective
-- **Name:**  
-- **Profile Summary:**  
-- **Goals:**  
-- **Frustrations:**  
-- **Needs:**  
-- **Context of Use:**  
+
 
 ### Persona 2 – Prospective
-- **Name:**  
-- **Profile Summary:**  
-- **Goals:**  
-- **Frustrations:**  
-- **Needs:**  
-- **Context of Use:**  
+
 
 ### Persona 3 – Analytics Persona
-- **Name:**  
-- **Data Focus:**  
-- **Goals:**  
-- **Metrics of Interest:**  
+
 
 ---
 
 ## 5. Empathy Maps
 
-> Each empathy map must explicitly relate to the selected problems.
-
 ### Empathy Map 1
-- **Thinks:**  
-- **Sees:**  
-- **Feels:**  
-- **Does:**  
+ 
 
 ### Empathy Map 2
-- **Thinks:**  
-- **Sees:**  
-- **Feels:**  
-- **Does:**  
+ 
 
 ### Empathy Map 3
-- **Thinks:**  
-- **Sees:**  
-- **Feels:**  
-- **Does:**  
 
-<!-- Add more empathy maps if required by team size -->
 
 ---
 
 ## 6. Business Questions
 
-> Total: 14 business questions, following the required distribution.
-
-### Type 1 Questions
-1.  
-2.  
-
-### Type 2 Questions
-3.  
-4.  
-5.  
-6.  
-
-### Type 3 Questions
-7.  
-8.  
-9.  
-10.  
-
-### Type 4 Questions
-11.  
-12.  
-
-### Type 5 Questions
-13.  
-14.  
-
+[Add the table for BQ]
 ---
 
-## 7. Value-Driven (VD) Map
-
-> Must include all 14 business questions and their data sources.
+## 7. VD Map
 
 ### VD Map
-Insert the VD Map image below.  
-All data sources must be obtainable through the solution or publicly available.
 
 [Insert VD Map Image Here]
 
@@ -207,4 +131,3 @@ All data sources must be obtainable through the solution or publicly available.
 - **App Status and Context:**  
 - **Change in Context:**  
 - **System Reaction:**  
-
