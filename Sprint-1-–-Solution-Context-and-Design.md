@@ -3,10 +3,10 @@
 ## General Information
 - **Sprint:** Sprint 1 – Solution Context and Design  
 - **Team Members:**  
-  * Daniel Camilo Quimbay Velasquez [d.quimbay@uniandes.edu.co](mailto:d.quimbay@uniandes.edu.co)
-  * Nikol Katherine Rodriguez Ortiz [nk.rodriguez@uniandes.edu.co](mailto:nk.rodriguez@uniandes.edu.co)
-  * Paola Catherine Jimenez Jaque [p.jimenezj@uniandes.edu.co](mailto:p.jimenezj@uniandes.edu.co)
-  * Maria Lucia Benavides Domínguez [m.benavidesd@uniandes.edu.co](mailto:m.benavidesd@uniandes.edu.co) 
+    * Daniel Camilo Quimbay Velasquez [d.quimbay@uniandes.edu.co](mailto:d.quimbay@uniandes.edu.co)
+    * Nikol Katherine Rodriguez Ortiz [nk.rodriguez@uniandes.edu.co](mailto:nk.rodriguez@uniandes.edu.co)
+    * Paola Catherine Jimenez Jaque [p.jimenezj@uniandes.edu.co](mailto:p.jimenezj@uniandes.edu.co)
+    * Maria Lucia Benavides Domínguez [m.benavidesd@uniandes.edu.co](mailto:m.benavidesd@uniandes.edu.co) 
 
 
 ---
