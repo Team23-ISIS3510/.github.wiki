@@ -18,7 +18,7 @@ Team:
 
 [MS4: Business context, analytical modeling, and architectural foundations](https://github.com/Team23-ISIS3510/.github/wiki/MS4)
 
-[Activity SPRINT 1]()
+[Activity SPRINT 1](https://github.com/Team23-ISIS3510/.github/wiki/Sprint-1-%E2%80%93-Solution-Context-and-Design)
 
 ### Sprint 2
 
