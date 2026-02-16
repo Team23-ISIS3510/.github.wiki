@@ -3,12 +3,11 @@
 ## General Information
 - **Sprint:** Sprint 1 – Solution Context and Design  
 - **Team Members:**  
-  - Name 1  
-  - Name 2  
-  - Name 3  
-  - Name 4  
-  - Name 5  
-  - Name 6  
+  - Maria Lucia Benavides Domínguez 
+  - Nikol Katherine Rodriguez Ortiz  
+  - Catherine  
+  - Daniel Camilo Quimbay Velasquez  
+
 
 ---
 
