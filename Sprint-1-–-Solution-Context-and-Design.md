@@ -14,11 +14,12 @@
 ## 1. Problem, Solution, Revenue Model, and Value Proposition
 
 ### 1.1 Problem Description
-Provide a clear and concise description of the selected problem.  
-Explain who is affected, why the problem exists, and its relevance.
+The university peer-tutoring ecosystem is currently paralyzed by structural disorganization, relying on informal, decentralized channels like WhatsApp that create a significant "coordination and discovery gap." This fragmentation forces students into a 48-hour confirmation void while preventing qualified tutors from efficiently broadcasting their availability to those in need. Because there is no centralized platform for academic transparency, students are forced into a "quality gamble," risking time and money on superficial assistance rather than the deep foundational understanding required for long-term success. Ultimately, this lack of a formal marketplace transforms what should be a simple academic exchange into a frustrating, inefficient, and unreliable process for both parties.
+
 
 ### 1.2 Proposed Solution
-Describe the proposed solution and how it addresses the identified problem.
+Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal negotiation with a professionalized, dual-sided ecosystem built on a synchronous booking engine and verified academic transparency. By centralizing the tutor-student connection, the platform allows students to move instantly from "academic crisis" to a confirmed session via real-time scheduling and verified tutor profiles that emphasize teaching depth. Simultaneously, the platform empowers tutors by providing a professional management dashboard to track performance, earnings, and availability, effectively transforming fragmented peer-help into a reliable, scalable, and data-driven academic economy.
+
 
 ### 1.3 Revenue Model
 Explain how the solution generates value and revenue.
@@ -31,8 +32,18 @@ Clearly state the value delivered to users and stakeholders.
 ## 2. PAS (Problem–Agitation–Solution)
 
 
+| # | Problem | Alternative | Proposed Solution (Feature) |
+|---|---------|---------------------------------|-----------------------------|
+| 1 | **Discovery Gap:** Difficulty finding students who specifically need help in his areas of expertise (e.g., Python). | Relying on "word of mouth" or waiting for students to approach him randomly in person or through fragmented groups. | **Public Tutor Profiles with Subject Tags:** A centralized marketplace where tutors broadcast their expertise, making them instantly discoverable to the right students. |
+| 2 | **Scheduling Friction:** The "delay" and manual labor required to sync his personal calendar with a student's via chat. | Manual back-and-forth negotiation through WhatsApp, leading to confusion and wasted time before a session is confirmed. | **Disponibility Events (Live Calendar):** Tutors post their free hours as bookable slots, allowing students to schedule instantly without the tutor needing to reply manually. |
+| 3 | **Lack of Professional Oversight:** Difficulty tracking total earnings, session history, and payment status across multiple students. | Manually tracking payments in notes or relying on bank app history (Nequi/Bancolombia) to remember who has paid and for what subject. | **Tutor Management Dashboard & Stats:** A private interface that organizes upcoming sessions, payment history, and provides earning statistics filterable by date and subject. |
+| 4 | **No-show and cancellation risk:** The student loses their only study window when a tutor cancels late or doesn’t show. | Double-booking multiple tutors “just in case” or relying on informal promises in chat | Confirmation + Deposit + Cancellation Policy. One-tap confirmation with automated reminders, optional small deposit/hold, and a clear policy that prioritizes reliable tutors and reduces no-shows|
+| 5 |**Uncertainty of Tutor Quality**: Students cannot assess whether a tutor will provide deep conceptual understanding or just quick answers. |Trial-and-error sessions that waste time and money, or relying on vague recommendations like “he’s good.”|Teaching-Depth Peer Reviews: Post-session reviews focused on clarity, depth, and conceptual mastery rather than generic star ratings.|
+| 6 |**Slow Response During Academic Crisis:** Students needing urgent help (e.g., before an exam) wait hours or days for tutor confirmation.|Posting repeatedly in multiple WhatsApp groups and hoping someone responds in time.|Real-Time Booking Engine: Students instantly book available tutors without waiting for manual confirmation.|
+| 7 |**Tutor Availability Is Invisible:** Tutors with free time remain idle because students don’t know they’re available right now.|Tutors broadcast availability manually via stories, messages, or repeated group posts.|Live Availability Broadcasting: Tutor disponibility events automatically surface to students searching at that moment.|
+| 8 |**Lack of Feedback Loop for Tutors:** Tutors have no structured visibility into their teaching performance, limiting continuous improvement and trust-building with students. | Tutors rely on informal comments from students or receive no feedback at all after sessions. | **Structured Post-Session Feedback & Analytics:** After each session, students submit structured feedback (clarity, depth, pacing). Aggregated analytics are displayed in the tutor dashboard to support continuous improvement and increase trust. |
 
-<!-- Add table -->
+---
 
 ---
 
@@ -47,33 +58,63 @@ Clearly state the value delivered to users and stakeholders.
 
 ## 4. Personas
 
-### Persona 1 – Prospective
+### Persona 1 – Tutor
 
+<img width="900" height="1100" alt="Empathy Map Tutor Moviles" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS3/PersonaTutorMoviles.drawio.png" />
 
-### Persona 2 – Prospective
+### Persona 2 – Student
+
+<img width="900" height="1100" alt="Customer Journey Map Whiteboard (2)" src="https://github.com/user-attachments/assets/a6e8fb96-3029-488a-bb7b-11eb653a0265" />
 
 
 ### Persona 3 – Analytics Persona
 
+<img width="1500" height="1200" alt="AnalyticsPersona" src="https://github.com/user-attachments/assets/68e9ef57-64ca-4f50-a1e7-b7f15dc282fa" />
 
 ---
 
 ## 5. Empathy Maps
 
-### Empathy Map 1
+### Empathy Map 1 - Felipe [Tutor]
+<img width="900" height="1100" alt="Felipe&#39;s Empathy Map" src="https://github.com/user-attachments/assets/d6feb0a0-deef-4924-8543-164990f942b2" />
+
+### Empathy Map 2 - Indra [Student]
+
+<img width="900" height="1100" alt="Screenshot 2026-02-05 at 9 12 43 PM" src="https://github.com/user-attachments/assets/9afa9b4c-afa7-49a4-871f-b6f94513655d" />
  
 
-### Empathy Map 2
- 
+### Empathy Map 3 - Ana Maria [Student]
 
-### Empathy Map 3
+<img width="900" height="1100" alt="Empathy Map Nikol" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS3/Empathy%20map%20Nikol.jpg" />
 
 
 ---
 
 ## 6. Business Questions
 
-[Add the table for BQ]
+| Type | ID | Business Question |
+|------|----|-------------------|
+| **Type 1** | BQ1 | How stable and performant is the application during peak academic periods (crash rate, API latency, and failed booking/payment events)? |
+| **Type 2** | BQ2 | Which tutors with a rating > 4.5 are available for a session within the next 4 hours? |
+|            | BQ3 | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? |
+|            | BQ4 | For a student searching for help right now, can they book the earliest slot within the next few hours without any back-and-forth? |
+|            | BQ5 |Which tutors have the highest teaching-depth scores and lowest cancellation rates for repeat subject bookings? |
+| **Type 3** | BQ6 |Which core feature set is most used and most retained over time (reviews, scheduling, tutor dashboard)? |
+|            | BQ7 |Which student-side features (tutor search filters, session reminders, saved tutors, and review visibility) correlate most strongly with higher booking frequency and repeat session rates over time? |
+|            | BQ8 |What percentage of booked sessions originate from the “Combined availability” view versus the standard search results with specific availability? |
+| **Type 4** | BQ9 |Which tutor segments are most likely to adopt premium visibility, and how would this affect marketplace revenue and student trust? |
+| **Type 5** | BQ10|What is the student drop-off rate at the pre-payment step of the tutoring session booking flow during exam weeks under the current mandatory pre-payment policy?|| Type | ID | Business Question |
+|------|----|-------------------|
+| **Type 1** | BQ1 | How stable and performant is the application during peak academic periods (crash rate, API latency, and failed booking/payment events)? |
+| **Type 2** | BQ2 | Which tutors with a rating > 4.5 are available for a session within the next 4 hours? |
+|            | BQ3 | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? |
+|            | BQ4 | For a student searching for help right now, can they book the earliest slot within the next few hours without any back-and-forth? |
+|            | BQ5 |Which tutors have the highest teaching-depth scores and lowest cancellation rates for repeat subject bookings? |
+| **Type 3** | BQ6 |Which core feature set is most used and most retained over time (reviews, scheduling, tutor dashboard)? |
+|            | BQ7 |Which student-side features (tutor search filters, session reminders, saved tutors, and review visibility) correlate most strongly with higher booking frequency and repeat session rates over time? |
+|            | BQ8 |What percentage of booked sessions originate from the “Combined availability” view versus the standard search results with specific availability? |
+| **Type 4** | BQ9 |Which tutor segments are most likely to adopt premium visibility, and how would this affect marketplace revenue and student trust? |
+| **Type 5** | BQ10|What is the student drop-off rate at the pre-payment step of the tutoring session booking flow during exam weeks under the current mandatory pre-payment policy?|
 ---
 
 ## 7. VD Map
