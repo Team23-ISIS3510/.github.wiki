@@ -105,7 +105,7 @@ Clearly state the value delivered to users and stakeholders.
 |            | BQ9 | |
 |            | BQ10 |What percentage of booked sessions originate from the “Combined availability” view versus the standard search results with specific availability? |
 | **Type 4** | BQ11 |Which tutor segments are most likely to adopt premium visibility, and how would this affect marketplace revenue and student trust? |
-|            | BQ12 | |
+|            | BQ12 | What would happen to weekly completed sessions and total revenue if we introduce “Instant Booking” (no tutor approval) during peak weeks? |
 | **Type 5** | BQ13|What is the student drop-off rate at the pre-payment step of the tutoring session booking flow during exam weeks under the current mandatory pre-payment policy?|
 |            | BQ14 | || Type | ID | Business Question |
 
