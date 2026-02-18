@@ -120,8 +120,6 @@ Clearly state the value delivered to users and stakeholders.
 
 ## 8. Functional Scenarios (FS)
 
-> Use the book’s framework: user action, system response, execution context.
-
 ### **Functional Scenario 1 — Student: Last-minute Exam Help, Book Earliest Slot**
 - **User Action:** The student opens the app, searches the course by name/code, selects the topic, sets modality (online/in-person) and budget, and taps “Earliest available.” They choose one of the 2–3 matching tutors, confirm the booking, pay in-app, then join the meeting and after the session they rate and leave a short review.
 - **System Response:** The app filters tutors by subject/topic, price, modality, rating/availability, and returns only tutors with open slots in the next few hours. It books the earliest slot instantly (no back-and-forth), processes payment, sends confirmation + reminders and then prompts for rating/review after completion.
@@ -144,21 +142,18 @@ Clearly state the value delivered to users and stakeholders.
 
 ## 9. Quality Scenarios (QS)
 
-> Use the book’s framework.
 
-### Quality Scenario 1
-- **Scenario Name:**  
-- **Quality Attribute:**  
-- **App Status and Context:**  
-- **Change in Context:**  
-- **System Reaction:**  
+| Scenario N. | Scenario name | Quality attributes | App status and context | Changes in the context | System reaction |
+|---|---|---|---|---|---|
+|1| Peak-hour “Earliest Available” booking under load | Performance, scalability, availability, resilience | Peak exam week at night; many students search + book simultaneously. The student needs an instant confirmation for the earliest slot and pays in-app. | Latency spikes and some booking requests time out while the student taps “Earliest available” and confirms payment. | The app shows a clear loading state, retries, and blocks duplicate charges/bookings. If confirmation can’t be obtained fast, it marks the booking as “pending verification,” not “failed,” and updates automatically when the backend confirms. It also logs failed bookingevents for system-health analytics. |
+|2| Tutor link delivery + student access under weak connectivity | Eventual connectivity, usability, reliability/resilience | The session is confirmed, but the tutor must send the meeting link inside the app. The student expects the link before start time. | The tutor’s network drops while sending the link, or the student’s network is weak when retrieving it close to start time. | The app queues the tutor’s “send link” action. The student view caches the latest received link and shows “last updated” timestamp. If the link hasn’t arrived by a threshold (e.g., 10 minutes before), the app triggers an alert to the tutor and a status message to the student (“waiting for tutor link”), without breaking the session flow. |
+|3|  |  |  |  |  |
+|4|  |  |  |  |  |
+|5|  |  |  |  |  |
+|6|  |  |  |  |  |
+|7|  |  |  |  |  |
+|8|  |  |  |  |  |
 
-### Quality Scenario 2
-- **Scenario Name:**  
-- **Quality Attribute:**  
-- **App Status and Context:**  
-- **Change in Context:**  
-- **System Reaction:**  
 
 ### Quality Scenario 3
 - **Scenario Name:**  
