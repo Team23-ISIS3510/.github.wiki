@@ -154,10 +154,3 @@ Clearly state the value delivered to users and stakeholders.
 |7|  |  |  |  |  |
 |8|  |  |  |  |  |
 
-
-### Quality Scenario 3
-- **Scenario Name:**  
-- **Quality Attribute:**  
-- **App Status and Context:**  
-- **Change in Context:**  
-- **System Reaction:**  
