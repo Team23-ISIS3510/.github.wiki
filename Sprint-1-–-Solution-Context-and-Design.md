@@ -51,7 +51,7 @@ Clearly state the value delivered to users and stakeholders.
 
 ### Context Canvas
 
-[Insert Context Canvas Image Here]
+<img width="1000" height="1000" alt="ContextCanva" src="https://github.com/user-attachments/assets/1987904e-5da7-4c65-b32e-c071d84c5a99" />
 
 
 ---
@@ -95,27 +95,20 @@ Clearly state the value delivered to users and stakeholders.
 | Type | ID | Business Question |
 |------|----|-------------------|
 | **Type 1** | BQ1 | How stable and performant is the application during peak academic periods (crash rate, API latency, and failed booking/payment events)? |
-| **Type 2** | BQ2 | Which tutors with a rating > 4.5 are available for a session within the next 4 hours? |
-|            | BQ3 | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? |
-|            | BQ4 | For a student searching for help right now, can they book the earliest slot within the next few hours without any back-and-forth? |
-|            | BQ5 |Which tutors have the highest teaching-depth scores and lowest cancellation rates for repeat subject bookings? |
-| **Type 3** | BQ6 |Which core feature set is most used and most retained over time (reviews, scheduling, tutor dashboard)? |
-|            | BQ7 |Which student-side features (tutor search filters, session reminders, saved tutors, and review visibility) correlate most strongly with higher booking frequency and repeat session rates over time? |
-|            | BQ8 |What percentage of booked sessions originate from the “Combined availability” view versus the standard search results with specific availability? |
-| **Type 4** | BQ9 |Which tutor segments are most likely to adopt premium visibility, and how would this affect marketplace revenue and student trust? |
-| **Type 5** | BQ10|What is the student drop-off rate at the pre-payment step of the tutoring session booking flow during exam weeks under the current mandatory pre-payment policy?|| Type | ID | Business Question |
-|------|----|-------------------|
-| **Type 1** | BQ1 | How stable and performant is the application during peak academic periods (crash rate, API latency, and failed booking/payment events)? |
-| **Type 2** | BQ2 | Which tutors with a rating > 4.5 are available for a session within the next 4 hours? |
-|            | BQ3 | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? |
-|            | BQ4 | For a student searching for help right now, can they book the earliest slot within the next few hours without any back-and-forth? |
-|            | BQ5 |Which tutors have the highest teaching-depth scores and lowest cancellation rates for repeat subject bookings? |
-| **Type 3** | BQ6 |Which core feature set is most used and most retained over time (reviews, scheduling, tutor dashboard)? |
-|            | BQ7 |Which student-side features (tutor search filters, session reminders, saved tutors, and review visibility) correlate most strongly with higher booking frequency and repeat session rates over time? |
-|            | BQ8 |What percentage of booked sessions originate from the “Combined availability” view versus the standard search results with specific availability? |
-| **Type 4** | BQ9 |Which tutor segments are most likely to adopt premium visibility, and how would this affect marketplace revenue and student trust? |
-| **Type 5** | BQ10|What is the student drop-off rate at the pre-payment step of the tutoring session booking flow during exam weeks under the current mandatory pre-payment policy?|
----
+|            | BQ2 |  |
+| **Type 2** | BQ3 | Which tutors with a rating > 4.5 are available for a session within the next 4 hours? |
+|            | BQ4 | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? |
+|            | BQ5 | For a student searching for help right now, can they book the earliest slot within the next few hours without any back-and-forth? |
+|            | BQ6 |Which tutors have the highest teaching-depth scores and lowest cancellation rates for repeat subject bookings? |
+| **Type 3** | BQ7 |Which core feature set is most used and most retained over time (reviews, scheduling, tutor dashboard)? |
+|            | BQ8 |Which student-side features (tutor search filters, session reminders, saved tutors, and review visibility) correlate most strongly with higher booking frequency and repeat session rates over time? |
+|            | BQ9 | |
+|            | BQ10 |What percentage of booked sessions originate from the “Combined availability” view versus the standard search results with specific availability? |
+| **Type 4** | BQ11 |Which tutor segments are most likely to adopt premium visibility, and how would this affect marketplace revenue and student trust? |
+|            | BQ12 | |
+| **Type 5** | BQ13|What is the student drop-off rate at the pre-payment step of the tutoring session booking flow during exam weeks under the current mandatory pre-payment policy?|
+|            | BQ14 | || Type | ID | Business Question |
+
 
 ## 7. VD Map
 
