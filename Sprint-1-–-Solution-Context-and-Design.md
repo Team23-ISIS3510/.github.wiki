@@ -125,10 +125,11 @@ Clearly state the value delivered to users and stakeholders.
 - **System Response:** The app filters tutors by subject/topic, price, modality, rating/availability, and returns only tutors with open slots in the next few hours. It books the earliest slot instantly (no back-and-forth), processes payment, sends confirmation + reminders, enables “Join meeting” at session time and then prompts for review after completion.
 - **Execution Context:** Exam is tomorrow; the student needs help the same night. High urgency, short time window, likely mobile use. Requires real-time availability sync, reliable payment, and meeting link readiness.
 
-### **Functional Scenario 2 — Tutor: Fill Free Hours, Run Sessions, Track Earnings**
-- **User Action:**  The tutor opens the app, switches to tutor mode, sets availability blocks, subjects, price, and preferred modality. They receive a booking notification, accept (or auto-confirm if enabled), run the session via “Join meeting”, then upload optional resources, check the new review, and review their dashboard for sessions and earnings with payout status.
-- **System Response:** The app saves availability and listing settings, matches the tutor to relevant student requests, notifies new bookings, confirms sessions and updates the calendar, provides meeting access, stores session artifacts (notes/resources), ingests reviews, and updates analytics (sessions completed, earnings, payout state).
-- **Execution Context:** Tutor is optimizing weekly utilization and wants low admin overhead. Needs dependable notifications, accurate scheduling, simple session workflow, and clear earnings/payout tracking.
+### Functional Scenario 2 — Tutor: Set Availability, Confirm Booking, Track Payout
+- **User Action:** The tutor opens the app, switches to tutor mode, sets availability blocks and price, and confirms a booking request. After the session, they check their earnings and payout status.
+- **System Response:** The app saves availability, notifies the tutor of booking requests, confirms the session, updates the schedule, and records payment/payout state for the tutor.
+- **Execution Context:** The tutor wants to fill free hours with minimal admin effort and needs reliable notifications plus clear earnings visibility.
+
 
 ### Functional Scenario 3 - Tutor: Syncing Google Calendar to Resolve the Coordination Gap
 - **User Action:** A tutor taps the "Reload" button in the availability settings to synchronize his Google Calendar events with the application's internal cache.
