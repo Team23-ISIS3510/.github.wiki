@@ -95,7 +95,7 @@ Clearly state the value delivered to users and stakeholders.
 | Type | ID | Business Question |
 |------|----|-------------------|
 | **Type 1** | BQ1 | How stable and performant is the application during peak academic periods (crash rate, API latency, and failed booking/payment events)? |
-|            | BQ2 |  |
+|            | BQ2 | What is the total crash rate within the Booking Checkout Flow during a 24-hour period? |
 | **Type 2** | BQ3 | Which tutors with a rating > 4.5 are available for a session within the next 4 hours? |
 |            | BQ4 | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? |
 |            | BQ5 | For a student searching for help right now, can they book the earliest slot within the next few hours without any back-and-forth? |
