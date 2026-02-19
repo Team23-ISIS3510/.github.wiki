@@ -130,12 +130,12 @@ Clearly state the value delivered to users and stakeholders.
 - **System Response:** The app saves availability and listing settings, matches the tutor to relevant student requests, notifies new bookings, confirms sessions and updates the calendar, provides meeting access, stores session artifacts (notes/resources), ingests reviews, and updates analytics (sessions completed, earnings, payout state).
 - **Execution Context:** Tutor is optimizing weekly utilization and wants low admin overhead. Needs dependable notifications, accurate scheduling, simple session workflow, and clear earnings/payout tracking.
 
-### Functional Scenario 3
+### Functional Scenario 3 - Tutor: Syncing Google Calendar to Resolve the Coordination Gap
 - **User Action:** A tutor taps the "Reload" button in the availability settings to synchronize his Google Calendar events with the application's internal cache.
 - **System Response:** The application fetches the calendar data via API, identifies the events, and automatically marks those slots as "Available" in the marketplace.
 - **Execution Context:** The tutor is a professional who needs his availability to stay updated without manual data entry to solve the "coordination gap".
 
-### Functional Scenario 4
+### Functional Scenario 4 - Tutor: Monitoring System-Authorized Earnings
 - **User Action:**  A tutor opens the "Earnings" section of his professional dashboard to review the total balance accumulated from his completed tutoring sessions.
 - **System Response:**  The system displays the verified earnings balance and provides a status notification once the platform has authorized the payout transfer to his registered account.
 - **Execution Context:** Felipe relies on the platform to provide financial transparency as part of a "reliable, data-driven academic economy". 
