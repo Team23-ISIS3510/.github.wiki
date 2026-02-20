@@ -62,7 +62,7 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 
 ## 6. VD Map (Value-Data Map)
 
-<img width="4000" height="2000" alt="VDMap" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/Context%20Canvas-VD%20Map.drawio.png" />
+<img width="3000" height="1000" alt="VDMap" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/Context%20Canvas-VD%20Map.drawio.png" />
 
 
 ---
