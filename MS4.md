@@ -37,7 +37,7 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 ---
 
 ## 4. Context Canvas
-<img width="10000" height="10000" alt="ContextCanva" src="https://github.com/user-attachments/assets/1987904e-5da7-4c65-b32e-c071d84c5a99" />
+<img width="1000" height="1000" alt="ContextCanva" src="https://github.com/user-attachments/assets/1987904e-5da7-4c65-b32e-c071d84c5a99" />
 
 ---
 
@@ -62,7 +62,7 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 
 ## 6. VD Map (Value-Data Map)
 
-<img width="2000" height="1000" alt="VDMap" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/Context%20Canvas-VD%20Map.drawio.png" />
+<img width="4000" height="2000" alt="VDMap" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/Context%20Canvas-VD%20Map.drawio.png" />
 
 
 ---
