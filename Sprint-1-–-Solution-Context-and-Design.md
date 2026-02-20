@@ -157,6 +157,22 @@ The platform operates under a marketplace commission model designed to scale eff
 
 - **Execution Context**: Moderate urgency, real-life constraints. Requires coordination without friction or manual negotiation via external messaging apps.
 
+### Functional Scenario 7 — Student: Rate Tutor After Session Completion
+
+- **User Action**: A student goes to the "History" section immediately after a session ends, selects the completed session, and taps the "Rate tutor" option. They assign a star rating and optionally leave a short comment about their experience.
+
+- **System Response**: The app enables the rating option only for completed sessions, saves the rating and comment, updates the tutor's overall rating metrics, and displays the new feedback on the tutor's public profile. The system may also use this data to adjust the tutor's visibility in search and recommendation algorithms.
+
+- **Execution Context**: The session has just finished, so the student's feedback is fresh and likely accurate. The flow must be simple and quick to encourage high participation in reviews.
+
+### Functional Scenario 8 — Student: Apply to Become a Tutor
+
+- **User Action**: A student navigates to their profile and taps a button labeled "I want to become a tutor". They complete and submit an application form that includes their subjects, academic background, experience, pricing proposal, and availability.
+
+- **System Response**: The app validates and stores the application data, changes the user's status to "Tutor applicant", and triggers an internal review process. The system then schedules an interview (or provides a link for the applicant to self-schedule) to assess their suitability. Upon approval, the user gains access to tutor-specific features like availability settings and an earnings dashboard.
+
+- **Execution Context**: The user is transitioning from a student to a tutor role within the platform. This requires role management, an expansion of their profile, and an approval workflow to maintain platform quality standards.
+
 ---
 
 ## 9. Quality Scenarios (QS)
@@ -170,5 +186,6 @@ The platform operates under a marketplace commission model designed to scale eff
 |4| Lack of internet connection during earnings synchronization | Eventual connectivity, Resilience | The tutor attempts to open his earnings view while in a campus basement with no signal to check his payout status. | The data connection is lost exactly while the app is attempting to fetch the latest authorized payout updates from the server. | The app displays the cached earnings data from the local database and notifies the tutor that the information is currently fffline, automatically retrying the sync once a connection returns. |
 |5|Outdated tutor availability during real-time booking| Consistency, resilience, data integrity, usability |A student is browsing tutors and views a tutor marked as “Available now” for an upcoming time slot. The tutor recently updated their availability from another device or external calendar.| While the student is reviewing the tutor profile and preparing to confirm the booking, the tutor’s availability changes due to a late calendar sync or an external booking outside the platform. | Before payment confirmation, the system re-validates slot availability atomically. If the slot is no longer available, the app blocks the booking, clearly informs the student of the change, refreshes available options in real time, and suggests the nearest alternative slots or tutors to prevent wasted time and frustration. |
 |6|Battery-critical usage during long study sessions  | Performance, battery efficiency, resilience |A student has been using the app repeatedly during a long study night; battery is below 10%.  |The OS enters low-power mode while the student is browsing tutors and viewing session details.  |The app reduces background sync frequency, defers non-critical animations and analytics calls, keeps essential booking flows responsive, and warns the user only if a critical action (payment or session start) may be affected.  |
+|7|
 
 
