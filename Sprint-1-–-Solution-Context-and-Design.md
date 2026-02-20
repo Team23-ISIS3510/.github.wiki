@@ -141,10 +141,21 @@ The platform operates under a marketplace commission model designed to scale eff
 - **System Response:**  The system displays the verified earnings balance and provides a status notification once the platform has authorized the payout transfer to his registered account.
 - **Execution Context:** The tutor relies on the platform to provide financial transparency as part of a "reliable, data-driven academic economy". 
 
-### Functional Scenario X
-- **User Action:**  
-- **System Response:**  
-- **Execution Context:**  
+### Functional Scenario 5 — Student: Compare Tutors by Teaching Depth Before Booking
+
+- **User Action**: The student opens the app days before an exam, searches for a course, and opens several tutor profiles. They read detailed descriptions of teaching style, see verified course history, review past student feedback focused on conceptual clarity, and bookmark two tutors to decide later.
+
+- **System Response**:The app displays enriched tutor profiles with verified academic credentials, structured reviews (e.g., “conceptual clarity”, “exam readiness”), historical session data, and a “Save for later” option. Bookmarked tutors are stored and surfaced later with updated availability.
+
+- **Execution Context**: Low urgency, exploratory behavior. The student is trying to reduce the “quality gamble” by making an informed decision, likely browsing on mobile or web in short sessions over time.
+
+### Functional Scenario 6 — Student & Tutor: Reschedule a Session by Mutual Agreement
+
+- **User Action**:A student realizes they cannot attend an upcoming session and requests a reschedule. The tutor receives the request, reviews alternative time slots, and accepts a new time.
+
+- **System Response**:The app proposes available alternative slots based on the tutor’s calendar, updates the booking automatically once accepted, notifies both parties, and preserves payment and session metadata without requiring cancellation or refunds.
+
+- **Execution Context**: Moderate urgency, real-life constraints (class overlap, personal conflicts). Requires coordination without friction or manual negotiation via external messaging apps.
 
 ---
 
