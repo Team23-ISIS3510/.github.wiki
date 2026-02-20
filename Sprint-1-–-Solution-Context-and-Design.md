@@ -107,7 +107,7 @@ The platform operates under a marketplace commission model designed to scale eff
 | **Type 4** | BQ11 |Which tutor segments are most likely to adopt premium visibility, and how would this affect marketplace revenue and student trust? |
 |            | BQ12 | What would happen to weekly completed sessions and total revenue if we introduce “Instant Booking” (no tutor approval) during peak weeks? |
 | **Type 5** | BQ13|What is the student drop-off rate at the pre-payment step of the tutoring session booking flow during exam weeks under the current mandatory pre-payment policy?|
-|            | BQ14 | || Type | ID | Business Question |
+|            | BQ14 | What is the cancellation rate of confirmed tutoring sessions within 12 hours of start time under the current deposit-based confirmation policy during exam weeks?|| Type | ID | Business Question |
 
 
 ## 7. VD Map
