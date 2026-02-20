@@ -37,7 +37,7 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 ---
 
 ## 4. Context Canvas
-<img width="1000" height="1000" alt="ContextCanva" src="https://github.com/user-attachments/assets/1987904e-5da7-4c65-b32e-c071d84c5a99" />
+<img width="10000" height="10000" alt="ContextCanva" src="https://github.com/user-attachments/assets/1987904e-5da7-4c65-b32e-c071d84c5a99" />
 
 ---
 
