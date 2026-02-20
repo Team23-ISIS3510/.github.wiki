@@ -145,7 +145,7 @@ The platform operates under a marketplace commission model designed to scale eff
 
 - **User Action**: The student opens the app days before an exam, searches for a course, and opens several tutor profiles. They read detailed descriptions of teaching style, see verified course history, review past student feedback focused on conceptual clarity, and bookmark two tutors to decide later.
 
-- **System Response**:The app displays enriched tutor profiles with verified academic credentials, structured reviews (e.g., “conceptual clarity”, “exam readiness”), historical session data, and a “Save for later” option. Bookmarked tutors are stored and surfaced later with updated availability.
+- **System Response**: The app displays enriched tutor profiles with verified academic credentials, structured reviews, historical session data, and a “Save for later” option. Bookmarked tutors are stored and surfaced later with updated availability.
 
 - **Execution Context**: Low urgency, exploratory behavior. The student is trying to reduce the “quality gamble” by making an informed decision, likely browsing on mobile or web in short sessions over time.
 
@@ -155,7 +155,7 @@ The platform operates under a marketplace commission model designed to scale eff
 
 - **System Response**:The app proposes available alternative slots based on the tutor’s calendar, updates the booking automatically once accepted, notifies both parties, and preserves payment and session metadata without requiring cancellation or refunds.
 
-- **Execution Context**: Moderate urgency, real-life constraints (class overlap, personal conflicts). Requires coordination without friction or manual negotiation via external messaging apps.
+- **Execution Context**: Moderate urgency, real-life constraints. Requires coordination without friction or manual negotiation via external messaging apps.
 
 ---
 
