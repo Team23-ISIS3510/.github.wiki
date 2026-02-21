@@ -189,3 +189,8 @@ The platform operates under a marketplace commission model designed to scale eff
 |8| Role transition from student to tutor | Scalability, reliability, workflow integrity | A student decides to become a tutor and taps “Become a Tutor” in their profile. | Many users may apply simultaneously during peak academic periods, increasing validation and scheduling load. | The system queues applications, validates submitted data asynchronously, and schedules interviews automatically. It ensures reliable status tracking, notifies applicants of progress, and prevents duplicate or inconsistent role transitions. |
 
 
+## 10. Ethics Component
+
+Watch our ethics component video [here](https://youtu.be/N7cmOqBi8Hc)
+ 
+
