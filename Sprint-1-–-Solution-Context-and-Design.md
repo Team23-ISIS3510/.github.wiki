@@ -112,9 +112,8 @@ The platform operates under a marketplace commission model designed to scale eff
 
 ## 7. VD Map
 
-<img width="6000" height="1000" alt="VDMap" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/Context%20Canvas-VD%20Map.drawio.png" />
+<img width="1200" height="1000" alt="VDMap" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/Context%20Canvas-VD%20Map.drawio.png" />
 
-[Insert VD Map Image Here]
 
 ---
 
