@@ -20,13 +20,65 @@ For students, this eliminates the uncertainty, delays, and inefficiencies of inf
 
 ### 2.1 Colour Palette and Rationale
 
-#### Primary Colors
+The following color palette defines the visual identity of the platform.  
+It is built around **warm calico tones** to convey approachability, academic trust, and clarity, while maintaining high contrast and accessibility.
 
+---
 
-#### Secondary / Accent Colors
+### 🟨 Primary Colors
 
+| Name | Color | HEX | Usage |
+|----|----|----|----|
+| **Main Color – Calico** | 🟨 | `#FDB61E` | Brand identity, highlights, key UI elements |
+| **Calico Darker** | 🟧 | `#FF9505` | Hover states, emphasis, active elements |
 
-#### Rationale
+---
+
+### 🟧 Action & Interactive Elements
+
+| Name | Color | HEX | Usage |
+|----|----|----|----|
+| **Calico Buttons** | 🟧 | `#FAA324` | Primary buttons and call-to-action elements |
+| **Calico Bullet Color** | 🟨 | `#E8DECF` | Lists, subtle highlights, decorative UI accents |
+
+---
+
+### ⚫ Text & Iconography
+
+| Name | Color | HEX | Usage |
+|----|----|----|----|
+| **Text Color** | ⚫ | `#000000` | Main body text for maximum readability |
+| **Icons Color** | 🟤 | `#9E7A47` | Icons and secondary visual elements |
+
+---
+
+### ⚪ Backgrounds & Surfaces
+
+| Name | Color | HEX | Usage |
+|----|----|----|----|
+| **Main Background** | ⚪ | `#FCFAF7` | General app background |
+| **Login Background** | ⚪ | `#F5F0E5` | Login and authentication screens |
+| **Materials Background** | ⚪ | `#F5F0E5` | Content cards and academic materials |
+| **Menu Background** | ⚪ | `#FFFFFF` | Navigation menus and drawers |
+
+---
+
+### 🌑 Overlays & Effects
+
+| Name | Color | HEX | Usage |
+|----|----|----|----|
+| **Popup Effect** | 🌑 | `#141414` (40%) | Modal overlays and focus effects |
+
+---
+
+### 🎯 Palette Rationale
+
+- **Warm calico tones** create a friendly and supportive academic atmosphere.
+- **Neutral backgrounds** reduce visual fatigue during long study sessions.
+- **High contrast text and icons** improve accessibility and readability.
+- **Consistent accent colors** guide user attention toward key actions.
+
+This palette ensures visual consistency while reinforcing trust, clarity, and usability across the platform.
 
 
 ---
@@ -64,8 +116,10 @@ For students, this eliminates the uncertainty, delays, and inefficiencies of inf
 
 
 #### Prototype Link
-<!-- Enlace al prototipo -->
-[Link al prototipo]()
+
+Link to navigate the mockup: https://www.figma.com/proto/3OUqJ6kqdpREnNbEri6Gef/Tutoring-Appointments---Calico?node-id=27-79&p=f&t=dpvpkp0ayTiZefbS-1&scaling=scale-down&content-scaling=fixed&page-id=0%3A1&starting-point-node-id=7%3A5
+
+Video:https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/TeamPrototype.mp4
 
 ---
 
