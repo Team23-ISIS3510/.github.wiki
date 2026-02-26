@@ -71,7 +71,7 @@ It is built around **warm calico tones** to convey approachability, academic tru
 
 ---
 
-### 🎯 Palette Rationale
+### Palette Rationale
 
 - **Warm calico tones** create a friendly and supportive academic atmosphere.
 - **Neutral backgrounds** reduce visual fatigue during long study sessions.
