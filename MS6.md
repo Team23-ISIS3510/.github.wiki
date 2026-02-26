@@ -17,7 +17,6 @@ Our platform delivers instant, reliable, and academically transparent peer tutor
 For students, this eliminates the uncertainty, delays, and inefficiencies of informal channels, allowing them to manage multiple courses and tutoring sessions in one unified platform. For tutors, it transforms ad-hoc peer help into a professionalized academic service, providing visibility, structured scheduling, and performance tracking. The result is a scalable ecosystem that turns peer tutoring from a frustrating negotiation process into a trusted, efficient academic exchange.
 
 
----
 
 ## 2. UI/UX Design Definition 
 
@@ -26,36 +25,36 @@ For students, this eliminates the uncertainty, delays, and inefficiencies of inf
 The following color palette defines the visual identity of the platform.  
 It is built around **warm calico tones** to convey approachability, academic trust, and clarity, while maintaining high contrast and accessibility.
 
----
 
-### 🟨 Primary Colors
+
+#### 🟨 Primary Colors
 
 | Name | Color | HEX | Usage |
 |----|----|----|----|
 | **Main Color – Calico** | 🟨 | `#FDB61E` | Brand identity, highlights, key UI elements |
 | **Calico Darker** | 🟧 | `#FF9505` | Hover states, emphasis, active elements |
 
----
 
-### 🟧 Action & Interactive Elements
+
+#### 🟧 Action & Interactive Elements
 
 | Name | Color | HEX | Usage |
 |----|----|----|----|
 | **Calico Buttons** | 🟧 | `#FAA324` | Primary buttons and call-to-action elements |
 | **Calico Bullet Color** | 🟨 | `#E8DECF` | Lists, subtle highlights, decorative UI accents |
 
----
 
-### ⚫ Text & Iconography
+
+#### ⚫ Text & Iconography
 
 | Name | Color | HEX | Usage |
 |----|----|----|----|
 | **Text Color** | ⚫ | `#000000` | Main body text for maximum readability |
 | **Icons Color** | 🟤 | `#9E7A47` | Icons and secondary visual elements |
 
----
 
-### ⚪ Backgrounds & Surfaces
+
+#### ⚪ Backgrounds & Surfaces
 
 | Name | Color | HEX | Usage |
 |----|----|----|----|
@@ -64,17 +63,17 @@ It is built around **warm calico tones** to convey approachability, academic tru
 | **Materials Background** | ⚪ | `#F5F0E5` | Content cards and academic materials |
 | **Menu Background** | ⚪ | `#FFFFFF` | Navigation menus and drawers |
 
----
 
-### 🌑 Overlays & Effects
+
+#### 🌑 Overlays & Effects
 
 | Name | Color | HEX | Usage |
 |----|----|----|----|
 | **Popup Effect** | 🌑 | `#141414` (40%) | Modal overlays and focus effects |
 
----
 
-### Palette Rationale
+
+#### Palette Rationale
 
 - **Warm calico tones** create a friendly and supportive academic atmosphere.
 - **Neutral backgrounds** reduce visual fatigue during long study sessions.
@@ -84,7 +83,6 @@ It is built around **warm calico tones** to convey approachability, academic tru
 This palette ensures visual consistency while reinforcing trust, clarity, and usability across the platform.
 
 
----
 
 ### 2.2 Fonts (Typography)
 
@@ -99,7 +97,7 @@ This palette ensures visual consistency while reinforcing trust, clarity, and us
 #### Rationale
 
 
----
+
 
 ### 2.3 Icons and Images
 
@@ -113,7 +111,7 @@ This palette ensures visual consistency while reinforcing trust, clarity, and us
 - Estilo visual:
 - Propósito (informativo, decorativo, emocional):
 
----
+
 
 ### 2.4 UI Prototype
 
@@ -124,7 +122,7 @@ Link to navigate the mockup: https://www.figma.com/proto/3OUqJ6kqdpREnNbEri6Gef/
 
 Video:https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/TeamPrototype.mp4
 
----
+
 
 ### 2.5 Navigational Patterns
 
@@ -144,6 +142,6 @@ Video:https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/TeamPr
 - Escalabilidad:
 - Consistencia:
 
----
+
 
 
