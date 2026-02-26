@@ -15,6 +15,8 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 Our platform delivers instant, reliable, and academically transparent peer tutoring by replacing fragmented, informal coordination with a centralized, real-time marketplace. Unlike existing solutions that force students to manually search availability, wait for confirmations, and gamble on tutor quality, our system enables students to book verified peer tutors instantly through synchronized calendars and academically validated profiles.
 
 For students, this eliminates the uncertainty, delays, and inefficiencies of informal channels, allowing them to manage multiple courses and tutoring sessions in one unified platform. For tutors, it transforms ad-hoc peer help into a professionalized academic service, providing visibility, structured scheduling, and performance tracking. The result is a scalable ecosystem that turns peer tutoring from a frustrating negotiation process into a trusted, efficient academic exchange.
+
+
 ---
 
 ## 2. UI/UX Design Definition 
