@@ -22,7 +22,7 @@ Team:
 
 ### Sprint 2
 
-[MS6: UI base deliverable](https://github.com/Team23-ISIS3510/.github/wiki/MS6-%E2%80%90-UI-base-deliverable)
+[MS6: UI base deliverable](https://github.com/Team23-ISIS3510/.github/wiki/MS6)
 
 ### Sprint 3
 
