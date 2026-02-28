@@ -104,14 +104,27 @@ Choosing **Poppins** as the primary font provides a modern, geometric, and frien
 ### 2.3 Icons and Images
 
 #### Icons
-- Estilo (outline, filled, rounded, etc.):
-- Fuente de los íconos (custom / librería):
-- Uso principal:
+- **Style (outline, filled, rounded, etc.):** Mostly outline/line icons with a thin, clean stroke. They are placed inside rounded containers (cards/buttons) to match the soft, minimal UI language.
+- **Icon source (custom / library):** A consistent SVG icon library across the app, complemented with custom brand elements (e.g., the Calico “C” logo mark).
+- **Main usage:** Navigation (tab bar), entity labeling (course, session, user), and actions (open details, filter, log in/register), optimized for quick recognition on mobile screens.
 
 #### Images
-- Tipo de imágenes (ilustraciones, fotos, mockups):
-- Estilo visual:
-- Propósito (informativo, decorativo, emocional):
+- **Image types (illustrations, photos, mockups):** Illustrations (Calico mascot set), brand assets (full logo and logo mark), and product screenshots/mockups.
+- **Visual style:** Warm, friendly “calico” identity with an orange + neutral palette, light backgrounds, and simple compositions so visuals don’t compete with functional content.
+- **Purpose (informative, decorative, emotional):** Emotional/branding (mascot + logo for memorability and trust) and informative (showing real in-product usage in key flows like landing/login).
+
+#### Evidence (assets used in the UI)
+**Logo variants (logo + logo mark)**  
+<img width="902" height="655" alt="Screenshot 2026-02-27 at 11 53 23 PM" src="https://github.com/user-attachments/assets/4e21186b-01b4-4783-8d39-db5669b59ac1" />
+
+
+**Mascot illustration set**  
+<img width="954" height="428" alt="Screenshot 2026-02-27 at 11 53 45 PM" src="https://github.com/user-attachments/assets/65c0f214-e000-4766-b2de-9f30317d0a5e" />
+
+
+**In-app usage example (login/landing)**  
+<img width="339" height="712" alt="Screenshot 2026-02-27 at 11 54 07 PM" src="https://github.com/user-attachments/assets/ef7f9284-8c50-4d6f-b75a-2a107482444b" />
+
 
 ### 2.4 UI Prototype
 
