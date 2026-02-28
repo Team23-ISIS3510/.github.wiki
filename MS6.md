@@ -116,8 +116,6 @@ Choosing **Poppins** as the primary font provides a modern, geometric, and frien
 - Estilo visual:
 - Propósito (informativo, decorativo, emocional):
 
-
-
 ### 2.4 UI Prototype
 
 
@@ -127,26 +125,19 @@ Link to navigate the mockup: https://www.figma.com/proto/3OUqJ6kqdpREnNbEri6Gef/
 
 Video:https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%201/MS2/TeamPrototype.mp4
 
-
-
 ### 2.5 Navigational Patterns
 
 #### Primary Navigation Pattern
-<!-- Patrón principal -->
-- Tipo (tab bar, drawer, stack, etc.):
-- Justificación:
+* **Type**: Bottom Tab Bar.
+* **Justification**: This provides a thumb-friendly interface where the four core pillars of the application are always within reach, facilitating rapid transitions between discovery and personal management.
 
 #### Secondary Navigation Pattern(s)
-<!-- Si aplica -->
-- Tipo:
-- Uso:
+* **Type**: Linear Stack Navigation and List-to-Detail Flow.
+* **Usage**: The application utilizes a stack pattern for all multi-step processes, such as the student booking flow and the tutor availability setup, while using List-to-Detail patterns for session history and performance statistics.
 
 #### Navigation Rationale
-<!-- Por qué esta estructura -->
-- Facilidad de uso:
-- Escalabilidad:
-- Consistencia:
-
-
-
-
+* **Resolving the Coordination Gap**: All critical inputs follow a Linear Stack to eliminate the confirmation void. For example, the student scheduling flow (Subject → Tutor → Time) and the tutor availability flow (Day → Hour → Recurrence) ensure that every transaction is fully defined before it is finalized, turning informal negotiation into a confirmed academic exchange.
+* **Reducing Cognitive Load in High-Stress Scenarios**: Whether a student is in an academic crisis or a tutor is managing a busy schedule, the navigation minimizes complexity. The persistent Bottom Tab Bar offers a constant home base, while the step-by-step sequential flows prevent users from feeling overwhelmed by too many choices at once.
+* **Professionalizing Data Management**: The platform replaces fragmented WhatsApp chats with structured List-to-Detail and Filtering patterns. This is evident in the tutor's Statistics menu, where they can filter earnings by subject or date, and in the student's History list, where tapping a previous session opens a dedicated space for ratings and comments.
+* **Thumb-Driven Accessibility**: By keeping the primary navigation and action buttons (like "Schedule" or "Submit") at the bottom of the screen, the app follows ergonomic standards. This ensures that frequent tasks, such as checking a calendar or rating a session, require minimal physical effort.
+* **Consistent User Orientation**: The dual-sided nature of the ecosystem is unified by a consistent navigation logic. Regardless of the specific flow—searching for a tutor or reviewing monthly session graphs—the user always has a clear path back to their dashboard, reinforcing the platform's reliability as a centralized academic hub.
