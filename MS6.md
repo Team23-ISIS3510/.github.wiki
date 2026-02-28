@@ -84,25 +84,22 @@ This palette ensures visual consistency while reinforcing trust, clarity, and us
 
 
 
-## 2.2 Fonts (Typography)
+### 2.2 Fonts (Typography)
 
-### Primary Font
+#### Primary Font
 - **Name:** Poppins  
 - **Usage:** Used as the main font across the entire application body, including general text, titles (such as the header logo and section headings), and most UI components. It is defined globally in the main CSS file.
 
-### Secondary Font (if applicable)
+#### Secondary Font (if applicable)
 - **Name:** DM Sans  
 - **Usage:** Used in specific UI elements that require high legibility at small sizes or special emphasis, such as notification badges in the header and the favorites button.  
 
 > **Note:** There are isolated uses of other fonts like Inter in calendar/availability components and Lexend defined as a CSS variable. However, DM Sans stands out as the secondary font in navigation and interaction elements.
 
-### Rationale
+#### Rationale
 Choosing **Poppins** as the primary font provides a modern, geometric, and friendly appearance, ideal for an educational and tutoring platform. It ensures readability in both large headings and longer text blocks, while maintaining visual consistency throughout the application.
 
 **DM Sans**, used as the secondary font, complements Poppins in more technical or compact UI elements (badges and specific buttons). It offers excellent clarity for numbers and short labels without visually competing with the primary typeface.
-
-
-
 
 ### 2.3 Icons and Images
 
