@@ -166,9 +166,6 @@ This pipeline ensures we capture all necessary data, can answer both real-time a
 | Separation of Concerns | Layers and modules have distinct responsibilities. | Maintainability, Modifiability |
 | Input Validation | DTOs validate all incoming data. | Security, Robustness |
 | Authentication Boundary | Firebase Auth + Guards protect all sensitive endpoints. | Security, Integrity |
-| Atomic Revalidation | Before confirming a booking, the system re-checks slot availability atomically. | Consistency, Concurrency |
-| Local Caching | The mobile app caches tutor profiles and session data; shows cached data offline. | Usability, Resilience |
-| Deferred Synchronization | Reviews submitted offline are stored locally and synced later. | Resilience, Eventual Consistency |
 | Retry with Idempotency | Payment and booking requests are idempotent; retries are safe. | Reliability, Availability |
 | Graceful Degradation | If Google Calendar is down, the app shows last known availability. | Resilience, Usability |
 | Audit Logging | All critical actions (booking, payment, cancellation) are logged for monitoring. | Maintainability, Security |
