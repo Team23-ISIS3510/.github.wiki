@@ -107,17 +107,17 @@ We are implementing all 14 business questions from Sprint 1. The table below sho
 | 1 | BQ1 | How stable and fast is the app during peak academic periods? (crash rate, API latency, failed bookings/payments) | **Type 1 (App's telemetry):** Requires continuous measurement of system performance and errors. This data helps the development team monitor and improve app stability. |
 | 1 | BQ2 | What is the average response time of Google Calendar API sync (“Reload”)? | **Type 1:** Measures external API latency to ensure reliable calendar integration. |
 | 2 | BQ3 | Which tutors with rating >4.5 are available in the next 4 hours? | **Type 2 (Direct user experience improvement):** Needs real-time query of current availability and ratings; the answer is shown directly to students to help them find a tutor quickly. |
-| 2 | BQ4 | How does student search volume per hour compare to tutor availability for those subjects? | **Type 2:** Combines real-time search logs with availability data to help balance supply and demand. |
+| 2 | BQ4 | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? | **Type 2:** Combines real-time search logs with availability data to help balance supply and demand. |
 | 2 | BQ5 | What percentage of booking attempts for the earliest available slot succeed instantly without requiring manual confirmation? | **Type 2:** Measures the success rate of the “Earliest Available” flow. This metric helps evaluate if the real-time booking engine is working as intended. *(Originally phrased as a yes/no question; we rephrased it to make it measurable.)* |
-| 2 | BQ6 | Which tutors have the highest teaching-depth scores and lowest cancellation rates for repeat bookings? | **Type 2:** Uses historical ratings and cancellation events to compute rankings that can be displayed to students. |
-| 3 | BQ7 | Which core features (reviews, scheduling, dashboard) are most used and retained? | **Type 3 (Features analysis):** Requires cohort analysis and retention metrics over time to decide which features to keep, improve, or remove. |
-| 3 | BQ8 | Which student features (search filters, reminders, saved tutors, reviews) lead to more bookings and repeat sessions? | **Type 3:** Correlation analysis between feature usage and booking frequency guides UX improvements. |
+| 2 | BQ6 | Which tutors have the highest teaching-depth scores and lowest cancellation rates for repeat subject bookings? |
+| 3 | BQ7 | Which core functions (reviews, scheduling, dashboard) are the most frequently used? | **Type 3 (Features analysis):** Requires cohort analysis and retention metrics over time to decide which features to keep, improve, or remove. |
+| 3 | BQ8 | Which student-side features (tutor search filters, session reminders, saved tutors, and review visibility) correlate most strongly with higher booking frequency and repeat session rates over time? |
 | 3 | BQ9 | How often do tutors update their profiles, and which parts do they update most? | **Type 3:** Aggregates profile update events to understand tutor engagement. |
-| 3 | BQ10 | What percentage of bookings come from the “Combined availability” view vs. standard search? | **Type 3:** Compares booking sources from event logs to evaluate the impact of a specific UI feature. |
+| 3 | BQ10 | What percentage of bookings come from the "Joint Availability" view compared to standard search results? | **Type 3:** Compares booking sources from event logs to evaluate the impact of a specific UI feature. |
 | 4 | BQ11 | Which tutors would likely pay for premium visibility, and how would that affect revenue and trust? | **Type 4 (Benefits from data):** Uses predictive modeling based on tutor activity and past behavior to explore new revenue streams. |
 | 4 | BQ12 | What would happen to weekly completed sessions and revenue if we introduced “Instant Booking” during peak weeks? | **Type 4:** Simulates impact using historical data to support strategic decisions. |
-| 5 | BQ13 | What is the student drop-off rate at the payment step during exam weeks under the current pre-payment policy? | **Type 5 (Funnel analysis):** Funnel analysis of booking steps, filtered by time periods, to identify friction points. |
-| 5 | BQ14 | What is the cancellation rate within 12 hours of a session under the deposit-based policy during exam weeks? | **Type 5:** Funnel analysis of cancellations, time-bounded, to assess policy effectiveness. |
+| 5 | BQ13 | What is the student drop‑off rate at the payment step during exam weeks under the current pre‑payment policy? | **Type 5 (Funnel analysis):** Funnel analysis of booking steps, filtered by time periods, to identify friction points. |
+| 5 | BQ14 | What is the cancellation rate within 12 hours of a session under the deposit‑based policy during exam weeks? | **Type 5:** Funnel analysis of cancellations, time-bounded, to assess policy effectiveness. |
 
 ---
 
