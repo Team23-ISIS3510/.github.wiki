@@ -26,7 +26,7 @@ Team:
 
 [MS7: UI base and view deliverable](https://github.com/Team23-ISIS3510/.github/wiki/MS7)
 
-[Activity SPRINT 2](https://github.com/Team23-ISIS3510/.github/wiki/Sprint-2-%E2%80%93- App Implementation)
+[Activity SPRINT 2](https://github.com/Team23-ISIS3510/.github/wiki/Sprint-2-%E2%80%93-App-Implementation)
 
 ### Sprint 3
 
