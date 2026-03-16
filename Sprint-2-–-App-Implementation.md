@@ -94,7 +94,7 @@ The deployment diagram shows the physical distribution of components. Using Goog
 
 #### Data Flow Diagram (Booking a Session)
 
-<img width="1000" height="1000" alt="ContextCanva" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Data%20Flow%20Diagram%20(Booking%20a%20Session).png" />
+<img src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Data%20Flow%20Diagram%20(Booking%20a%20Session).png" />
 
 This diagram illustrates how data moves through the system when a student books a session.
 
