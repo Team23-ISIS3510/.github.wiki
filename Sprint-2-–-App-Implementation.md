@@ -157,7 +157,6 @@ This pipeline ensures we capture all necessary data, can answer both real-time a
 | DTO Pattern | Data Transfer Objects (e.g., `CreateAvailabilityDto`) validate and shape API requests/responses. | Ensures data integrity and clear API contracts. |
 | Guard Pattern | `FirebaseAuthGuard` protects routes. | Separates authentication concerns from business logic. |
 | Facade Pattern | Modules like `CalicoCalendarService` encapsulate complex interactions with Google Calendar API. | Hides external complexity behind a simple interface. |
-| Observer / Event-Driven | After a booking, an event triggers notifications and analytics logging. | Reduces coupling; allows asynchronous processing. |
 
 ### 3.3 Architectural Tactics
 
