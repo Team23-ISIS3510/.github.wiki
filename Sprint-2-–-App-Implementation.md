@@ -75,7 +75,7 @@ This pipeline ensures we capture all necessary data, can answer both real-time a
 
 #### Component Diagram
 
-<img width="1000" height="1000" alt="ContextCanva" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Component%20Diagram.png" />
+<img alt="ContextCanva" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Component%20Diagram.png" />
 
 
 This diagram shows the main modules of the backend and their interactions with the mobile app and external services.
@@ -85,7 +85,7 @@ This diagram helps visualize the modular structure and how the mobile app commun
 
 #### Deployment Diagram
 
-<img width="1000" height="1000" alt="ContextCanva" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Deployment%20Diagram.png" />
+<img alt="ContextCanva" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Deployment%20Diagram.png" />
 
 This diagram shows how the system is deployed on the cloud.
 
