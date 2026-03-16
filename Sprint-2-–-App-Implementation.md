@@ -74,18 +74,27 @@ This pipeline ensures we capture all necessary data, can answer both real-time a
 ### 3.4 Architecture Diagrams
 
 #### Component Diagram
+
+[Component Diagram](https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Component%20Diagram.png)
+
 This diagram shows the main modules of the backend and their interactions with the mobile app and external services.
 
 **Rationale:**  
 This diagram helps visualize the modular structure and how the mobile app communicates with the backend. Each module is responsible for a specific domain, making the system easier to develop and maintain.
 
 #### Deployment Diagram
+
+[Deployment Diagram](https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Deployment%20Diagram.png)
+
 This diagram shows how the system is deployed on the cloud.
 
 **Rationale:**  
 The deployment diagram shows the physical distribution of components. Using Google Cloud Run allows the backend to scale automatically. Firebase services provide managed authentication, database, and push notifications.
 
 #### Data Flow Diagram (Booking a Session)
+
+[Data Flow Diagram](https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Data%20Flow%20Diagram%20(Booking%20a%20Session).png)
+
 This diagram illustrates how data moves through the system when a student books a session.
 
 **Rationale:**  
