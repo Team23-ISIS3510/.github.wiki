@@ -75,7 +75,8 @@ This pipeline ensures we capture all necessary data, can answer both real-time a
 
 #### Component Diagram
 
-[Component Diagram](https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Component%20Diagram.png)
+<img width="1000" height="1000" alt="ContextCanva" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Component%20Diagram.png" />
+
 
 This diagram shows the main modules of the backend and their interactions with the mobile app and external services.
 
@@ -84,7 +85,7 @@ This diagram helps visualize the modular structure and how the mobile app commun
 
 #### Deployment Diagram
 
-[Deployment Diagram](https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Deployment%20Diagram.png)
+<img width="1000" height="1000" alt="ContextCanva" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Deployment%20Diagram.png" />
 
 This diagram shows how the system is deployed on the cloud.
 
@@ -93,7 +94,7 @@ The deployment diagram shows the physical distribution of components. Using Goog
 
 #### Data Flow Diagram (Booking a Session)
 
-[Data Flow Diagram](https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Data%20Flow%20Diagram%20(Booking%20a%20Session).png)
+<img width="1000" height="1000" alt="ContextCanva" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Data%20Flow%20Diagram%20(Booking%20a%20Session).png" />
 
 This diagram illustrates how data moves through the system when a student books a session.
 
