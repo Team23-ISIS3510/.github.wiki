@@ -37,8 +37,8 @@ We designed an analytics pipeline to collect, store, and process events from the
 
 | Pattern | Where Used | Rationale |
 |---|---|---|
-| **MVVM (Model-View-ViewModel)** | Used in **Kotlin** (Jetpack Compose) and **Flutter** (Bloc/Provider). | Separates the UI from the business logic. In the student app, the ViewModel maintains the "Booking State" even during rotation or network loss, preventing the 48-hour "confirmation void". |
-| **Repository Pattern** | Acts as the "Single Source of Truth" within each app. | It mediates between local cache and Firebase. This is critical for solving the "Lie-Fi" connectivity problem, ensuring a student can still see their subjects list even without a perfect signal. |
+| **MVVM (Model-View-ViewModel)** | Used in **Kotlin** (Jetpack Compose) and **Flutter** (Bloc/Provider). | Separates the UI from the business logic. In the student app, the ViewModel maintains the booking state even during rotation or network loss, preventing the confirmation void. |
+| **Repository Pattern** | Acts as the single source of truth within each app. | It mediates between local cache and Firebase. This is critical for solving the lie-fi connectivity problem, ensuring a student can still see their subjects list even without a perfect signal. |
 | Service Layer Pattern | Services contain business logic (e.g., `TutoringSessionService`). | Keeps controllers thin; promotes reuse and testability. |
 | DTO Pattern | Data Transfer Objects (e.g., `CreateAvailabilityDto`) validate and shape API requests/responses. | Ensures data integrity and clear API contracts. |
 | Guard Pattern | `FirebaseAuthGuard` protects routes. | Separates authentication concerns from business logic. |
