@@ -93,17 +93,22 @@ This sequence diagram makes the flow of a critical use case (booking) clear. It 
 
 We have implemented the following features in Sprint 2, covering all required categories:
 
-| Category | Feature | Description | Responsable Flutter | Responsable Kotlin |
-|---|---|---|
-| Authentication | Firebase Auth Login | Users can sign up and log in using email/password or Google account. Tokens are managed securely. |||
-| Type 2 BQ Answer | “Tutors Available Now” Screen | Shows tutors with rating >4.5 who have free slots in the next 4 hours. Answers BQ3 in real time. |NA||
-| Type 2 BQ Answer |  |  ||NA|
-| Context-Aware | Automatic Session Reminders | Before a session starts, both student and tutor receive a push notification (time context). |||
-| Context-Aware | Role-Based UI | After login, the app shows student or tutor views based on user role (user context). |||
-| Smart Feature | Tutor Recommendations | Based on past bookings and searches, the app suggests relevant tutors (collaborative filtering). || NA |
-| Smart Feature |  |  | NA ||
-| External Service | Google Calendar Sync | Tutors can sync their availability with Google Calendar; events are fetched via OAuth. | NA ||
-| External Service |  Backend Sync | |||
+<html>
+<body>
+<!--StartFragment--><html><head></head><body>
+Category | Feature | Description | Responsable Flutter | Responsable Kotlin
+-- | -- | -- | -- | --
+Authentication | Firebase Auth Login | Users can sign up and log in using email/password or Google account. Tokens are managed securely. | Yes | Yes
+Type 2 BQ Answer | “Tutors Available Now” Screen | Shows tutors with rating >4.5 who have free slots in the next 4 hours. Answers BQ3 in real time. | NA | Yes
+Type 2 BQ Answer | (Empty) | (No feature defined) | NA | NA
+Context-Aware | Automatic Session Reminders | Before a session starts, both student and tutor receive a push notification (time context). | Yes | Yes
+Context-Aware | Role-Based UI | After login, the app shows student or tutor views based on user role (user context). | Yes | Yes
+Smart Feature | Tutor Recommendations | Based on past bookings and searches, the app suggests relevant tutors (collaborative filtering). | NA | Yes
+Smart Feature | (Empty) | (No feature defined) | NA | NA
+External Service | Google Calendar Sync | Tutors can sync their availability with Google Calendar; events are fetched via OAuth. | NA | Yes
+External Service | Backend Sync | Sync app data with backend services and APIs. | Yes | Yes
 
-
+</body></html><!--EndFragment-->
+</body>
+</html>
 
