@@ -93,9 +93,7 @@ This sequence diagram makes the flow of a critical use case (booking) clear. It 
 
 We have implemented the following features in Sprint 2, covering all required categories:
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body>
+
 Category | Feature | Description | Responsable Flutter | Responsable Kotlin
 -- | -- | -- | -- | --
 Authentication | Firebase Auth Login | Users can sign up and log in using email/password or Google account. Tokens are managed securely. | Yes | Yes
@@ -108,7 +106,4 @@ Smart Feature | (Empty) | (No feature defined) | NA | NA
 External Service | Google Calendar Sync | Tutors can sync their availability with Google Calendar; events are fetched via OAuth. | NA | Yes
 External Service | Backend Sync | Sync app data with backend services and APIs. | Yes | Yes
 
-</body></html><!--EndFragment-->
-</body>
-</html>
 
