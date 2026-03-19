@@ -9,7 +9,7 @@ We are implementing 4 business questions (Type 2) from Sprint 1. The table below
 | BQ3 | Which tutors with rating >4.5 are available in the next 4 hours? | **Type 2 (Direct user experience improvement):** Needs real-time query of current availability and ratings; the answer is shown directly to students to help them find a tutor quickly. | Nikol Katherin rodriguez Ortiz |
 | BQ4 | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? | **Type 2:** Combines real-time search logs with availability data to help balance supply and demand. | Maria Lucia Benavides Domínguez |
 | BQ5 | What percentage of booking attempts for the earliest available slot succeed instantly without requiring manual confirmation? | **Type 2:** Measures the success rate of the “Earliest Available” flow. This metric helps evaluate if the real-time booking engine is working as intended. *(Originally phrased as a yes/no question; we rephrased it to make it measurable.)* | |
-| BQ6 | Which tutors have the highest teaching-depth scores and lowest cancellation rates for repeat subject bookings? |  **Tipo 2:** Usa calificaciones históricas y eventos de cancelación para calcular rankings que pueden mostrarse a los estudiantes. | |
+| BQ6 | Which tutors have the highest teaching-depth scores and lowest cancellation rates for repeat subject bookings? |  **Type 2:** It identifies high-performing, reliable patterns in tutor behavior to improve the UX, allowing the platform to proactively surface the best matches for students and reduce the friction of finding a quality tutor. | Daniel Camilo Quimbay Velásquez |
 
 
 ---
