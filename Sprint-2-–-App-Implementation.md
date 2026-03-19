@@ -27,35 +27,35 @@ We designed an analytics pipeline to collect, store, and process events from the
 
 ### 3.1 Architectural Styles
 
-| Style | Description | Rationale |
-|---|---|---|
-| Client-Server | Mobile app (client) communicates with a centralized NestJS backend (server). | Centralizes business logic, authentication, and data management. Enables multi-platform clients (iOS/Android). |
-| Layered Architecture | Backend is organized into layers: Controllers (presentation), Services (business), Repositories (data access), and Infrastructure (Firebase, external APIs). | Improves maintainability, testability, and separation of concerns. Each layer has a clear responsibility. |
-| Modular Monolith | The backend is split into domain modules (User, Auth, Academic, etc.) but deployed as a single unit. | Modules are loosely coupled, allowing independent development, but deployment is simpler than microservices. |
+| Style | Description | Rationale | Responsable |
+|---|---|---|---|
+| Client-Server | Mobile app (client) communicates with a centralized NestJS backend (server). | Centralizes business logic, authentication, and data management. Enables multi-platform clients (iOS/Android). | -|
+| Layered Architecture | Backend is organized into layers: Controllers (presentation), Services (business), Repositories (data access), and Infrastructure (Firebase, external APIs). | Improves maintainability, testability, and separation of concerns. Each layer has a clear responsibility. | - |
+| Modular Monolith | The backend is split into domain modules (User, Auth, Academic, etc.) but deployed as a single unit. | Modules are loosely coupled, allowing independent development, but deployment is simpler than microservices. | - |
 
 ### 3.2 Architectural Patterns Implemented
 
-| Pattern | Where Used | Rationale |
-|---|---|---|
-| **MVVM (Model-View-ViewModel)** | Used in **Kotlin** (Jetpack Compose) and **Flutter** (Bloc/Provider). | Separates the UI from the business logic. In the student app, the ViewModel maintains the booking state even during rotation or network loss, preventing the confirmation void. |
-| **Repository Pattern** | Acts as the single source of truth within each app. In the flutter App, we encapsulate the data access with abstract interfaces so the app doesn't talk directly with the HTTP client.  | It mediates between local cache and Firebase. This is critical for solving the lie-fi connectivity problem, ensuring a student can still see their subjects list even without a perfect signal. In the flutter app, the controller receives a Repository it has no knowledge of HTTP, JSON, or the NestJS backend.|
-| **Observer Pattern** | In the Flutter App, the controller holds state and notifies registered listeners whenever the state changes. The screen reacts to those notifications without being explicitly called.|Flutter's ChangeNotifier is a direct implementation of the Gang of Four Observer pattern. The screen and controller are decoupled — the controller never imports or calls back into the screen.|
-| **Composite Pattern** |In the Flutter App, the UI is broken into small, focused, reusable widgets rather than one large build method.|This is the Composite pattern from GoF and the basis of Flutter's own widget architecture. It also enforces a dependency rule: core/ never imports from features/, keeping the foundation stable.|
+| Pattern | Where Used | Rationale | Responsable |
+|---|---|---|---|
+| **MVVM (Model-View-ViewModel)** | Used in **Kotlin** (Jetpack Compose) and **Flutter** (Bloc/Provider). | Separates the UI from the business logic. In the student app, the ViewModel maintains the booking state even during rotation or network loss, preventing the confirmation void. | - |
+| **Repository Pattern** | Acts as the single source of truth within each app. In the flutter App, we encapsulate the data access with abstract interfaces so the app doesn't talk directly with the HTTP client.  | It mediates between local cache and Firebase. This is critical for solving the lie-fi connectivity problem, ensuring a student can still see their subjects list even without a perfect signal. In the flutter app, the controller receives a Repository it has no knowledge of HTTP, JSON, or the NestJS backend.| Flutter |
+| **Observer Pattern** | In the Flutter App, the controller holds state and notifies registered listeners whenever the state changes. The screen reacts to those notifications without being explicitly called.|Flutter's ChangeNotifier is a direct implementation of the Gang of Four Observer pattern. The screen and controller are decoupled — the controller never imports or calls back into the screen.| Flutter |
+| **Composite Pattern** |In the Flutter App, the UI is broken into small, focused, reusable widgets rather than one large build method.|This is the Composite pattern from GoF and the basis of Flutter's own widget architecture. It also enforces a dependency rule: core/ never imports from features/, keeping the foundation stable.| Flutter |
 | Service Layer Pattern | Services contain business logic (e.g., `TutoringSessionService`). | Keeps controllers thin; promotes reuse and testability. |
-| DTO Pattern | Data Transfer Objects (e.g., `CreateAvailabilityDto`) validate and shape API requests/responses. | Ensures data integrity and clear API contracts. |
-| Guard Pattern | `FirebaseAuthGuard` protects routes. | Separates authentication concerns from business logic. |
-| Facade Pattern | Modules like `CalicoCalendarService` encapsulate complex interactions with Google Calendar API. | Hides external complexity behind a simple interface. |
+| DTO Pattern | Data Transfer Objects (e.g., `CreateAvailabilityDto`) validate and shape API requests/responses. | Ensures data integrity and clear API contracts. | - |
+| Guard Pattern | `FirebaseAuthGuard` protects routes. | Separates authentication concerns from business logic. | - |
+| Facade Pattern | Modules like `CalicoCalendarService` encapsulate complex interactions with Google Calendar API. | Hides external complexity behind a simple interface. | - |
 
 ### 3.3 Architectural Tactics
 
-| Tactic | Description | Quality Attribute |
-|---|---|---|
-| Separation of Concerns | Layers and modules have distinct responsibilities. | Maintainability, Modifiability |
-| Input Validation | DTOs validate all incoming data. | Security, Robustness |
-| Authentication Boundary | Firebase Auth + Guards protect all sensitive endpoints. | Security, Integrity |
-| Retry with Idempotency | Payment and booking requests are idempotent; retries are safe. | Reliability, Availability |
-| Graceful Degradation | If Google Calendar is down, the app shows last known availability. | Resilience, Usability |
-| Audit Logging | All critical actions (booking, payment, cancellation) are logged for monitoring. | Maintainability, Security |
+| Tactic | Description | Quality Attribute | Reponsable |
+|---|---|---|---|
+| Separation of Concerns | Layers and modules have distinct responsibilities. | Maintainability, Modifiability | - |
+| Input Validation | DTOs validate all incoming data. | Security, Robustness | - |
+| Authentication Boundary | Firebase Auth + Guards protect all sensitive endpoints. | Security, Integrity | - |
+| Retry with Idempotency | Payment and booking requests are idempotent; retries are safe. | Reliability, Availability | - |
+| Graceful Degradation | If Google Calendar is down, the app shows last known availability. | Resilience, Usability | - |
+| Audit Logging | All critical actions (booking, payment, cancellation) are logged for monitoring. | Maintainability, Security | - |
 
 ### 3.4 Architecture Diagrams
 
