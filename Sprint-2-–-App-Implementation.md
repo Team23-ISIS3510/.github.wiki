@@ -28,7 +28,7 @@ We designed an analytics pipeline to collect, store, and process events from the
 
 | Style | Description | Rationale | Responsable |
 |-------|-------------|-----------|------------|
-| Client-Server | Mobile apps (clients) communicate with a centralized NestJS backend (server). | Centralizes business logic, authentication, and data management. Enables multi-platform clients (iOS/Android). | - |
+| Client-Server | Mobile apps (clients) communicate with a centralized NestJS backend (server). | Centralizes business logic, authentication, and data management. Enables multi-platform clients (iOS/Android). | Backend|
 | Layered Architecture | Backend is organized into layers: Controllers (presentation), Services (business), Repositories (data access), and Infrastructure (Firebase, external APIs). | Improves maintainability, testability, and separation of concerns. Each layer has a clear responsibility. | Backend |
 | Modular Monolith | The backend is split into domain modules (User, Auth, Academic, etc.) but deployed as a single unit. | Modules are loosely coupled, allowing independent development, but deployment is simpler than microservices. | Backend |
 | Clean Architecture + MVVM | Used in the Kotlin (Jetpack Compose) frontend, it enforces a unidirectional data flow separated into Presentation, Domain, and Data layers. | Ensures a clear separation of concerns, making the codebase highly testable, maintainable, and independent of external frameworks like the network or database. | Kotlin Frontend |
