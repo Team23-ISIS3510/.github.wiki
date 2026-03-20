@@ -132,11 +132,6 @@ The Flutter app follows the **Client‑Server** style, with the same backend des
 | Repository Pattern | Implemented in `domain/repository/` and `data/repository/`. | Mediates between local cache and remote sources. The UI has no knowledge of HTTP, JSON, or the backend. |
 | Observer Pattern | `StateFlow<AuthState>` provides reactive UI updates. | Screens observe state changes and recompose automatically, decoupling UI from business logic. |
 | Composite Pattern | UI is built from small, reusable composables. | Enforces a dependency rule where core components never import from feature‑specific ones, keeping the foundation stable. |
-| Factory Pattern | `AuthViewModelFactory.kt` creates ViewModels with injected dependencies. | Encapsulates complex instantiation logic. |
-| Sealed Classes | Used to model `AuthState` and `Result<T>`. | Provides type‑safe management of UI states (Loading, Success, Error), ensuring all states are handled. |
-| Singleton | `ServiceLocator.kt`, `RetrofitClient.kt`, `AuthMapper.kt` | Ensures single instances of services and configurations. |
-| Mapper (DTO → Model) | `AuthMapper.kt` converts between DTOs and domain models. | Maintains separation between data and domain layers. |
-| Interceptor / Decorator | `TokenInterceptor.kt`, `TokenAuthenticator.kt` | Automatically injects authentication tokens into HTTP requests and handles 401 responses by refreshing tokens transparently. |
 | Guard Pattern | Combined with interceptors for token management and route protection. | Separates authentication concerns from business logic. |
 
 #### 3.3.3 Architectural Tactics
