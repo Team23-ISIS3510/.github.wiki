@@ -103,13 +103,12 @@ We have implemented the following features in Sprint 2, covering all required ca
 Category | Feature | Description | Responsable Flutter | Responsable Kotlin
 -- | -- | -- | -- | --
 Authentication | Firebase Auth Login | Users can sign up and log in using email/password or Google account. Tokens are managed securely. | Yes | Yes
-Type 2 BQ Answer | “Tutors Available Now” Screen | Shows tutors with rating >4.5 who have free slots in the next 4 hours. Answers BQ3 in real time. | NA | Yes
-Type 2 BQ Answer | (Empty) | (No feature defined) | NA | NA
-Context-Aware | Automatic Session Reminders | Before a session starts, both student and tutor receive a push notification (time context). | Yes | Yes
+Type 2 BQ4 Answer | “Tutors Available Now” Screen | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? | **Type 2:** Combines real-time search logs with availability data to help balance supply and demand | NA | Yes
+Type 2 BQ Answer | (Empty) | (No feature defined) | Yes | NA
 Context-Aware | Role-Based UI | After login, the app shows student or tutor views based on user role (user context). | Yes | Yes
 Smart Feature | Tutor Recommendations | Based on past bookings and searches, the app suggests relevant tutors (collaborative filtering). | NA | Yes
-Smart Feature | (Empty) | (No feature defined) | NA | NA
+Smart Feature | recommendation of requested subjects | Recommend to tutors the subjects with the highest demand over the last five months so they can apply to tutor them. | NA | Yes
 External Service | Google Calendar Sync | Tutors can sync their availability with Google Calendar; events are fetched via OAuth. | NA | Yes
-External Service | Backend Sync | Sync app data with backend services and APIs. | Yes | Yes
+External Service | Upcoming sessions and previus sessions | It connects to the backend to display the two previous sessions and the two upcoming sessions of the tutor. | NA | Yes
 
 
