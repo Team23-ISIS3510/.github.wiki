@@ -147,15 +147,40 @@ The Flutter app follows the **Client‑Server** style, with the same backend des
 | Secure Data Storage | `EncryptedSharedPreferences` stores sensitive tokens securely. | Security |
 | Token Refresh Automatically | `TokenAuthenticator` intercepts 401 responses and refreshes tokens without user intervention. | Usability, Security |
 
-#### 3.3.4 Data Flow Example: Login
 
-LoginScreen → AuthViewModel → LoginUseCase → AuthRepository
-→ Retrofit (with TokenInterceptor) → API Backend
-→ AuthResponse (DTO) → AuthMapper → AuthToken (Domain Model)
-→ TokenManager (encrypted) → StateFlow → UI recomposition
+#### 3.3.5 Architecture Diagrams
+
+**Component Diagram**
+<img alt="Component Diagram" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Components%20diagrams%20kotlin.png" />
+
+This diagram shows the main modules of the backend and their interactions with the mobile app and external services.
 
 **Rationale:**  
-This unidirectional flow ensures that every step is testable, errors are handled at the domain level, and the UI reacts only to state changes.
+his component diagram decomposes the Kotlin application into its major structural units, organized by Clean Architecture layers. The UI layer contains screens and ViewModels that observe state via StateFlow. The domain layer encapsulates business logic through use cases, defines repository interfaces (contracts), and holds pure domain models. The data layer implements those interfaces with concrete repositories that coordinate remote data sources (Retrofit services) and local storage (TokenManager with encrypted preferences). Interceptors and authenticators manage token injection and automatic refresh, while a ServiceLocator handles dependency injection. The diagram emphasizes the dependency inversion principle—the domain layer is independent of framework details—and shows how each component has a single responsibility, promoting testability and maintainability across the codebase.
+
+
+
+**Deployment Diagram**
+
+<img alt="Deployment Diagram" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Deployment%20diagram%20kotlin.png" />
+
+This diagram shows how the system is deployed on the cloud.
+
+**Rationale:**  
+
+This graph‑based deployment diagram maps the physical infrastructure from development to runtime. It distinguishes the developer machine (Android Studio, build tools), the build process (compilation, APK generation), the target Android device/emulator (installed app, encrypted local storage), the network layer (local WiFi or emulator addresses), and the backend server with its REST endpoints. By showing how the app is built, installed, and how it communicates with specific endpoints (/auth/login, /tutoring-sessions/tutor/{id}, /courses/{id}), the diagram clarifies deployment dependencies, network requirements, and the interaction between the client and server in a development environment.
+
+**Data Flow Diagram (Booking a Session)**
+
+<img src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Flow%20diagram%20kotlin.png" />
+
+This sequence diagram illustrates the complete login and session-loading flow, demonstrating the unidirectional data flow enforced by the Clean Architecture and MVVM patterns. The UI emits events to the ViewModel, which delegates to a use case that orchestrates the business logic. The repository abstracts data sources, storing tokens securely in EncryptedSharedPreferences and extracting the Firebase UID for subsequent API calls. After a successful login, the home screen asynchronously fetches previous sessions and course names using coroutines, updating the UI reactively via StateFlow. This flow ensures clear separation of concerns, testability of each component, and a seamless user experience.
+
+**Rationale:**  
+
+
+---
+
 
 
 ---
