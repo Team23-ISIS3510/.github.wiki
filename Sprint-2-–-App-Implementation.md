@@ -24,50 +24,44 @@ We designed an analytics pipeline to collect, store, and process events from the
 ---
 ## 3. Architectural Design (AD)
 
-### 3.1 Architectural Styles
+### 3.1 Backend Architecture
 
-| Style | Description | Rationale | Responsable |
-|-------|-------------|-----------|------------|
-| Client-Server | Mobile apps (clients) communicate with a centralized NestJS backend (server). | Centralizes business logic, authentication, and data management. Enables multi-platform clients (iOS/Android). | Backend|
-| Layered Architecture | Backend is organized into layers: Controllers (presentation), Services (business), Repositories (data access), and Infrastructure (Firebase, external APIs). | Improves maintainability, testability, and separation of concerns. Each layer has a clear responsibility. | Backend |
-| Modular Monolith | The backend is split into domain modules (User, Auth, Academic, etc.) but deployed as a single unit. | Modules are loosely coupled, allowing independent development, but deployment is simpler than microservices. | Backend |
-| Clean Architecture + MVVM | Used in the Kotlin (Jetpack Compose) frontend, it enforces a unidirectional data flow separated into Presentation, Domain, and Data layers. | Ensures a clear separation of concerns, making the codebase highly testable, maintainable, and independent of external frameworks like the network or database. | Kotlin Frontend |
+#### 3.1.1 Architectural Styles
 
-### 3.2 Architectural Patterns Implemented
+| Style | Description | Rationale |
+|-------|-------------|-----------|
+| Client‑Server | Mobile apps (clients) communicate with a centralized NestJS backend (server). | Centralizes business logic, authentication, and data management. Enables multi‑platform clients (iOS/Android). |
+| Layered Architecture | Backend is organized into layers: Controllers (presentation), Services (business), Repositories (data access), and Infrastructure (Firebase, external APIs). | Improves maintainability, testability, and separation of concerns. Each layer has a clear responsibility. |
+| Modular Monolith | The backend is split into domain modules (User, Auth, Academic, etc.) but deployed as a single unit. | Modules are loosely coupled, allowing independent development, while deployment is simpler than microservices. |
 
-| Pattern | Where Used | Rationale | Responsable |
-|---------|------------|-----------|------------|
-| MVVM (Model-View-ViewModel) | Used in Kotlin (Jetpack Compose) and Flutter (Bloc/Provider). | Separates the UI from the business logic. In the student app, the ViewModel maintains the booking state even during rotation or network loss, preventing the confirmation void. | Kotlin, Flutter |
-| Repository Pattern | Acts as the single source of truth within each app. In the Flutter app, we encapsulate the data access with abstract interfaces. In Kotlin, it is implemented in domain/repository/ and data/repository/. | It mediates between local cache and Firebase. This is critical for solving the lie-fi connectivity problem, ensuring a student can still see their subjects list even without a perfect signal. The UI layer has no knowledge of HTTP, JSON, or the NestJS backend. | Kotlin, Flutter |
-| Observer Pattern | In the Kotlin frontend, this is implemented using StateFlow<AuthState> and in Flutter using ChangeNotifier. | Enables reactive UI updates. The screen observes state changes from the ViewModel and recomposes automatically without being explicitly called. This decouples the UI from the business logic. | Kotlin, Flutter |
-| Composite Pattern | Used in both Kotlin (Jetpack Compose) and Flutter where the UI is built from small, focused, reusable composables or widgets. | This is the basis of modern declarative UI frameworks. It enforces a dependency rule where core components never import from feature-specific ones, keeping the foundation stable and code reusable. | Kotlin, Flutter |
-| Factory Pattern | In Kotlin (AuthViewModelFactory.kt) and Backend (AvailabilityResponseDto.fromEntity()). | Provides a way to encapsulate the instantiation logic of complex objects, such as ViewModels with injected dependencies or the conversion of entities to DTOs. | Kotlin, Backend |
-| Sealed Classes | In Kotlin, used to model AuthState and Result<T>. | Provides type-safe management of UI states (e.g., Loading, Success, Error), ensuring that all possible states are handled in the UI. | Kotlin |
-| Service Layer Pattern | Backend services contain business logic (e.g., TutoringSessionService). | Keeps controllers thin; promotes reuse and testability. | Backend |
-| DTO Pattern | Backend Data Transfer Objects (e.g., CreateAvailabilityDto) validate and shape API requests/responses. | Ensures data integrity and clear API contracts. | Backend |
-| Guard Pattern | Backend FirebaseAuthGuard and Kotlin TokenInterceptor/TokenAuthenticator. | Separates authentication and authorization concerns from business logic. Guards protect routes, and interceptors automatically handle token injection and refresh. | Backend, Kotlin |
-| Facade Pattern | Backend modules like CalicoCalendarService encapsulate complex interactions with Google Calendar API. | Hides external complexity behind a simple interface. | Backend |
-| Interceptor/Decorator | Used in Kotlin (TokenInterceptor.kt, TokenAuthenticator.kt). | Automatically injects authentication tokens into outgoing HTTP requests and handles 401 responses by refreshing tokens transparently. | Kotlin |
-| Transaction Pattern | Backend uses Firestore runTransaction() for critical operations (e.g., in TutoringSessionRepository). | Ensures ACID properties (Atomicity, Consistency, Isolation, Durability) for operations that involve multiple steps, like booking a session. | Backend |
-| Strategy Pattern | Backend uses a mapping strategy (e.g., mapFirebaseError()) to translate Firebase errors into specific NestJS exceptions. | Provides a clean and centralized way to handle errors from external services. | Backend |
+#### 3.1.2 Architectural Patterns Implemented
 
-### 3.3 Architectural Tactics
+| Pattern | Where Used | Rationale |
+|---------|------------|-----------|
+| Service Layer Pattern | Backend services contain business logic (e.g., `TutoringSessionService`). | Keeps controllers thin; promotes reuse and testability. |
+| DTO Pattern | Data Transfer Objects (e.g., `CreateAvailabilityDto`) validate and shape API requests/responses. | Ensures data integrity and clear API contracts. |
+| Guard Pattern | `FirebaseAuthGuard` protects routes. | Separates authentication and authorization concerns from business logic. |
+| Facade Pattern | Modules like `CalicoCalendarService` encapsulate complex interactions with Google Calendar API. | Hides external complexity behind a simple interface. |
+| Factory Pattern | Used in the backend for DTO conversion (e.g., `AvailabilityResponseDto.fromEntity()`). | Encapsulates the instantiation logic of complex objects. |
+| Transaction Pattern | Firestore `runTransaction()` is used for critical operations (e.g., in `TutoringSessionRepository`). | Ensures ACID properties (Atomicity, Consistency, Isolation, Durability) for operations that involve multiple steps, like booking a session. |
+| Strategy Pattern | A mapping strategy (e.g., `mapFirebaseError()`) translates Firebase errors into specific NestJS exceptions. | Provides a clean and centralized way to handle errors from external services. |
 
-| Tactic | Description | Quality Attribute | Reponsable |
-|--------|-------------|-------------------|------------|
-| Separation of Concerns | Layers and modules have distinct responsibilities. | Maintainability, Modifiability | Backend, Kotlin, Flutter |
-| Input Validation | Backend DTOs validate all incoming data. Kotlin/Flutter apps validate user input before sending it. | Security, Robustness | Backend, Kotlin, Flutter |
-| Authentication Boundary | Firebase Auth + Guards protect all sensitive endpoints. Token interceptors manage credentials on the client. | Security, Integrity | Backend, Kotlin, Flutter |
-| Dependency Injection (IoC) | Backend uses constructor injection. Kotlin uses a ServiceLocator to resolve dependencies. | Testability, Loose Coupling | Backend, Kotlin |
-| Retry with Idempotency | Payment and booking requests are idempotent; retries are safe. Kotlin implements a RetryQueue for transient errors. | Reliability, Availability | Backend, Kotlin |
-| Graceful Degradation | If Google Calendar is down, the app shows last known availability. | Resilience, Usability | Backend |
-| Audit Logging | All critical actions (booking, payment, cancellation) are logged for monitoring. | Maintainability, Security | Backend |
-| Error Mapping Centralized | Backend maps Firebase errors to specific NestJS exceptions. Kotlin uses a sealed Result<T> class for type-safe error handling. | Robustness, Maintainability | Backend, Kotlin |
-| Secure Data Storage | Kotlin uses EncryptedSharedPreferences to store sensitive tokens, ensuring they are not exposed. | Security | Kotlin |
+#### 3.1.3 Architectural Tactics
 
-### 3.4 Architecture Diagrams
+| Tactic | Description | Quality Attribute |
+|--------|-------------|-------------------|
+| Separation of Concerns | Layers and modules have distinct responsibilities. | Maintainability, Modifiability |
+| Input Validation | DTOs validate all incoming data. | Security, Robustness |
+| Authentication Boundary | Firebase Auth + Guards protect all sensitive endpoints. | Security, Integrity |
+| Dependency Injection (IoC) | Backend uses constructor injection. | Testability, Loose Coupling |
+| Retry with Idempotency | Payment and booking requests are idempotent; retries are safe. | Reliability, Availability |
+| Graceful Degradation | If Google Calendar is down, the app shows last known availability. | Resilience, Usability |
+| Audit Logging | All critical actions (booking, payment, cancellation) are logged for monitoring. | Maintainability, Security |
+| Error Mapping Centralized | Firebase errors are mapped to specific NestJS exceptions. | Robustness, Maintainability |
 
-#### Component Diagram
+#### 3.1.4 Architecture Diagrams
+
+**Component Diagram**
 
 <img alt="Component Diagram" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Component%20Diagram.png" />
 
@@ -76,7 +70,7 @@ This diagram shows the main modules of the backend and their interactions with t
 **Rationale:**  
 This diagram helps visualize the modular structure and how the mobile app communicates with the backend. Each module is responsible for a specific domain, making the system easier to develop and maintain.
 
-#### Deployment Diagram
+**Deployment Diagram**
 
 <img alt="Deployment Diagram" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Deployment%20Diagram.png" />
 
@@ -85,7 +79,7 @@ This diagram shows how the system is deployed on the cloud.
 **Rationale:**  
 The deployment diagram shows the physical distribution of components. Using Google Cloud Run allows the backend to scale automatically. Firebase services provide managed authentication, database, and push notifications.
 
-#### Data Flow Diagram (Booking a Session)
+**Data Flow Diagram (Booking a Session)**
 
 <img src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Data%20Flow%20Diagram%20(Booking%20a%20Session).png" />
 
@@ -93,11 +87,88 @@ This diagram illustrates how data moves through the system when a student books 
 
 **Rationale:**  
 This sequence diagram makes the flow of a critical use case (booking) clear. It shows the order of operations, which services are involved, and how we ensure consistency (e.g., validating availability before payment).
+
+---
+
+### 3.2 Flutter Architecture
+
+#### 3.2.1 Architectural Styles
+
+The Flutter app follows the **Client‑Server** style, with the same backend described in section 3.1. No additional architectural style is defined specifically for Flutter.
+
+#### 3.2.2 Architectural Patterns Implemented
+
+| Pattern | Where Used | Rationale |
+|---------|------------|-----------|
+| MVVM (Model‑View‑ViewModel) | Implemented using Bloc/Provider. | Separates UI from business logic. The ViewModel maintains state (e.g., during rotation or network loss) to avoid confirmation voids. |
+| Repository Pattern | Encapsulates data access behind abstract interfaces. | Acts as the single source of truth, mediating between local cache and Firebase. The UI never touches HTTP, JSON, or the NestJS backend. |
+| Observer Pattern | `ChangeNotifier` holds state and notifies registered listeners. | The screen and controller are decoupled; the controller never imports or calls back into the screen. |
+| Composite Pattern | UI is built from small, focused, reusable widgets. | Enforces a dependency rule where `core/` never imports from `features/`, keeping the foundation stable and the UI composable. |
+
+#### 3.2.3 Architectural Tactics
+
+| Tactic | Description | Quality Attribute |
+|--------|-------------|-------------------|
+| Separation of Concerns | Distinct responsibilities in presentation, business logic, and data access. | Maintainability, Modifiability |
+| Input Validation | User input is validated before sending it to the backend. | Security, Robustness |
+| Authentication Boundary | Token management integrates with Firebase Auth; guards on sensitive routes. | Security, Integrity |
+| Retry with Idempotency | Requests are idempotent; retries are safe. | Reliability, Availability |
+
+---
+
+### 3.3 Kotlin Architecture
+
+#### 3.3.1 Architectural Styles
+
+| Style | Description | Rationale |
+|-------|-------------|-----------|
+| Clean Architecture + MVVM | The Kotlin frontend enforces a unidirectional data flow separated into Presentation, Domain, and Data layers. | Ensures a clear separation of concerns, making the codebase highly testable, maintainable, and independent of external frameworks like network or database. |
+
+#### 3.3.2 Architectural Patterns Implemented
+
+| Pattern | Where Used | Rationale |
+|---------|------------|-----------|
+| MVVM (Model‑View‑ViewModel) | Used with Jetpack Compose and `StateFlow`. | Separates UI from business logic. The ViewModel maintains state even during configuration changes. |
+| Repository Pattern | Implemented in `domain/repository/` and `data/repository/`. | Mediates between local cache and remote sources. The UI has no knowledge of HTTP, JSON, or the backend. |
+| Observer Pattern | `StateFlow<AuthState>` provides reactive UI updates. | Screens observe state changes and recompose automatically, decoupling UI from business logic. |
+| Composite Pattern | UI is built from small, reusable composables. | Enforces a dependency rule where core components never import from feature‑specific ones, keeping the foundation stable. |
+| Factory Pattern | `AuthViewModelFactory.kt` creates ViewModels with injected dependencies. | Encapsulates complex instantiation logic. |
+| Sealed Classes | Used to model `AuthState` and `Result<T>`. | Provides type‑safe management of UI states (Loading, Success, Error), ensuring all states are handled. |
+| Singleton | `ServiceLocator.kt`, `RetrofitClient.kt`, `AuthMapper.kt` | Ensures single instances of services and configurations. |
+| Mapper (DTO → Model) | `AuthMapper.kt` converts between DTOs and domain models. | Maintains separation between data and domain layers. |
+| Interceptor / Decorator | `TokenInterceptor.kt`, `TokenAuthenticator.kt` | Automatically injects authentication tokens into HTTP requests and handles 401 responses by refreshing tokens transparently. |
+| Guard Pattern | Combined with interceptors for token management and route protection. | Separates authentication concerns from business logic. |
+
+#### 3.3.3 Architectural Tactics
+
+| Tactic | Description | Quality Attribute |
+|--------|-------------|-------------------|
+| Separation of Concerns | Data, Domain, and Presentation layers have distinct responsibilities. | Maintainability, Modifiability |
+| Input Validation | User input is validated before sending requests. | Security, Robustness |
+| Authentication Boundary | Tokens are managed via interceptors and `EncryptedSharedPreferences`. | Security, Integrity |
+| Dependency Injection (IoC) | A `ServiceLocator` resolves all dependencies. | Testability, Loose Coupling |
+| Retry with Idempotency | `RetryQueue` handles transient errors with safe retries. | Reliability, Availability |
+| Error Mapping Centralized | Sealed class `Result<T>` provides type‑safe error handling. | Robustness, Maintainability |
+| Secure Data Storage | `EncryptedSharedPreferences` stores sensitive tokens securely. | Security |
+| Token Refresh Automatically | `TokenAuthenticator` intercepts 401 responses and refreshes tokens without user intervention. | Usability, Security |
+
+#### 3.3.4 Data Flow Example: Login
+
+LoginScreen → AuthViewModel → LoginUseCase → AuthRepository
+→ Retrofit (with TokenInterceptor) → API Backend
+→ AuthResponse (DTO) → AuthMapper → AuthToken (Domain Model)
+→ TokenManager (encrypted) → StateFlow → UI recomposition
+
+**Rationale:**  
+This unidirectional flow ensures that every step is testable, errors are handled at the domain level, and the UI reacts only to state changes.
+
+
 ---
 
 ## 4. List of Implemented Features (IF) in Sprint 2
 
 We have implemented the following features in Sprint 2, covering all required categories:
+
 
 
 | Category              | Feature                               | Description                                                                                                                                                                                                                                                                                                                                 | Responsable Flutter | Responsable Kotlin |
