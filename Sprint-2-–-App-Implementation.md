@@ -18,8 +18,77 @@ We are implementing 4 business questions (Type 2) from Sprint 1. The table below
 
 We designed an analytics pipeline to collect, store, and process events from the mobile app and backend. The pipeline enables us to answer all BQs.
 
-### Pipeline Components and Rationale
+## BQ4 – Tutor Occupancy Justification
 
+### Business Question
+****
+
+---
+
+### Type of BQ
+This is a **Type 2 Business Question (Analytical)** because it requires:
+- Historical data processing (last 2 years)
+- Aggregations (total hours, session counts)
+- Derived metrics (occupancy rate, sessions per hour)
+
+---
+
+### How the Question is Answered
+The system computes two main metrics:
+
+- **Occupancy Rate (%)** = (Total session hours / Total available hours) × 100  
+- **Sessions per Hour** = Total sessions / Total available hours  
+
+Process:
+1. Retrieve all tutor sessions within the last 2 years  
+2. Filter valid sessions (with scheduled date)  
+3. Group sessions by subject  
+4. Retrieve tutor availability in the same period  
+5. Compute global metrics  
+6. Split data into high-demand and normal periods  
+7. Compute metrics for each period  
+
+---
+
+### Architectural Location
+This BQ is implemented in the backend under:
+
+analytics → tutorOccupancy (occupancyTutor)
+
+It is part of the analytics layer and consumes raw data (sessions and availability) to produce aggregated metrics.
+
+---
+
+### Role in the Analytics Pipeline
+BQ4 acts as a transformation component in the analytics pipeline:
+- Processes raw data
+- Generates business metrics
+- Performs time-based segmentation (high vs normal demand)
+
+---
+
+### Visualization Justification
+This BQ is **not included in the analytics visualization layer** because:
+- It is a **Type 2 BQ already consumed directly by the mobile application (Kotlin)**
+- The visualization is handled in the frontend as part of a smart feature
+- It fulfills the requirement of answering analytical questions within the app interface
+
+---
+
+### Business Value
+This analysis enables:
+- Identification of underutilized or overloaded tutors  
+- Understanding demand patterns  
+- Better session allocation decisions  
+
+---
+
+## Analytics Pipeline Diagram (BQ4)
+
+<img src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Context%20Canvas-BQ4.drawio.png" />
+
+**Rationale:**  
+The diagram structures the occupancy calculation (BQ4) into three logical layers—Bronze, Silver, and Gold—to clearly separate data sources, processing steps, and final output. Bronze defines the raw input collections (Sessions and Availability), Silver decomposes the transformation into sequential stages (grouping, summing, splitting by demand periods, and in‑memory aggregation), and Gold encapsulates the final data contracts (Aggregate, SHAPE, WRAP, SERVE) that the frontend consumes. This layered architecture ensures maintainability, separates concerns, and aligns with the existing analytics pattern used in the application.
 
 ---
 ## 3. Architectural Design (AD)
