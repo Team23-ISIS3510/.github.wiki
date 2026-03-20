@@ -100,29 +100,14 @@ This sequence diagram makes the flow of a critical use case (booking) clear. It 
 We have implemented the following features in Sprint 2, covering all required categories:
 
 
-Category | Feature | Description | Responsable Flutter | Responsable Kotlin
--- | -- | -- | -- | --
-Authentication | Firebase Auth Login | Users can sign up and log in using email/password or Google account. Tokens are managed securely. | Yes | Yes
-Type 2 BQ4 Answer | Ocupancy | The functionality answers the Business Question:
-“What is the student search volume per hour for a tutor's specific subjects compared to their current availability?”
-
-It calculates and displays the tutor’s occupancy level by analyzing the number of tutoring sessions per hour for each subject and comparing it against the tutor’s available time slots.
-
-Additionally, it highlights the most in-demand weeks, allowing the identification of peak periods where the tutor’s availability is highly utilized.
-
-This enables better insights into:
-
-Hourly demand per subject
-
-Tutor workload and saturation levels
-
-Availability gaps during high-demand periods | NA | Yes
-Type 2 BQ Answer | (Empty) | (No feature defined) | Yes | NA
-Context-Aware | Role-Based UI | After login, the app shows student or tutor views based on user role (user context). | Yes | Yes
-Sesors feature |empthy | empthy | NA | Yes
-Smart Feature | Tutor recommendations | Based on past bookings and searches, the app suggests relevant tutors (collaborative filtering). | NA | Yes
-Smart Feature | recommendation of requested subjects | Recommend to tutors the subjects with the highest demand over the last five months so they can apply to tutor them. | NA | Yes
-External Service | Google Calendar Sync | Tutors can sync their availability with Google Calendar; events are fetched via OAuth. | NA | Yes
-External Service | previous sessions and upcoming sessions | It connects to the backend to display the two previous sessions and the two upcoming sessions of the tutor. | NA | Yes
-
-
+| Category              | Feature                               | Description                                                                                                                                                                                                                                                                                                                                 | Responsable Flutter | Responsable Kotlin |
+|----------------------|---------------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|---------------------|--------------------|
+| Authentication       | Firebase Auth Login                   | Users can sign up and log in using email/password or Google account. Tokens are managed securely.                                                                                                                                                                                                                                        | Yes                 | Yes                |
+| Type 2 BQ4 Answer    | Occupancy                             | The functionality answers the Business Question: “What is the student search volume per hour for a tutor's specific subjects compared to their current availability?” It calculates and displays the tutor’s occupancy level by analyzing the number of tutoring sessions per hour for each subject and comparing it against the tutor’s available time slots. Additionally, it highlights the most in-demand weeks to identify peak periods where availability is highly utilized. This enables insights into hourly demand per subject, tutor workload and saturation levels, and availability gaps during high-demand periods. | NA                  | Yes                |
+| Type 2 BQ Answer     | N/A                                   | No feature defined.                                                                                                                                                                                                                                                                                                                          | Yes                 | NA                 |
+| Context-Aware        | Role-Based UI                         | After login, the app shows student or tutor views based on the user role (user context).                                                                                                                                                                                                                                                  | Yes                 | Yes                |
+| Sensors Feature      | N/A                                   | No feature defined.                                                                                                                                                                                                                                                                                                                          | NA                  | Yes                |
+| Smart Feature        | Tutor Recommendations                 | Based on past bookings and searches, the app suggests relevant tutors using collaborative filtering.                                                                                                                                                                                                                                      | NA                  | Yes                |
+| Smart Feature        | Subject Demand Recommendation         | Recommends to tutors the subjects with the highest demand over the last five months so they can apply to tutor them.                                                                                                                                                                                                                      | NA                  | Yes                |
+| External Service     | Google Calendar Sync                  | Tutors can sync their availability with Google Calendar; events are fetched via OAuth.                                                                                                                                                                                                                                                    | NA                  | Yes                |
+| External Service     | Previous & Upcoming Sessions          | Connects to the backend to display the two previous sessions and the two upcoming sessions of the tutor.                                                                                                                                                                                                                                  | NA                  | Yes                |
