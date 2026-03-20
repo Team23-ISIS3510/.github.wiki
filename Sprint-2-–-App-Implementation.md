@@ -21,9 +21,8 @@ We designed an analytics pipeline to collect, store, and process events from the
 ## BQ4 – Tutor Occupancy Justification
 
 ### Business Question
-****
+**What is the student search volume per hour for a tutor's specific subjects compared to their current availability?**
 
----
 
 ### Type of BQ
 This is a **Type 2 Business Question (Analytical)** because it requires:
@@ -48,7 +47,7 @@ Process:
 6. Split data into high-demand and normal periods  
 7. Compute metrics for each period  
 
----
+
 
 ### Architectural Location
 This BQ is implemented in the backend under:
@@ -57,7 +56,7 @@ analytics → tutorOccupancy (occupancyTutor)
 
 It is part of the analytics layer and consumes raw data (sessions and availability) to produce aggregated metrics.
 
----
+
 
 ### Role in the Analytics Pipeline
 BQ4 acts as a transformation component in the analytics pipeline:
@@ -65,7 +64,7 @@ BQ4 acts as a transformation component in the analytics pipeline:
 - Generates business metrics
 - Performs time-based segmentation (high vs normal demand)
 
----
+
 
 ### Visualization Justification
 This BQ is **not included in the analytics visualization layer** because:
@@ -73,7 +72,7 @@ This BQ is **not included in the analytics visualization layer** because:
 - The visualization is handled in the frontend as part of a smart feature
 - It fulfills the requirement of answering analytical questions within the app interface
 
----
+
 
 ### Business Value
 This analysis enables:
@@ -81,7 +80,6 @@ This analysis enables:
 - Understanding demand patterns  
 - Better session allocation decisions  
 
----
 
 ## Analytics Pipeline Diagram (BQ4)
 
