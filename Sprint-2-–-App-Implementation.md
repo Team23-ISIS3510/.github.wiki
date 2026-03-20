@@ -103,7 +103,20 @@ We have implemented the following features in Sprint 2, covering all required ca
 Category | Feature | Description | Responsable Flutter | Responsable Kotlin
 -- | -- | -- | -- | --
 Authentication | Firebase Auth Login | Users can sign up and log in using email/password or Google account. Tokens are managed securely. | Yes | Yes
-Type 2 BQ4 Answer | “Tutors Available Now” Screen | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? | **Type 2:** Combines real-time search logs with availability data to help balance supply and demand | NA | Yes
+Type 2 BQ4 Answer | Ocupancy | The functionality answers the Business Question:
+“What is the student search volume per hour for a tutor's specific subjects compared to their current availability?”
+
+It calculates and displays the tutor’s occupancy level by analyzing the number of tutoring sessions per hour for each subject and comparing it against the tutor’s available time slots.
+
+Additionally, it highlights the most in-demand weeks, allowing the identification of peak periods where the tutor’s availability is highly utilized.
+
+This enables better insights into:
+
+Hourly demand per subject
+
+Tutor workload and saturation levels
+
+Availability gaps during high-demand periods | NA | Yes
 Type 2 BQ Answer | (Empty) | (No feature defined) | Yes | NA
 Context-Aware | Role-Based UI | After login, the app shows student or tutor views based on user role (user context). | Yes | Yes
 Sesors feature |empthy | empthy | NA | Yes
