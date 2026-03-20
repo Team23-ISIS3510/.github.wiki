@@ -18,21 +18,20 @@ We are implementing 4 business questions (Type 2) from Sprint 1. The table below
 
 We designed an analytics pipeline to collect, store, and process events from the mobile app and backend. The pipeline enables us to answer all BQs.
 
-## BQ4 – Tutor Occupancy Justification
+### BQ4 – Tutor Occupancy Justification
 
-### Business Question
+#### Business Question
 **What is the student search volume per hour for a tutor's specific subjects compared to their current availability?**
 
 
-### Type of BQ
+#### Type of BQ
 This is a **Type 2 Business Question (Analytical)** because it requires:
 - Historical data processing (last 2 years)
 - Aggregations (total hours, session counts)
 - Derived metrics (occupancy rate, sessions per hour)
 
----
 
-### How the Question is Answered
+#### How the Question is Answered
 The system computes two main metrics:
 
 - **Occupancy Rate (%)** = (Total session hours / Total available hours) × 100  
@@ -49,7 +48,7 @@ Process:
 
 
 
-### Architectural Location
+#### Architectural Location
 This BQ is implemented in the backend under:
 
 analytics → tutorOccupancy (occupancyTutor)
@@ -58,7 +57,7 @@ It is part of the analytics layer and consumes raw data (sessions and availabili
 
 
 
-### Role in the Analytics Pipeline
+#### Role in the Analytics Pipeline
 BQ4 acts as a transformation component in the analytics pipeline:
 - Processes raw data
 - Generates business metrics
@@ -66,7 +65,7 @@ BQ4 acts as a transformation component in the analytics pipeline:
 
 
 
-### Visualization Justification
+#### Visualization Justification
 This BQ is **not included in the analytics visualization layer** because:
 - It is a **Type 2 BQ already consumed directly by the mobile application (Kotlin)**
 - The visualization is handled in the frontend as part of a smart feature
@@ -74,14 +73,14 @@ This BQ is **not included in the analytics visualization layer** because:
 
 
 
-### Business Value
+#### Business Value
 This analysis enables:
 - Identification of underutilized or overloaded tutors  
 - Understanding demand patterns  
 - Better session allocation decisions  
 
 
-## Analytics Pipeline Diagram (BQ4)
+#### Analytics Pipeline Diagram (BQ4)
 
 <img src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Context%20Canvas-BQ4.drawio.png" />
 
