@@ -36,14 +36,14 @@ This is a **Type 2 Business Question (Analytical)** because it requires:
 
 The system computes a filtered and ranked list of tutors based on availability and quality.
 
-#### Core Logic
+** Core Logic**
 
 - Filter tutors by subject (course)
 - Filter tutors by rating (> 4.5)
 - Identify availability within the next 4 hours
 - Rank tutors by quality and immediacy
 
-#### Processing Steps
+** Processing Steps**
 
 1. **Course Filter (Firestore query)**
    - Retrieve tutors associated with the requested course
@@ -67,7 +67,7 @@ The system computes a filtered and ranked list of tutors based on availability a
      - Rating (DESC)
      - Earliest availability
 
-#### Derived Metrics
+** Derived Metrics**
 
 - **Next Available Slot**  
   = Earliest available session within the time window
