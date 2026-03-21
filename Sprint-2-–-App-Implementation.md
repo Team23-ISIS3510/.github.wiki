@@ -34,14 +34,33 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 
 | ID | Business Question | Type | Owner |
 |----|-------------------|------|-------|
+| **BQ1** | How stable and performant is the application during peak academic periods (crash rate, API latency, and failed booking/payment events)? | Type 1 — Technical telemetry to ensure system reliability during high-demand weeks. | Daniel Camilo Quimbay Velásquez |
 | **BQ3** | Which tutors with rating >4.5 are available in the next 4 hours? | **Type 2** — Real-time query of availability and ratings shown directly to students | Maria Lucia Benavides Domínguez |
 | **BQ4** | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? | **Type 2** — Combines real-time search logs with availability data to balance supply and demand | Nikol Katherin Rodriguez Ortiz |
 | **BQ5** | What percentage of booking attempts for the earliest available slot succeed instantly without manual confirmation? | **Type 2** — Measures the success rate of the "Earliest Available" flow | Paola Catherine Jimenez Jaque |
-| **BQ6** | Which tutors have the highest teaching-depth scores and lowest cancellation rates for repeat subject bookings? | **Type 2** — Identifies high-performing tutor patterns to improve UX | Daniel Camilo Quimbay Velásquez |
 
 ---
 
 ## 3. Analytics Pipeline (AP)
+
+### BQ1 – App Stability & Performance (Telemetry)
+
+> **Question:** What is the real-time health of the application in terms of crashes and service latency?
+
+#### Processing Steps (Automated)
+
+| Step | Layer | Description |
+|------|-------|-------------|
+| 1. Crash Interception | Frontend | Firebase Crashlytics — automatically captures stack traces of unhandled exceptions in Kotlin |
+| 2. Network Tracing | Frontend | Firebase Performance — monitors `http` request duration to NestJS and Google Calendar |
+| 3. Event Logging | Frontend | Firebase Analytics — logs custom `failed_booking_rate` and `failed_payment_rate` events |
+| 4. Visualization | Dashboard | Google Cloud Monitoring — aggregates trends into a 4-line weekly time-series chart |
+
+#### Business Value
+- Identifies technical friction before it impacts the "Academic Crisis" window.
+- Allows the team to distinguish between user-error and system-failure during bookings.
+- Provides data-driven proof of platform reliability for university stakeholders.
+
 
 ### BQ3 – Available High-Rated Tutors (Next 4 Hours)
 
@@ -363,6 +382,8 @@ lib/
 | Error Mapping | Sealed class `Result<T>` provides type-safe error handling | Robustness |
 | Secure Storage | `EncryptedSharedPreferences` stores sensitive tokens | Security |
 | Token Auto-Refresh | `TokenAuthenticator` intercepts 401s and refreshes tokens | Usability |
+| Hardware Abstraction | The `ShakeDetector` wraps the `Accelerometer` sensor logic, decoupling hardware events from UI navigation | Usability / Modularity |
+| Real-time Telemetry | Automated Firebase SDK integration provides "zero-code" monitoring of API latency and crash rates | Maintainability |
 
 #### Diagrams
 
@@ -384,7 +405,10 @@ lib/
 
 | Category | Feature | Description |
 |----------|---------|-------------|
-| **Authentication** | Firebase Auth Login | Sign up and log in via email/password or Google. Tokens managed securely. |
+| **Authentication** | Secure Firebase Auth | Complete login/register flow using Firebase Auth. Implements EncryptedSharedPreferences for secure token persistence. |
+| **Type 1 — BQ1** | Stability Dashboard | Live telemetry tracking crash-free user percentages and API response times across the tutor application. |
+| **Sensor Feature** | **Shake-to-Report Bug** | Uses the device's **Accelerometer** to detect a shake gesture, automatically opening an Email Intent with attached device metadata for debugging. |
+| **Core UI** | Session Overview | Home screen implementation showing "Incoming" and "Upcoming" sessions fetched from the NestJS backend. |
 | **Type 2 — BQ4** | Occupancy | Calculates and displays tutor occupancy by analyzing sessions per hour per subject vs available time slots. Highlights most in-demand weeks. |
 | **Smart Feature** | Tutor Recommendations | Suggests relevant tutors based on past bookings and searches using collaborative filtering. |
 | **External Service** | Previous & Upcoming Sessions | Displays the two previous and two upcoming sessions for the tutor. |
