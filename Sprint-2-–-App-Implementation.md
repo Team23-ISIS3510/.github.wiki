@@ -527,11 +527,8 @@ We have implemented the following features in Sprint 2, covering all required ca
 | Category | Feature | Description |
 |---|---|---|
 | **b. Type 2 — Real-Time Query** | Top Rated & Available Soon | Queries tutors with rating > 4.5 who have an open availability slot in the next 4 hours for the selected course. Surfaced as a horizontal carousel inside the Course Detail screen. |
-| **b. Type 2 — Real-Time Query** | Your Go-To Tutor | Queries the student's session history for a course, ranks tutors by booking count, and returns the top-ranked tutor with an upcoming slot in the next 48 hours. Shown as a highlighted card above the carousel. |
 | **c. Context-Aware** | Time-of-Day Greeting Banner | Displays *Buenos días / Buenas tardes / Buenas noches* with a matching icon (☀ / 🌤 / 🌙) based on the current device time. |
 | **c. Context-Aware** | Session-Aware Motivational Message | The banner message adapts to both the time of day and whether the student has upcoming sessions — six distinct messages across morning / afternoon / evening × has-sessions / no-sessions. |
-| **c. Context-Aware** | Live Slot Countdown on Tutor Cards | Each tutor card computes a real-time countdown to the next available slot (*"in 30 min"*, *"in 2h 15min"*, *"Ongoing"*, *"Starting now"*) relative to the moment the screen is opened. |
-| **c. Context-Aware** | Today / Tomorrow Slot Label | Slot pills display *"Today"* or *"Tomorrow"* when relevant, falling back to a formatted date, so availability is always framed in the student's current temporal context. |
 | **d. Smart Feature** | Top Rated & Available Soon Carousel | Data-driven recommendation of the best tutors for a course at the exact moment a student is deciding whether to book, filtered by quality (rating > 4.5) and real-time availability. |
 | **d. Smart Feature** | Your Go-To Tutor Card | Personalised recommendation of the student's most-booked tutor for a course, shown only when that tutor has an upcoming slot. Displays a *"Booked N×"* badge as social proof. |
 | **d. Smart Feature** | Booking History Badge | A *"Booked N×"* chip with a history icon appears on tutor cards exclusively when `bookingCount` is present and greater than zero, reinforcing familiarity with a recurring tutor. |
@@ -541,18 +538,4 @@ We have implemented the following features in Sprint 2, covering all required ca
 | **e. Authentication** | Session Propagation | After any successful login the `userId` (Firebase UID) is forwarded to every screen that requires personalised data (`HomeScreen`, `CourseDetailScreen`, `ProfileScreen`). |
 | **f. External Services** | NestJS Backend REST API | All domain data — courses, sessions, user profiles, and analytics — is fetched from the project's own backend through a central `ApiClient` (GET / POST / PATCH). |
 | **f. External Services** | Firebase Authentication SDK | Firebase Auth is used client-side to obtain a valid `idToken` from Google credentials, which is then verified by the backend via the Firebase Admin SDK. |
-| **f. External Services** | Google Sign-In SDK | The `google_sign_in` package handles the OAuth2 consent flow and returns Google account credentials fed into Firebase Auth. |
-| **f. External Services** | URL Launcher — Tutor Application Form | The Profile screen opens an external Google Form (`forms.gle`) in the device browser, allowing students to apply to become tutors. |
-| **Core Browsing** | Course Catalogue | All available courses are fetched from the backend and displayed in a list. Load runs in parallel with the sessions request on app start. |
-| **Core Browsing** | Course Search & Filter | Students filter the course list in real time by name or code. Filtering is performed client-side on already-loaded data with no additional network request. |
-| **Core Browsing** | Course Detail View | Shows course name, code, credits, and faculty, together with the two smart feature sections below. |
-| **Core Browsing** | Upcoming Sessions List | Displays all future tutoring sessions for the logged-in student, loaded in parallel with courses on app start. |
-| **Core Browsing** | Session Detail View | Full detail of a tutoring session with date, tutor, course, and a colour-coded status badge (*Pending / Scheduled / Completed / Cancelled*). |
-| **Profile Management** | Student Profile View | Displays the student's avatar (initial letter), full name, and email fetched from the backend. |
-| **Profile Management** | Edit Profile Description | Students edit their personal description through an in-app dialog. The change is persisted to the backend immediately via PATCH. |
-| **Validation & Resilience** | Client-Side Form Validation | Registration fields (full name, email, password) are validated before any HTTP call — format checks, length limits, character restrictions — with inline real-time error messages. |
-| **Validation & Resilience** | Request Timeout Handling | Every HTTP request has a hard 15-second timeout. On expiry an `AppException` is thrown with a user-readable message, preventing the UI from hanging indefinitely. |
-| **Validation & Resilience** | Uniform Error Normalization | All failure paths (`TimeoutException`, `ClientException`, HTTP 4xx/5xx, `FormatException`) are converted to a single `AppException` type exposed as a plain string to the UI. |
-| **Validation & Resilience** | Retry on Failure | When the Home screen data load fails, a *Retry* button re-triggers the parallel load of courses and sessions. |
-| **Validation & Resilience** | Silent Failure on Smart Sections | If analytics endpoints fail or return empty, the carousel and the Go-To Tutor card are hidden. The rest of the screen remains fully functional. |
-                                                                                                                                                               
+| **f. External Services** | Google Sign-In SDK | The `google_sign_in` package handles the OAuth2 consent flow and returns Google account credentials fed into Firebase Auth. |                                                                                                               
