@@ -372,7 +372,8 @@ lib/
 <img alt="Deployment Diagram" src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Deployment%20diagram%20kotlin.png" />
 
 **Data Flow Diagram**
-<img src="https://github.com/Team23-ISIS3510/.github/blob/main/Sprint%202/Flow%20diagram%20kotlin.png" />
+<img width="700" height="700" alt="DataFlow" src="https://github.com/user-attachments/assets/4f55cb9b-4653-48fe-ba02-2375550c45e6" />
+
 
 ---
 
