@@ -1,5 +1,10 @@
 # Sprint 2 – App Implementation
 
+You can find here the diferent parts of our apps
+- [Flutter Application](https://github.com/Team23-ISIS3510/calico-mobile-flutter)
+- [Kotlin Application](https://github.com/Team23-ISIS3510/calico-mobile-kotlin)
+- [backend for both](https://github.com/Team23-ISIS3510/backend)
+
 ## 1. Business Questions (BQs) Implemented in Sprint 2
 
 We are implementing 4 business questions (Type 2) from Sprint 1. The table below shows each BQ, its type, and the rationale for the type. The type determines how we answer the question (monitoring, real-time, strategic, what-if, funnel). All BQs are answered using our analytics pipeline (see Section 2).
