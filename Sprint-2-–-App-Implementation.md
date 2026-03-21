@@ -336,33 +336,6 @@ The Flutter app follows the **Client‑Server** style, with the same backend des
 | Input Validation | User input is validated before sending it to the backend. | Security, Robustness |
 | Authentication Boundary | Token management integrates with Firebase Auth; guards on sensitive routes. | Security, Integrity |
 | Retry with Idempotency | Requests are idempotent; retries are safe. | Reliability, Availability |
-sequenceDiagram
-    actor User
-    participant Screen as HomeScreen<br/>(StatefulWidget)
-    participant Controller as HomeController<br/>(ChangeNotifier)
-    participant Repo as CourseRepositoryImpl<br/>(data layer)
-    participant API as ApiClient<br/>(core/network)
-    participant Backend as NestJS Backend
-
-    User->>Screen: opens Home tab
-    Screen->>Controller: addListener(_onUpdate)
-    Screen->>Controller: loadData(studentId)
-    Controller->>Controller: status = loading; notifyListeners()
-    Screen-->>Screen: setState → shows spinner
-
-    Controller->>Repo: getCourses()
-    Repo->>API: get('/courses')
-    API->>Backend: GET /courses (HTTP, 15 s timeout)
-    Backend-->>API: 200 JSON
-    API-->>Repo: Map<String, dynamic>
-    Repo-->>Controller: List<CourseModel>
-
-    Controller->>Controller: status = success; notifyListeners()
-    Screen-->>Screen: setState → renders course list
-
-    Note over API,Backend: On timeout → AppException('Request timed out')
-    Note over API,Backend: On 4xx/5xx → AppException(message, statusCode)
-
 ---
 
 ### 3.3 Kotlin Architecture
