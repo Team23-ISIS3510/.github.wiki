@@ -18,6 +18,163 @@ We are implementing 4 business questions (Type 2) from Sprint 1. The table below
 
 We designed an analytics pipeline to collect, store, and process events from the mobile app and backend. The pipeline enables us to answer all BQs.
 
+
+### BQ3 – Available High-Rated Tutors (Next 4 Hours)
+
+#### Business Question
+Which tutors with a rating greater than 4.5 are available for a session within the next 4 hours?
+
+#### Type of BQ
+This is a **Type 2 Business Question (Analytical)** because it requires:
+
+- Real-time + near-future filtering (time-window constraint)
+- Multi-stage filtering (course, rating, availability)
+- Derived operational metrics (next available slot, available slots count)
+- Combination of database queries and in-memory processing
+
+#### How the Question is Answered
+
+The system computes a filtered and ranked list of tutors based on availability and quality.
+
+#### Core Logic
+
+- Filter tutors by subject (course)
+- Filter tutors by rating (> 4.5)
+- Identify availability within the next 4 hours
+- Rank tutors by quality and immediacy
+
+#### Processing Steps
+
+1. **Course Filter (Firestore query)**
+   - Retrieve tutors associated with the requested course
+   - Output: raw tutor documents
+
+2. **Rating Filter (in-memory)**
+   - Keep only tutors where `rating > 4.5`
+   - Output: candidate tutors
+
+3. **Availability Filter (parallel queries)**
+   - Query availability collection for each tutor
+   - Filter slots:
+     - Start time within next 4 hours
+     - Slot is active
+   - Output: active slots per tutor
+
+4. **Aggregation & Sorting**
+   - Sort slots by `startDateTime` → extract earliest (`nextSlot`)
+   - Count total available slots → `availableSlotsCount`
+   - Sort tutors by:
+     - Rating (DESC)
+     - Earliest availability
+
+#### Derived Metrics
+
+- **Next Available Slot**  
+  = Earliest available session within the time window
+
+- **Available Slots Count**  
+  = Number of valid slots within the next 4 hours
+
+#### Architectural Location
+
+This BQ is implemented in the backend under:
+
+**analytics → availableTutors (BQ3)**
+
+It resides in the analytics layer and combines **Firestore querying + in-memory transformation**.
+
+#### Role in the Analytics Pipeline
+
+BQ3 acts as a **hybrid filtering and aggregation component**:
+
+- Consumes raw data (Users, Availability)
+- Applies multi-step filtering (course, rating, time window)
+- Produces ranked, enriched tutor objects
+- Prepares data for immediate frontend consumption
+
+#### Visualization Justification
+
+This BQ is included in the application UI because:
+
+- It powers a **real-time tutor discovery feature**
+- The output is directly consumed by a **carousel component**
+- It requires **low latency**, making backend aggregation essential
+
+#### Business Value
+
+This analysis enables:
+
+- Fast discovery of high-quality tutors
+- Reduced student decision time
+- Increased booking conversion rates
+- Better utilization of high-performing tutors
+
+
+#### Rationale
+
+The pipeline follows a **Bronze → Silver → Gold architecture**:
+
+- **Bronze Layer**
+  - Raw collections:
+    - Users
+    - Availability
+
+- **Silver Layer**
+  - Stepwise filtering:
+    - Course filtering (DB level)
+    - Rating filtering (in-memory)
+    - Availability filtering (parallel queries)
+  - Produces structured intermediate data (active slots per tutor)
+
+- **Gold Layer**
+  - Final transformations:
+    - **AGGREGATE**: slot sorting, counting
+    - **SHAPE**: tutor object with enriched fields
+    - **WRAP**: query metadata (filters, counts)
+    - **SERVE**: API endpoint  
+      `GET /analytics/available-tutors?course=X`
+
+This layered design ensures **clear separation between querying, computation, and delivery**, while maintaining consistency with the analytics architecture.
+
+---
+
+### Smart Feature Flutter – Personalized “Go-To Tutor” Recommendation
+
+#### Purpose
+This feature provides a **personalized recommendation** by identifying the tutor a student trusts most and checking their availability.
+
+#### Processing Logic
+
+1. **History Aggregation**
+   - Group tutoring sessions by:
+     - Student
+     - Course
+     - Tutor
+   - Compute:
+     - `bookingCount` per tutor
+
+2. **Ranking**
+   - Sort tutors by `bookingCount DESC`
+   - Select top tutor per course  
+   → “Most trusted tutor”
+
+3. **Availability Check**
+   - Query availability for selected tutor
+   - Retrieve:
+     - Next available slot
+     - Total available slots
+
+#### Business Value
+
+- Delivers a **highly personalized experience**
+- Reduces friction in repeat bookings
+- Increases retention and session frequency
+- Surfaces insights not visible in standard UI flows
+
+
+### Diagram for BQ3 and Smart feature Flutter
+<img width="1981" height="912" alt="Context Canvas-Medallion drawio" src="https://github.com/user-attachments/assets/d58bd516-f08b-4479-a786-c60fa5d7662c" />
+
 ### BQ4 – Tutor Occupancy Justification
 
 #### Business Question
