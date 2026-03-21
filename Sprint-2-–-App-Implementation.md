@@ -369,33 +369,67 @@ Each feature follows a strict three-layer hierarchy. The dependency rule is one-
 ```
 lib/
 ├── core/
-│   ├── network/api_client.dart          ← single HTTP façade (GET/POST/PATCH)
-│   ├── errors/app_exception.dart        ← unified error type
-│   ├── validators/form_validators.dart  ← client-side validation rules
-│   └── widgets/                         ← shared reusable widgets
+│   ├── network/api_client.dart              ← single HTTP façade (GET/POST/PATCH)
+│   ├── errors/app_exception.dart            ← unified error type
+│   ├── validators/form_validators.dart      ← client-side validation rules
+│   └── widgets/                             ← shared reusable widgets
 │
 └── features/
     ├── auth/
-    │   ├── domain/repositories/auth_repository.dart      ← abstract contract
-    │   ├── data/repositories/auth_repository_impl.dart   ← HTTP impl
+    │   ├── domain/
+    │   │   ├── models/
+    │   │   │   ├── login_request.dart
+    │   │   │   └── register_request.dart
+    │   │   └── repositories/
+    │   │       └── auth_repository.dart          ← abstract contract
+    │   ├── data/repositories/
+    │   │   └── auth_repository_impl.dart          ← HTTP impl
     │   └── presentation/
-    │       ├── controllers/login_controller.dart         ← ChangeNotifier
-    │       └── screens/login_screen.dart                 ← StatefulWidget
+    │       ├── controllers/
+    │       │   ├── login_controller.dart          ← ChangeNotifier
+    │       │   └── register_controller.dart       ← ChangeNotifier
+    │       └── screens/
+    │           ├── login_screen.dart              ← StatefulWidget
+    │           └── register_screen.dart           ← StatefulWidget
     │
-    └── home/
-        ├── domain/repositories/
-        │   ├── course_repository.dart      ← abstract
-        │   ├── session_repository.dart     ← abstract
-        │   └── analytics_repository.dart   ← abstract (smart features)
+    ├── home/
+    │   ├── domain/repositories/
+    │   │   ├── course_repository.dart             ← abstract
+    │   │   ├── session_repository.dart            ← abstract
+    │   │   └── analytics_repository.dart          ← abstract (smart features)
+    │   ├── data/
+    │   │   ├── models/
+    │   │   │   ├── course_model.dart
+    │   │   │   ├── session_model.dart
+    │   │   │   └── available_tutor_model.dart
+    │   │   └── repositories/
+    │   │       ├── course_repository_impl.dart
+    │   │       ├── session_repository_impl.dart
+    │   │       └── analytics_repository_impl.dart
+    │   └── presentation/
+    │       ├── controllers/
+    │       │   └── home_controller.dart
+    │       ├── screens/
+    │       │   ├── home_screen.dart
+    │       │   ├── course_detail_screen.dart
+    │       │   └── session_detail_screen.dart
+    │       └── widgets/
+    │           ├── booking_bottom_sheet.dart
+    │           ├── course_card.dart
+    │           ├── session_card.dart
+    │           └── tutor_carousel_card.dart
+    │
+    └── profile/
+        ├── domain/
+        │   ├── models/user_profile.dart
+        │   └── repositories/profile_repository.dart    ← abstract contract
         ├── data/repositories/
-        │   ├── course_repository_impl.dart
-        │   ├── session_repository_impl.dart
-        │   └── analytics_repository_impl.dart
+        │   └── profile_repository_impl.dart            ← HTTP impl (GET/PATCH)
         └── presentation/
-            ├── controllers/home_controller.dart
+            ├── controllers/
+            │   └── profile_controller.dart             ← ChangeNotifier
             └── screens/
-                ├── home_screen.dart
-                └── course_detail_screen.dart
+                └── profile_screen.dart                 ← StatefulWidget
 ```
 
 ---
