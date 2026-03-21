@@ -428,3 +428,6 @@ lib/
 | **Core Browsing** | Course & Session Browsing | Course catalogue with real-time client-side search. Course detail view. Upcoming sessions list and session detail with colour-coded status badge. |
 | **Profile Management** | Student Profile | Avatar, name, email. Editable description (persisted via PATCH). "Change to Tutor Mode" button opens external Google Form. |
 | **Validation & Resilience** | Error Handling & Recovery | 15s timeout + `AppException` normalization. Client-side form validation. Retry button on failure. Silent failure on analytics sections. |
+
+##Ethics component
+[Video Link](https://youtu.be/962tCIjgPvY)
