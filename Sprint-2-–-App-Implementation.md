@@ -325,7 +325,8 @@ lib/
 | **Authentication Boundary** | Firebase `idToken` obtained before any backend call | Security |
 
 #### Data Flow Diagram
-<img width="1529" height="831" alt="image" src="https://github.com/user-attachments/assets/c1a52a5b-0f17-483f-b238-c8b3246bf475" />
+<img width="1780" height="2220" alt="Flutter Home Screen – Request Lifecycle" src="https://github.com/user-attachments/assets/616cea33-3df2-4895-90ea-81fa31499169" />
+
 
 #### Authentication Flow
 <img width="953" height="934" alt="image" src="https://github.com/user-attachments/assets/a2add816-a429-4227-9639-47c64300b571" />
