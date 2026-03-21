@@ -173,7 +173,7 @@ This feature provides a **personalized recommendation** by identifying the tutor
 
 
 ### Diagram for BQ3 and Smart feature Flutter
-<img width="1981" height="712" alt="Context Canvas-Medallion drawio" src="https://github.com/user-attachments/assets/d58bd516-f08b-4479-a786-c60fa5d7662c" />
+<img width="1981" height="512" alt="Context Canvas-Medallion drawio" src="https://github.com/user-attachments/assets/d58bd516-f08b-4479-a786-c60fa5d7662c" />
 
 ### BQ4 – Tutor Occupancy Justification
 
