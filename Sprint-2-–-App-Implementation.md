@@ -317,25 +317,103 @@ This sequence diagram makes the flow of a critical use case (booking) clear. It 
 
 #### 3.2.1 Architectural Styles
 
-The Flutter app follows the **Client‑Server** style, with the same backend described in section 3.1. No additional architectural style is defined specifically for Flutter.
+The Flutter client combines two complementary styles:
 
-#### 3.2.2 Architectural Patterns Implemented
+| Style | Scope | Evidence |
+|---|---|---|
+| **Client–Server** | Network boundary | `ApiClient` sends HTTP requests to the NestJS backend; the app owns no persistent local store. |
+| **Feature-First Layered Architecture** | Internal structure | Code is split into vertical slices (`auth/`, `home/`, `profile/`), each divided horizontally into three layers: `domain → data → presentation`. |
 
-| Pattern | Where Used | Rationale |
-|---------|------------|-----------|
-| MVVM (Model‑View‑ViewModel) | Implemented using Bloc/Provider. | Separates UI from business logic. The ViewModel maintains state (e.g., during rotation or network loss) to avoid confirmation voids. |
-| Repository Pattern | Encapsulates data access behind abstract interfaces. | Acts as the single source of truth, mediating between local cache and Firebase. The UI never touches HTTP, JSON, or the NestJS backend. |
-| Observer Pattern | `ChangeNotifier` holds state and notifies registered listeners. | The screen and controller are decoupled; the controller never imports or calls back into the screen. |
-| Composite Pattern | UI is built from small, focused, reusable widgets. | Enforces a dependency rule where `core/` never imports from `features/`, keeping the foundation stable and the UI composable. |
+The combination means that every feature is self-contained **and** communicates with the server through a single, uniform HTTP adapter.
 
-#### 3.2.3 Architectural Tactics
+---
 
-| Tactic | Description | Quality Attribute |
-|--------|-------------|-------------------|
-| Separation of Concerns | Distinct responsibilities in presentation, business logic, and data access. | Maintainability, Modifiability |
-| Input Validation | User input is validated before sending it to the backend. | Security, Robustness |
-| Authentication Boundary | Token management integrates with Firebase Auth; guards on sensitive routes. | Security, Integrity |
-| Retry with Idempotency | Requests are idempotent; retries are safe. | Reliability, Availability |
+#### 3.2.2 Internal Layer Structure
+
+Each feature follows a strict three-layer hierarchy. The dependency rule is one-directional: outer layers may import inner layers, but inner layers never import outer ones.
+
+<img width="649" height="583" alt="image" src="https://github.com/user-attachments/assets/e2742465-2a89-4e21-bbfd-02bad5507fd2" />
+
+
+> `domain/` is pure Dart — no Flutter imports, no network imports. This is what makes it independently testable.
+
+**Concrete file mapping:**
+
+```
+lib/
+├── core/
+│   ├── network/api_client.dart          ← single HTTP façade (GET/POST/PATCH)
+│   ├── errors/app_exception.dart        ← unified error type
+│   ├── validators/form_validators.dart  ← client-side validation rules
+│   └── widgets/                         ← shared reusable widgets
+│
+└── features/
+    ├── auth/
+    │   ├── domain/repositories/auth_repository.dart      ← abstract contract
+    │   ├── data/repositories/auth_repository_impl.dart   ← HTTP impl
+    │   └── presentation/
+    │       ├── controllers/login_controller.dart         ← ChangeNotifier
+    │       └── screens/login_screen.dart                 ← StatefulWidget
+    │
+    └── home/
+        ├── domain/repositories/
+        │   ├── course_repository.dart      ← abstract
+        │   ├── session_repository.dart     ← abstract
+        │   └── analytics_repository.dart   ← abstract (smart features)
+        ├── data/repositories/
+        │   ├── course_repository_impl.dart
+        │   ├── session_repository_impl.dart
+        │   └── analytics_repository_impl.dart
+        └── presentation/
+            ├── controllers/home_controller.dart
+            └── screens/
+                ├── home_screen.dart
+                └── course_detail_screen.dart
+```
+
+---
+
+#### 3.2.3 Architectural Patterns Implemented
+
+| Pattern | Where Applied | Rationale |
+|---|---|---|
+| **Repository Pattern** | `domain/repositories/` (abstract) + `data/repositories/` (impl) | The presentation layer depends only on the abstract interface; the concrete HTTP implementation is invisible to screens. Swapping the transport layer (e.g. to GraphQL or a local cache) requires no UI changes. |
+| **MVC with ChangeNotifier** | `presentation/controllers/` + `presentation/screens/` | Controllers extend `ChangeNotifier` and expose state via getters; screens call `addListener` and rebuild with `setState`. This is Flutter's native state management — no third-party library (no Bloc, no Provider, no Riverpod). |
+| **Observer Pattern** | `ChangeNotifier.addListener` / `removeListener` | The screen registers itself as a listener in `initState` and unregisters in `dispose`, ensuring no memory leaks. The controller never holds a reference back to the screen. |
+| **Composite Pattern** | All UI screens | Screens are composed from small, single-purpose widgets (`CourseCard`, `SessionCard`, `TutorCarouselCard`, `SectionHeader`, `AppBottomNav`). `core/widgets/` components never import from `features/`, keeping the foundation stable. |
+| **Façade Pattern** | `ApiClient` | A single class wraps `http.Client`, serializes JSON, applies a 15-second timeout, and converts all failure cases into a single `AppException` type — all HTTP details are hidden from repositories. |
+
+---
+
+#### 3.2.4 Data Flow — Request Lifecycle
+
+The following sequence shows what happens from a user action to a screen rebuild, using the Home screen as the reference.
+
+<img width="1529" height="831" alt="image" src="https://github.com/user-attachments/assets/c1a52a5b-0f17-483f-b238-c8b3246bf475" />
+
+
+---
+
+#### 3.2.5 Authentication Flow
+
+Firebase Auth is the identity provider. The controller orchestrates the token exchange before any backend call is made.
+
+<img width="953" height="934" alt="image" src="https://github.com/user-attachments/assets/a2add816-a429-4227-9639-47c64300b571" />
+
+
+---
+
+#### 3.2.6 Architectural Tactics
+
+| Tactic | Implementation | Quality Attribute |
+|---|---|---|
+| **Separation of Concerns** | Three distinct layers per feature; `core/` never imports from `features/` | Maintainability, Modifiability |
+| **Dependency Inversion** | Screens and controllers depend on abstract `Repository` interfaces, not on `RepositoryImpl` | Testability, Replaceability |
+| **Client-Side Input Validation** | `FormValidators` (full name, email, password, phone) fires before any HTTP call is made | Security, UX, Reduced server load |
+| **Timeout & Uniform Error Handling** | `ApiClient` enforces a 15 s timeout on every request; all error paths (`TimeoutException`, `ClientException`, `FormatException`, HTTP 4xx/5xx) are normalized to `AppException` | Reliability, Fault Tolerance |
+| **Observer Lifecycle Safety** | `addListener` in `initState`, `removeListener` + `dispose()` in `dispose` | Stability, Memory Safety |
+| **Authentication Boundary** | Firebase `idToken` (JWT) is obtained before any backend call; token is passed in request body; backend verifies with Firebase Admin SDK | Security, Integrity |
+
 ---
 
 ### 3.3 Kotlin Architecture
