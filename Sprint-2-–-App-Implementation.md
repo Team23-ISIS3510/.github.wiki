@@ -35,7 +35,7 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 | ID | Business Question | Type | Owner |
 |----|-------------------|------|-------|
 | **BQ1** | How stable and performant is the application during peak academic periods (crash rate, API latency, and failed booking/payment events)? | Type 1 — Technical telemetry to ensure system reliability during high-demand weeks. | Daniel Camilo Quimbay Velásquez |
-| **BQ3** | Which tutors with rating >4.5 are available in the next 4 hours? | **Type 2** — Real-time query of availability and ratings shown directly to students | Maria Lucia Benavides Domínguez |
+| **BQ3** | For a given student, which tutors with rating >4.5 and availability within the next 4 hours should be recommended? | **Type 2** — Real-time query of availability and ratings shown directly to students | Maria Lucia Benavides Domínguez |
 | **BQ4** | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? | **Type 2** — Combines real-time search logs with availability data to balance supply and demand | Nikol Katherin Rodriguez Ortiz |
 | **BQ5** | What percentage of booking attempts for the earliest available slot succeed instantly without manual confirmation? | **Type 2** — Measures the success rate of the "Earliest Available" flow | Paola Catherine Jimenez Jaque |
 
