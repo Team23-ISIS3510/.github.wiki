@@ -34,7 +34,7 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 
 | ID | Business Question | Type | Owner |
 |----|-------------------|------|-------|
-| **BQ14* | What is the cancellation rate of confirmed tutoring sessions within 12 hours of start time under the current deposit-based confirmation policy during exam weeks?| Type 5 | Daniel Camilo Quimbay Velásquez |
+| **BQ14** | What is the cancellation rate of confirmed tutoring sessions within 12 hours of start time under the current deposit-based confirmation policy during exam weeks?| Type 5 | Daniel Camilo Quimbay Velásquez |
 | **BQX** | | | Maria Lucia Benavides Domínguez |
 | **BQX** | | | Nikol Katherin Rodriguez Ortiz |
 | **BQX** | | | Paola Catherine Jimenez Jaque |
