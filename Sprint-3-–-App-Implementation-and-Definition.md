@@ -91,3 +91,27 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 #### Pipeline diagram
 <img width="65%" alt="Pipeline2" src="https://github.com/user-attachments/assets/2a1aa1b0-9072-4d5a-94ef-12fd7dfb0f70" />
 
+## 3. All the features in each app
+### Flutter
+### Kotlin
+
+## 4. Eventual Connectivy Strategies 
+### Flutter
+### Kotlin
+
+## 5. Local Storage Strategies
+### Flutter 
+### Kotlin
+
+## 6. Multithreading Strategies 
+### Flutter 
+### Kotlin
+
+## 7. Caching Strategies
+### Flutter 
+### Kotlin
+
+## Aditional info
+APK Link: 
+
+Ethics video: 
