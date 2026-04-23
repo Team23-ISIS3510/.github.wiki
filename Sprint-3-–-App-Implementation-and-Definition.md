@@ -41,7 +41,10 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 
 ### BQ14 
 
-### BQX
+### BQ8
+#### Pipeline Diagram
+<img width="688" height="1843" alt="image" src="https://github.com/user-attachments/assets/a63c7b49-1206-4da4-b039-e1ff8c08a318" />
+
 
 ### BQX 
 ### BQ10 – Booking Source Distribution (Paola Catherine Jimenez Jaque)
