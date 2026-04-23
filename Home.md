@@ -29,5 +29,6 @@ Team:
 [Activity SPRINT 2](https://github.com/Team23-ISIS3510/.github/wiki/Sprint-2-%E2%80%93-App-Implementation)
 
 ### Sprint 3
+[Activity SPRINT 3](https://github.com/Team23-ISIS3510/.github/wiki/Sprint-3-%E2%80%93-App-Implementation-and-Definition)
 
 ### Sprint 4
