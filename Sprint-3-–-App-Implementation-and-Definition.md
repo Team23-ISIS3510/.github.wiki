@@ -38,3 +38,56 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 | **BQX** | | | Maria Lucia Benavides Domínguez |
 | **BQX** | | | Nikol Katherin Rodriguez Ortiz |
 | **BQ10** | What percentage of booked sessions originate from the “Combined availability” view versus the standard search results with specific availability?| Type 3| Paola Catherine Jimenez Jaque |
+
+### BQ14 
+
+### BQX
+
+### BQX 
+### BQ10 – Booking Source Distribution (Paola Catherine Jimenez Jaque)
+
+> **Question:** What percentage of booked sessions originate from the "Combined availability" carousel view versus standard search results?
+
+#### Type of BQ
+This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it:
+- Tracks user behavior across different booking entry points
+- Measures the effectiveness of the carousel feature vs standard search
+- Helps evaluate which UI flow drives more conversions over time
+
+#### How the Question is Answered
+
+**Core Logic**
+- Every booking attempt records a `bookingSource` field in `tutoringSessions`
+- `bookingSource: 'carousel'` → originated from the "Top Rated & Available Soon" carousel
+- `bookingSource: 'search'` → originated from standard search results
+- Distribution = COUNT per source / COUNT total × 100
+
+#### Processing Steps
+
+| Step | Layer | Description |
+|------|-------|-------------|
+| 1. Source Tagging | Bronze | Flutter app sends `bookingSource` field in `POST /tutoring-sessions` at booking time |
+| 2. Session Storage | Bronze | `tutoringSessions` collection stores every booking with its `bookingSource` |
+| 3. Aggregation | Silver | `GET /analytics/booking-source-stats` queries Firestore and groups sessions by `bookingSource` |
+| 4. Metric Calculation | Silver | Computes `carouselBookings`, `otherBookings`, and `carouselPercentage` in-memory |
+| 5. Visualization | Gold | Dashboard displays a card with total bookings, carousel %, and a bar chart over time |
+
+#### Derived Metrics
+
+| Metric | Formula |
+|--------|---------|
+| **Carousel Bookings** | COUNT(tutoringSessions where `bookingSource = 'carousel'`) |
+| **Other Bookings** | COUNT(tutoringSessions where `bookingSource ≠ 'carousel'`) |
+| **Carousel Percentage** | carouselBookings / totalSessions × 100 |
+
+#### Pipeline Architecture
+
+| Layer | Contents |
+|-------|----------|
+| **Bronze** | `tutoringSessions` — raw session documents with `bookingSource` field |
+| **Silver** | Source grouping → COUNT per source → percentage calculation |
+| **Gold** | AGGREGATE → SHAPE → WRAP → SERVE `GET /analytics/booking-source-stats` → Dashboard card |
+
+#### Pipeline diagram
+<img width="100%"height="6191" alt="Pipeline2" src="https://github.com/user-attachments/assets/2a1aa1b0-9072-4d5a-94ef-12fd7dfb0f70" />
+
