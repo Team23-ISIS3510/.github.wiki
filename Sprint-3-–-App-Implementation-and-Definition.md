@@ -97,6 +97,9 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 
 ## 4. Eventual Connectivy Strategies 
 ### Flutter
+** Maria Lucia Benavides Domínguez **
+- 
+
 ### Kotlin
 
 ## 5. Local Storage Strategies
