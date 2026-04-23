@@ -89,5 +89,5 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 | **Gold** | AGGREGATE → SHAPE → WRAP → SERVE `GET /analytics/booking-source-stats` → Dashboard card |
 
 #### Pipeline diagram
-<img width="100%" alt="Pipeline2" src="https://github.com/user-attachments/assets/2a1aa1b0-9072-4d5a-94ef-12fd7dfb0f70" />
+<img width="65%" alt="Pipeline2" src="https://github.com/user-attachments/assets/2a1aa1b0-9072-4d5a-94ef-12fd7dfb0f70" />
 
