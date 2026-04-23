@@ -36,7 +36,7 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 |----|-------------------|------|-------|
 | **BQ14** | What is the cancellation rate of confirmed tutoring sessions within 12 hours of start time under the current deposit-based confirmation policy during exam weeks?| Type 5 | Daniel Camilo Quimbay Velásquez |
 | **BQ8** | Which student-side features correlate most strongly with higher booking frequency and repeat session rates over time? |Type 3 | Maria Lucia Benavides Domínguez |
-| **BQX** | | | Nikol Katherin Rodriguez Ortiz |
+| **BQ15** | |Does the average homepage load time exceed the performance threshold of 2 seconds, and in what percentage of sessions is this target not met? | Nikol Katherin Rodriguez Ortiz |
 | **BQ10** | What percentage of booked sessions originate from the “Combined availability” view versus the standard search results with specific availability?| Type 3| Paola Catherine Jimenez Jaque |
 
 ### BQ14 
