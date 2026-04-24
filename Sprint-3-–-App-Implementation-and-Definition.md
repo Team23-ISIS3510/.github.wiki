@@ -99,6 +99,8 @@ Features are then ranked by the strength of that association, and a time-based a
 
 <img width="688" height="1843" alt="image" src="https://github.com/user-attachments/assets/a63c7b49-1206-4da4-b039-e1ff8c08a318" />
 
+-----
+
 ### BQ10 – Booking Source Distribution
 **Owner:** Paola Catherine Jimenez Jaque
 
