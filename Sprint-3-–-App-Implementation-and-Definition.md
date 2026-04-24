@@ -42,6 +42,63 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 ### BQ14 
 
 ### BQ8
+#### How the Question Is Answered
+
+For each student within a defined time window, a profile is built containing:
+
+- Whether the student has each feature or not (binary features)
+- Two outcome metrics:
+  - Booking frequency
+  - Repeat session rate
+
+Then, for each feature, the association between that yes/no condition and each outcome is measured using:
+
+- Point-biserial correlation
+- Uplift analysis between:
+  - students with the feature
+  - students without the feature
+
+Features are then ranked by the strength of that association, and a time-based analysis is added to evaluate whether the pattern remains stable across different periods.
+
+---
+
+#### Processing Steps (High-Level Summary)
+
+1. Read tutoring sessions and auxiliary datasets  
+   (booking context, carousel events when applicable, tutor ratings)
+
+2. Filter by:
+   - analysis time window
+   - valid sessions only  
+   (excluding cancelled / declined / rejected sessions)
+
+3. Aggregate by student:
+   - binary feature flags
+   - the two outcome metrics
+
+4. Calculate:
+   - feature × outcome correlations
+   - uplift values
+
+5. Flag low-support features  
+   (insufficient sample size)
+
+6. Rank features by absolute correlation
+
+7. Add temporal trend analysis using time buckets
+
+---
+
+#### Metrics Derived from This Processing
+
+| Metric Type | Description |
+|---|---|
+| **Per Student (analysis input)** | `bookingFrequency` (sessions per week within the window), `repeatSessionRate` (fraction of sessions that repeat the same tutor-course pair) |
+| **Per Feature (main output)** | Correlation with booking frequency and repeat rate; averages with/without feature; absolute and relative uplift; adoption (% or counts); `lowSupport` flags; ranking by outcome; temporal trend (uplift by time bucket) |
+| **Cohort Summary** | Number of students, number of sessions, average booking frequency, and average repeat session rate across the cohort |
+
+
+
 #### Pipeline Diagram
 <img width="688" height="1843" alt="image" src="https://github.com/user-attachments/assets/a63c7b49-1206-4da4-b039-e1ff8c08a318" />
 
