@@ -169,6 +169,59 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 
 ## 6. Multithreading Strategies 
 ### Flutter 
+** Maria Lucia Benavides Domínguez **
+The first implementation was focused on the features: Upcomming Sessions, Your Go To Tutor, Available in the next 4 hours and Movement detection
+#### 1. Future Strategy (Request-Response Asynchrony)
+
+`Future` was used for specific backend query operations where the app needs to wait for a response without blocking the UI.
+
+##### Where it was used
+
+- `StudentTutoringRepositoryImpl.getAvailableTutorsNext4Hours(...)`
+- `StudentTutoringRepositoryImpl.getGoToTutor(...)`
+- `StudentTutoringRepositoryImpl.getUpcomingSessions(...)` (fetch phase)
+
+##### Why it was used
+
+- These operations are I/O-bound (network/API calls), not continuous processing.
+- `Future` allows the interface to remain responsive while data is being retrieved.
+
+
+#### 2. Stream Strategy (Continuous Reactive Processing)
+
+`Stream` was used for real-time accelerometer monitoring in the alert feature.
+
+##### Where it was used
+
+- `MotionAlertService` with `accelerometerEventStream().listen(...)`
+
+##### Why it was used
+
+- Sensors generate continuous events, not a single response.
+- `Stream` allows reacting to each event individually and applying detection rules (threshold, time window, cooldown) to trigger alerts.
+
+
+#### 3. Isolate Strategy (Explicit Multithreading in Flutter)
+
+`Isolate` was explicitly implemented to move processing outside the main UI thread.
+
+##### Where it was used
+
+- `StudentTutoringRepositoryImpl.getUpcomingSessions(...)`
+- Using `dart:isolate`, `ReceivePort`, `SendPort`, and `Isolate.spawn(...)`
+- Isolate entry function: `_upcomingSessionsIsolateEntry(...)`
+
+##### What is processed inside the isolate
+
+- Filtering upcoming sessions
+- Sorting sessions by start date
+
+##### Why it was used
+
+- This processing can grow significantly as the number of sessions increases.
+- Running it inside an isolate prevents heavy work on the main thread and helps maintain better UI responsiveness.
+
+
 ### Kotlin
 
 ## 7. Caching Strategies
