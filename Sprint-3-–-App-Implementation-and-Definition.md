@@ -165,6 +165,95 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 
 ## 5. Local Storage Strategies
 ### Flutter 
+
+**Maria Lucia Benavides Domínguez**
+
+#### Local Storage Strategy
+
+The app uses 3 local storage strategies depending on the type of data and the required behavior.
+
+##### 1. SharedPreferences (Key-Value)
+
+Used for small and simple user settings that must persist between app restarts.
+
+**Used for:**
+- Motion emergency alert configuration
+- Alert email
+- Student name
+- Location
+- Enabled/disabled status
+
+**Why:**
+It provides fast access for lightweight data and is ideal for user preferences.
+
+**Important:**
+Sensitive alert preferences are cleared on logout for privacy.
+
+
+##### 2. SQLite (Local Database)
+
+Used for structured data that requires querying, ordering, and offline fallback.
+
+**Used for:**
+- Upcoming sessions
+- Availability for the next 4 hours
+- "Your go-to tutor"
+- Profile offline fallback
+
+**Why:**
+It allows remote-first loading with local cache support when there is no internet connection.
+
+**Behavior:**
+- If internet is available → fetch from API and update cache
+- If internet fails → load cached local data
+
+This improves offline experience and avoids losing access to important information.
+
+
+##### 3. Local Files (Private App Storage)
+
+Used for append-only historical records that do not require relational queries.
+
+**Used for:**
+- Motion alert history log
+
+**Stored data:**
+- Timestamp
+- Reason
+- Destination email
+- Location
+- Success / failure status
+- Error message (if failed)
+
+**Why:**
+It is simple and effective for event history and audit tracking.
+
+**Important:**
+Alert history is also deleted on logout for privacy protection.
+
+
+#### Privacy Decision
+
+Because motion alerts contain sensitive data (email, location, timestamps), the app performs cleanup on logout:
+
+- Stop active monitoring
+- Clear SharedPreferences alert settings
+- Delete local alert history file
+
+This prevents old session data from being visible after a new login.
+
+---
+
+#### Summary
+
+The app combines:
+
+- **SharedPreferences** → small settings and preferences
+- **SQLite** → structured offline-capable feature data
+- **Local Files** → alert history records
+
+This strategy improves offline support, performance, and user privacy.
+
 ### Kotlin
 
 ## 6. Multithreading Strategies 
