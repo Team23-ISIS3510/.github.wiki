@@ -87,12 +87,17 @@ Features are then ranked by the strength of that association, and a time-based a
 
 #### Metrics Derived from This Processing
 
-| Metric Type | Description |
+| Metric | Reference |
 |---|---|
-| **Per Student (analysis input)** | `bookingFrequency` (sessions per week within the window), `repeatSessionRate` (fraction of sessions that repeat the same tutor-course pair) |
-| **Per Feature (main output)** | Correlation with booking frequency and repeat rate; averages with/without feature; absolute and relative uplift; adoption (% or counts); `lowSupport` flags; ranking by outcome; temporal trend (uplift by time bucket) |
-| **Cohort Summary** | Number of students, number of sessions, average booking frequency, and average repeat session rate across the cohort |
-
+| **Students / Sessions (Cohort)** | Who is included in the analysis and how many valid sessions exist within the selected time window |
+| **Average Frequency (Cohort)** | Average number of sessions per week across students |
+| **Average Repeat Rate (Cohort)** | Average fraction of sessions that repeat the same tutor + course pair |
+| **Adoption** | Percentage and counts of students with vs without a given feature |
+| **Frequency / Repeat Correlation** | How strongly using a feature (yes/no) is associated with more bookings per week or higher repeat rate |
+| **Uplift** | How much these metrics increase (or decrease) on average for students who use the feature vs those who do not |
+| **Ranking** | Ordering by strength of association (absolute correlation) against frequency or repeat rate |
+| **Low Support** | Indicates insufficient data in one of the groups; ranking reliability is reduced |
+| **Time-Period Trend** | Whether uplift remains stable when the analysis window is divided into time segments |
 
 
 #### Pipeline Diagram
