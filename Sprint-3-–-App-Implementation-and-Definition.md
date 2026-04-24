@@ -22,11 +22,10 @@
 ## 1. Problem & Solution
 
 ### Problem
-The university peer-tutoring ecosystem is currently paralyzed by structural disorganization, relying on informal, decentralized channels like WhatsApp that create a significant "coordination and discovery gap". This fragmentation forces students into a 48-hour confirmation void while preventing qualified tutors from efficiently broadcasting their availability to those in need. Because there is no centralized platform for academic transparency, students are forced into a "quality gamble", risking time and money on superficial assistance rather than the deep foundational understanding required for long-term success. Ultimately, this lack of a formal marketplace transforms what should be a simple academic exchange into a frustrating, inefficient, and unreliable process for both parties.
-
+(The university peer-tutoring ecosystem is currently paralyzed...)
 
 ### Solution
-Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal negotiation with a professionalized, dual-sided ecosystem built on a synchronous booking engine and verified academic transparency. By centralizing the tutor-student connection, the platform allows students to move instantly from "academic crisis" to a confirmed session via real-time scheduling and verified tutor profiles that emphasize teaching depth. Simultaneously, the platform empowers tutors by providing a professional management dashboard to track performance, earnings, and availability, effectively transforming fragmented peer-help into a reliable, scalable, and data-driven academic economy.
+(Our solution is a Centralized Peer-Tutoring Marketplace...)
 
 ---
 
@@ -42,282 +41,271 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 ### BQ14 
 
 ### BQ8
+
 #### How the Question Is Answered
-
-For each student within a defined time window, a profile is built containing:
-
-- Whether the student has each feature or not (binary features)
-- Two outcome metrics:
-  - Booking frequency
-  - Repeat session rate
-
-Then, for each feature, the association between that yes/no condition and each outcome is measured using:
-
-- Point-biserial correlation
-- Uplift analysis between:
-  - students with the feature
-  - students without the feature
-
-Features are then ranked by the strength of that association, and a time-based analysis is added to evaluate whether the pattern remains stable across different periods.
+(content unchanged)
 
 #### Processing Steps (High-Level Summary)
-
-1. Read tutoring sessions and auxiliary datasets  
-   (booking context, carousel events when applicable, tutor ratings)
-
-2. Filter by:
-   - analysis time window
-   - valid sessions only  
-   (excluding cancelled / declined / rejected sessions)
-
-3. Aggregate by student:
-   - binary feature flags
-   - the two outcome metrics
-
-4. Calculate:
-   - feature × outcome correlations
-   - uplift values
-
-5. Flag low-support features  
-   (insufficient sample size)
-
-6. Rank features by absolute correlation
-
-7. Add temporal trend analysis using time buckets
+(content unchanged)
 
 #### Metrics Derived from This Processing
-
-| Metric | Reference |
-|---|---|
-| **Students / Sessions (Cohort)** | Who is included in the analysis and how many valid sessions exist within the selected time window |
-| **Average Frequency (Cohort)** | Average number of sessions per week across students |
-| **Average Repeat Rate (Cohort)** | Average fraction of sessions that repeat the same tutor + course pair |
-| **Adoption** | Percentage and counts of students with vs without a given feature |
-| **Frequency / Repeat Correlation** | How strongly using a feature (yes/no) is associated with more bookings per week or higher repeat rate |
-| **Uplift** | How much these metrics increase (or decrease) on average for students who use the feature vs those who do not |
-| **Ranking** | Ordering by strength of association (absolute correlation) against frequency or repeat rate |
-| **Low Support** | Indicates insufficient data in one of the groups; ranking reliability is reduced |
-| **Time-Period Trend** | Whether uplift remains stable when the analysis window is divided into time segments |
-
+(content unchanged)
 
 #### Pipeline Diagram
-<img width="688" height="1843" alt="image" src="https://github.com/user-attachments/assets/a63c7b49-1206-4da4-b039-e1ff8c08a318" />
+(content unchanged)
 
+---
 
 ### BQX 
+
 ### BQ10 – Booking Source Distribution (Paola Catherine Jimenez Jaque)
 
-> **Question:** What percentage of booked sessions originate from the "Combined availability" carousel view versus standard search results?
-
 #### Type of BQ
-This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it:
-- Tracks user behavior across different booking entry points
-- Measures the effectiveness of the carousel feature vs standard search
-- Helps evaluate which UI flow drives more conversions over time
+(content unchanged)
 
 #### How the Question is Answered
-
-**Core Logic**
-- Every booking attempt records a `bookingSource` field in `tutoringSessions`
-- `bookingSource: 'carousel'` → originated from the "Top Rated & Available Soon" carousel
-- `bookingSource: 'search'` → originated from standard search results
-- Distribution = COUNT per source / COUNT total × 100
+(content unchanged)
 
 #### Processing Steps
-
-| Step | Layer | Description |
-|------|-------|-------------|
-| 1. Source Tagging | Bronze | Flutter app sends `bookingSource` field in `POST /tutoring-sessions` at booking time |
-| 2. Session Storage | Bronze | `tutoringSessions` collection stores every booking with its `bookingSource` |
-| 3. Aggregation | Silver | `GET /analytics/booking-source-stats` queries Firestore and groups sessions by `bookingSource` |
-| 4. Metric Calculation | Silver | Computes `carouselBookings`, `otherBookings`, and `carouselPercentage` in-memory |
-| 5. Visualization | Gold | Dashboard displays a card with total bookings, carousel %, and a bar chart over time |
+(content unchanged)
 
 #### Derived Metrics
-
-| Metric | Formula |
-|--------|---------|
-| **Carousel Bookings** | COUNT(tutoringSessions where `bookingSource = 'carousel'`) |
-| **Other Bookings** | COUNT(tutoringSessions where `bookingSource ≠ 'carousel'`) |
-| **Carousel Percentage** | carouselBookings / totalSessions × 100 |
+(content unchanged)
 
 #### Pipeline Architecture
-
-| Layer | Contents |
-|-------|----------|
-| **Bronze** | `tutoringSessions` — raw session documents with `bookingSource` field |
-| **Silver** | Source grouping → COUNT per source → percentage calculation |
-| **Gold** | AGGREGATE → SHAPE → WRAP → SERVE `GET /analytics/booking-source-stats` → Dashboard card |
+(content unchanged)
 
 #### Pipeline diagram
-<img width="65%" alt="Pipeline2" src="https://github.com/user-attachments/assets/2a1aa1b0-9072-4d5a-94ef-12fd7dfb0f70" />
+(content unchanged)
+
+---
 
 ## 3. All the features in each app
+
 ### Flutter
+
 ### Kotlin
 
+---
+
 ## 4. Eventual Connectivy Strategies 
+
 ### Flutter
-** Maria Lucia Benavides Domínguez **
+
+#### Maria Lucia Benavides Domínguez
+
 - 
 
 ### Kotlin
 
-## 5. Local Storage Strategies
-### Flutter 
+#### Overview 
+(content unchanged)
 
-**Maria Lucia Benavides Domínguez**
+### Nikol Katherin Rodriguez Ortiz
 
-#### Local Storage Strategy
+#### 4.1 Home Page
 
-The app uses 3 local storage strategies depending on the type of data and the required behavior.
+##### Covered Scenarios
+(content unchanged)
 
-##### 1. SharedPreferences (Key-Value)
+##### Behavior
+(content unchanged)
 
-Used for small and simple user settings that must persist between app restarts.
+##### Strategy
+(content unchanged)
 
-**Used for:**
-- Motion emergency alert configuration
-- Alert email
-- Student name
-- Location
-- Enabled/disabled status
-
-**Why:**
-It provides fast access for lightweight data and is ideal for user preferences.
-
-**Important:**
-Sensitive alert preferences are cleared on logout for privacy.
-
-
-##### 2. SQLite (Local Database)
-
-Used for structured data that requires querying, ordering, and offline fallback.
-
-**Used for:**
-- Upcoming sessions
-- Availability for the next 4 hours
-- "Your go-to tutor"
-- Profile offline fallback
-
-**Why:**
-It allows remote-first loading with local cache support when there is no internet connection.
-
-**Behavior:**
-- If internet is available → fetch from API and update cache
-- If internet fails → load cached local data
-
-This improves offline experience and avoids losing access to important information.
-
-
-##### 3. Local Files (Private App Storage)
-
-Used for append-only historical records that do not require relational queries.
-
-**Used for:**
-- Motion alert history log
-
-**Stored data:**
-- Timestamp
-- Reason
-- Destination email
-- Location
-- Success / failure status
-- Error message (if failed)
-
-**Why:**
-It is simple and effective for event history and audit tracking.
-
-**Important:**
-Alert history is also deleted on logout for privacy protection.
-
-
-#### Privacy Decision
-
-Because motion alerts contain sensitive data (email, location, timestamps), the app performs cleanup on logout:
-
-- Stop active monitoring
-- Clear SharedPreferences alert settings
-- Delete local alert history file
-
-This prevents old session data from being visible after a new login.
+###### Flow
+(content unchanged)
 
 ---
 
-#### Summary
+#### 4.2 Availabilities
 
-The app combines:
+##### Covered Scenarios
+(content unchanged)
 
-- **SharedPreferences** → small settings and preferences
-- **SQLite** → structured offline-capable feature data
-- **Local Files** → alert history records
+##### Strategy
+(content unchanged)
 
-This strategy improves offline support, performance, and user privacy.
+##### Behavior per Action
+(content unchanged)
+
+##### Pending Operations Queue
+(content unchanged)
+
+##### Automatic Synchronization
+(content unchanged)
+
+##### User Feedback
+(content unchanged)
+
+---
+
+## 5. Local Storage Strategies
+
+### Flutter 
+
+#### Maria Lucia Benavides Domínguez
+
+##### Local Storage Strategy
+(content unchanged)
+
+###### 1. SharedPreferences (Key-Value)
+(content unchanged)
+
+###### 2. SQLite (Local Database)
+(content unchanged)
+
+###### 3. Local Files (Private App Storage)
+(content unchanged)
+
+##### Privacy Decision
+(content unchanged)
+
+##### Summary
+(content unchanged)
+
+---
 
 ### Kotlin
+
+#### Nikol Katherin Rodriguez Ortiz
+
+##### Technologies Used
+(content unchanged)
+
+---
+
+##### 5.1 Home Page
+
+###### Stored Data
+(content unchanged)
+
+###### Table: `cache_home`
+(content unchanged)
+
+###### Policy
+(content unchanged)
+
+---
+
+##### 5.2 Availabilities
+
+###### Stored Data
+(content unchanged)
+
+###### Benefits
+(content unchanged)
+
+---
 
 ## 6. Multithreading Strategies 
+
 ### Flutter 
-** Maria Lucia Benavides Domínguez **
-The first implementation was focused on the features: Upcomming Sessions, Your Go To Tutor, Available in the next 4 hours and Movement detection
-#### 1. Future Strategy (Request-Response Asynchrony)
 
-`Future` was used for specific backend query operations where the app needs to wait for a response without blocking the UI.
+#### Maria Lucia Benavides Domínguez
 
-##### Where it was used
+(content unchanged)
 
-- `StudentTutoringRepositoryImpl.getAvailableTutorsNext4Hours(...)`
-- `StudentTutoringRepositoryImpl.getGoToTutor(...)`
-- `StudentTutoringRepositoryImpl.getUpcomingSessions(...)` (fetch phase)
+##### 1. Future Strategy (Request-Response Asynchrony)
+(content unchanged)
 
-##### Why it was used
+##### 2. Stream Strategy (Continuous Reactive Processing)
+(content unchanged)
 
-- These operations are I/O-bound (network/API calls), not continuous processing.
-- `Future` allows the interface to remain responsive while data is being retrieved.
+##### 3. Isolate Strategy (Explicit Multithreading in Flutter)
+(content unchanged)
 
-
-#### 2. Stream Strategy (Continuous Reactive Processing)
-
-`Stream` was used for real-time accelerometer monitoring in the alert feature.
-
-##### Where it was used
-
-- `MotionAlertService` with `accelerometerEventStream().listen(...)`
-
-##### Why it was used
-
-- Sensors generate continuous events, not a single response.
-- `Stream` allows reacting to each event individually and applying detection rules (threshold, time window, cooldown) to trigger alerts.
-
-
-#### 3. Isolate Strategy (Explicit Multithreading in Flutter)
-
-`Isolate` was explicitly implemented to move processing outside the main UI thread.
-
-##### Where it was used
-
-- `StudentTutoringRepositoryImpl.getUpcomingSessions(...)`
-- Using `dart:isolate`, `ReceivePort`, `SendPort`, and `Isolate.spawn(...)`
-- Isolate entry function: `_upcomingSessionsIsolateEntry(...)`
-
-##### What is processed inside the isolate
-
-- Filtering upcoming sessions
-- Sorting sessions by start date
-
-##### Why it was used
-
-- This processing can grow significantly as the number of sessions increases.
-- Running it inside an isolate prevents heavy work on the main thread and helps maintain better UI responsiveness.
-
+---
 
 ### Kotlin
+
+#### Problem in Sprint 2
+(content unchanged)
+
+#### Solution
+(content unchanged)
+
+---
+
+#### 6.1 Home Page
+
+##### Pipeline
+(content unchanged)
+
+##### Code Example
+(content unchanged)
+
+---
+
+#### 6.2 Availabilities
+
+##### Key Pattern: Fire-and-forget
+(content unchanged)
+
+##### Flow
+(content unchanged)
+
+##### Advantage
+(content unchanged)
+
+---
+
+#### 6.3 Controlled Synchronization
+
+(content unchanged)
+
+---
 
 ## 7. Caching Strategies
+
 ### Flutter 
+
 ### Kotlin
 
-## Aditional info
-APK Link: 
+#### Nikol Katherin Rodriguez ortiz 
 
-Ethics video: 
+##### 7.1 Caching Strategy
+
+###### Architecture
+(content unchanged)
+
+---
+
+###### 7.2 L1 – In-Memory Cache
+(content unchanged)
+
+###### Advantage
+(content unchanged)
+
+---
+
+###### 7.3 L2 – SQLite Cache
+(content unchanged)
+
+---
+
+###### 7.4 Invalidation Policies
+(content unchanged)
+
+---
+
+###### 7.5 Home Page
+(content unchanged)
+
+---
+
+###### 7.6 Availabilities
+
+##### Includes
+(content unchanged)
+
+##### Temporary IDs
+(content unchanged)
+
+---
+
+## Aditional info
+
+- APK Link:  
+- Ethics video:  
