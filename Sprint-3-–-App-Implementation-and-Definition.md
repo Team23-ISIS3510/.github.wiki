@@ -60,8 +60,6 @@ Then, for each feature, the association between that yes/no condition and each o
 
 Features are then ranked by the strength of that association, and a time-based analysis is added to evaluate whether the pattern remains stable across different periods.
 
----
-
 #### Processing Steps (High-Level Summary)
 
 1. Read tutoring sessions and auxiliary datasets  
@@ -86,8 +84,6 @@ Features are then ranked by the strength of that association, and a time-based a
 6. Rank features by absolute correlation
 
 7. Add temporal trend analysis using time buckets
-
----
 
 #### Metrics Derived from This Processing
 
