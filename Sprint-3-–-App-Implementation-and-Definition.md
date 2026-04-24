@@ -22,10 +22,11 @@
 ## 1. Problem & Solution
 
 ### Problem
-(The university peer-tutoring ecosystem is currently paralyzed...)
+The university peer-tutoring ecosystem is currently paralyzed by structural disorganization, relying on informal, decentralized channels like WhatsApp that create a significant "coordination and discovery gap". This fragmentation forces students into a 48-hour confirmation void while preventing qualified tutors from efficiently broadcasting their availability to those in need. Because there is no centralized platform for academic transparency, students are forced into a "quality gamble", risking time and money on superficial assistance rather than the deep foundational understanding required for long-term success. Ultimately, this lack of a formal marketplace transforms what should be a simple academic exchange into a frustrating, inefficient, and unreliable process for both parties.
+
 
 ### Solution
-(Our solution is a Centralized Peer-Tutoring Marketplace...)
+Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal negotiation with a professionalized, dual-sided ecosystem built on a synchronous booking engine and verified academic transparency. By centralizing the tutor-student connection, the platform allows students to move instantly from "academic crisis" to a confirmed session via real-time scheduling and verified tutor profiles that emphasize teaching depth. Simultaneously, the platform empowers tutors by providing a professional management dashboard to track performance, earnings, and availability, effectively transforming fragmented peer-help into a reliable, scalable, and data-driven academic economy.
 
 ---
 
@@ -41,271 +42,573 @@
 ### BQ14 
 
 ### BQ8
-
 #### How the Question Is Answered
-(content unchanged)
+
+For each student within a defined time window, a profile is built containing:
+
+- Whether the student has each feature or not (binary features)
+- Two outcome metrics:
+  - Booking frequency
+  - Repeat session rate
+
+Then, for each feature, the association between that yes/no condition and each outcome is measured using:
+
+- Point-biserial correlation
+- Uplift analysis between:
+  - students with the feature
+  - students without the feature
+
+Features are then ranked by the strength of that association, and a time-based analysis is added to evaluate whether the pattern remains stable across different periods.
 
 #### Processing Steps (High-Level Summary)
-(content unchanged)
+
+1. Read tutoring sessions and auxiliary datasets  
+   (booking context, carousel events when applicable, tutor ratings)
+
+2. Filter by:
+   - analysis time window
+   - valid sessions only  
+   (excluding cancelled / declined / rejected sessions)
+
+3. Aggregate by student:
+   - binary feature flags
+   - the two outcome metrics
+
+4. Calculate:
+   - feature × outcome correlations
+   - uplift values
+
+5. Flag low-support features  
+   (insufficient sample size)
+
+6. Rank features by absolute correlation
+
+7. Add temporal trend analysis using time buckets
 
 #### Metrics Derived from This Processing
-(content unchanged)
+
+| Metric | Reference |
+|---|---|
+| **Students / Sessions (Cohort)** | Who is included in the analysis and how many valid sessions exist within the selected time window |
+| **Average Frequency (Cohort)** | Average number of sessions per week across students |
+| **Average Repeat Rate (Cohort)** | Average fraction of sessions that repeat the same tutor + course pair |
+| **Adoption** | Percentage and counts of students with vs without a given feature |
+| **Frequency / Repeat Correlation** | How strongly using a feature (yes/no) is associated with more bookings per week or higher repeat rate |
+| **Uplift** | How much these metrics increase (or decrease) on average for students who use the feature vs those who do not |
+| **Ranking** | Ordering by strength of association (absolute correlation) against frequency or repeat rate |
+| **Low Support** | Indicates insufficient data in one of the groups; ranking reliability is reduced |
+| **Time-Period Trend** | Whether uplift remains stable when the analysis window is divided into time segments |
+
 
 #### Pipeline Diagram
-(content unchanged)
+<img width="688" height="1843" alt="image" src="https://github.com/user-attachments/assets/a63c7b49-1206-4da4-b039-e1ff8c08a318" />
 
----
 
 ### BQX 
-
 ### BQ10 – Booking Source Distribution (Paola Catherine Jimenez Jaque)
 
+> **Question:** What percentage of booked sessions originate from the "Combined availability" carousel view versus standard search results?
+
 #### Type of BQ
-(content unchanged)
+This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it:
+- Tracks user behavior across different booking entry points
+- Measures the effectiveness of the carousel feature vs standard search
+- Helps evaluate which UI flow drives more conversions over time
 
 #### How the Question is Answered
-(content unchanged)
+
+**Core Logic**
+- Every booking attempt records a `bookingSource` field in `tutoringSessions`
+- `bookingSource: 'carousel'` → originated from the "Top Rated & Available Soon" carousel
+- `bookingSource: 'search'` → originated from standard search results
+- Distribution = COUNT per source / COUNT total × 100
 
 #### Processing Steps
-(content unchanged)
+
+| Step | Layer | Description |
+|------|-------|-------------|
+| 1. Source Tagging | Bronze | Flutter app sends `bookingSource` field in `POST /tutoring-sessions` at booking time |
+| 2. Session Storage | Bronze | `tutoringSessions` collection stores every booking with its `bookingSource` |
+| 3. Aggregation | Silver | `GET /analytics/booking-source-stats` queries Firestore and groups sessions by `bookingSource` |
+| 4. Metric Calculation | Silver | Computes `carouselBookings`, `otherBookings`, and `carouselPercentage` in-memory |
+| 5. Visualization | Gold | Dashboard displays a card with total bookings, carousel %, and a bar chart over time |
 
 #### Derived Metrics
-(content unchanged)
+
+| Metric | Formula |
+|--------|---------|
+| **Carousel Bookings** | COUNT(tutoringSessions where `bookingSource = 'carousel'`) |
+| **Other Bookings** | COUNT(tutoringSessions where `bookingSource ≠ 'carousel'`) |
+| **Carousel Percentage** | carouselBookings / totalSessions × 100 |
 
 #### Pipeline Architecture
-(content unchanged)
+
+| Layer | Contents |
+|-------|----------|
+| **Bronze** | `tutoringSessions` — raw session documents with `bookingSource` field |
+| **Silver** | Source grouping → COUNT per source → percentage calculation |
+| **Gold** | AGGREGATE → SHAPE → WRAP → SERVE `GET /analytics/booking-source-stats` → Dashboard card |
 
 #### Pipeline diagram
-(content unchanged)
-
----
+<img width="65%" alt="Pipeline2" src="https://github.com/user-attachments/assets/2a1aa1b0-9072-4d5a-94ef-12fd7dfb0f70" />
 
 ## 3. All the features in each app
-
 ### Flutter
-
 ### Kotlin
 
----
-
 ## 4. Eventual Connectivy Strategies 
-
 ### Flutter
-
-#### Maria Lucia Benavides Domínguez
-
+** Maria Lucia Benavides Domínguez **
 - 
 
 ### Kotlin
 
 #### Overview 
-(content unchanged)
+
+The application implements an **offline-first eventual connectivity strategy**, ensuring that users can interact with the app regardless of network availability.
+
+All operations are executed locally and synchronized with the backend once connectivity is restored. This guarantees:
+
+- No data loss
+- Smooth user experience without blocking
+- Eventual consistency with the backend
+
+
+
+No data loss
+Smooth user experience without blocking
+Eventual consistency with the backend
 
 ### Nikol Katherin Rodriguez Ortiz
 
-#### 4.1 Home Page
+# 4.1 Home Page
 
-##### Covered Scenarios
-(content unchanged)
+## Covered Scenarios
 
-##### Behavior
-(content unchanged)
+- User opens the app without internet connection
+- Connection is lost during data loading
+- API fails despite having connectivity
 
-##### Strategy
-(content unchanged)
+## Behavior
 
-###### Flow
-(content unchanged)
+| Situation | Behavior |
+|-----------|----------|
+| No connection | Data is loaded from local cache (memory or SQLite) |
+| Connection available | Data is fetched from API and cache is updated |
+| API failure | Stale cached data is served (stale fallback) |
 
----
+## Strategy
 
-#### 4.2 Availabilities
+The Home Page follows a **read-through cache with offline fallback**.
 
-##### Covered Scenarios
-(content unchanged)
+### Flow
 
-##### Strategy
-(content unchanged)
+1. Attempt to retrieve data from memory cache (L1)
+2. If not found → retrieve from SQLite (L2)
+3. If not found or expired → call API
+4. If API fails → fallback to cached data
 
-##### Behavior per Action
-(content unchanged)
-
-##### Pending Operations Queue
-(content unchanged)
-
-##### Automatic Synchronization
-(content unchanged)
-
-##### User Feedback
-(content unchanged)
+> ✅ This ensures the UI is never empty, even without internet.
 
 ---
+
+# 4.2 Availabilities
+
+## Covered Scenarios
+
+- Create availability without internet
+- Edit availability without internet
+- Delete availability without internet
+- Automatic recovery after reconnection
+
+## Strategy
+
+The Availabilities feature implements:  
+**Offline mutations + synchronization queue (eventual consistency)**
+
+## Behavior per Action
+
+| Action | Offline | Online |
+|--------|---------|--------|
+| Create | Stored in local queue + optimistic UI update | Sent to API and removed from queue |
+| Edit | Local update + queued operation | Same flow with immediate sync |
+| Delete | Immediate removal in UI + queued operation | Deleted in backend |
+
+## Pending Operations Queue
+
+Stored in SQLite table: `pending_availabilities`
+
+**Fields:**
+
+| Field | Description |
+|-------|-------------|
+| `id` | Primary key |
+| `availability_json` | Full data of the operation |
+| `action_type` | CREATE, UPDATE, DELETE |
+| `availability_id` | ID of the affected availability |
+| `created_at` | Timestamp |
+
+**Characteristics:**
+
+- Persistent across app restarts
+- FIFO processing
+- Automatic retry on failure
+
+## Automatic Synchronization
+
+Implemented using: `ConnectivityManager.NetworkCallback`
+
+**Process when connection is restored:**
+
+1. Network becomes available
+2. `syncPendingActions()` is triggered
+3. Pending operations are sent to backend
+4. Records are marked as synced
+
+## User Feedback
+
+| Banner | Message |
+|--------|---------|
+| Offline banner | *"No internet connection. Changes will be saved later."* |
+| Sync success banner | *"Changes synchronized successfully."* |
+
+> ✅ This improves UX and keeps users informed.
+
 
 ## 5. Local Storage Strategies
-
 ### Flutter 
 
-#### Maria Lucia Benavides Domínguez
+**Maria Lucia Benavides Domínguez**
 
-##### Local Storage Strategy
-(content unchanged)
+#### Local Storage Strategy
 
-###### 1. SharedPreferences (Key-Value)
-(content unchanged)
+The app uses 3 local storage strategies depending on the type of data and the required behavior.
 
-###### 2. SQLite (Local Database)
-(content unchanged)
+##### 1. SharedPreferences (Key-Value)
 
-###### 3. Local Files (Private App Storage)
-(content unchanged)
+Used for small and simple user settings that must persist between app restarts.
 
-##### Privacy Decision
-(content unchanged)
+**Used for:**
+- Motion emergency alert configuration
+- Alert email
+- Student name
+- Location
+- Enabled/disabled status
 
-##### Summary
-(content unchanged)
+**Why:**
+It provides fast access for lightweight data and is ideal for user preferences.
+
+**Important:**
+Sensitive alert preferences are cleared on logout for privacy.
+
+
+##### 2. SQLite (Local Database)
+
+Used for structured data that requires querying, ordering, and offline fallback.
+
+**Used for:**
+- Upcoming sessions
+- Availability for the next 4 hours
+- "Your go-to tutor"
+- Profile offline fallback
+
+**Why:**
+It allows remote-first loading with local cache support when there is no internet connection.
+
+**Behavior:**
+- If internet is available → fetch from API and update cache
+- If internet fails → load cached local data
+
+This improves offline experience and avoids losing access to important information.
+
+
+##### 3. Local Files (Private App Storage)
+
+Used for append-only historical records that do not require relational queries.
+
+**Used for:**
+- Motion alert history log
+
+**Stored data:**
+- Timestamp
+- Reason
+- Destination email
+- Location
+- Success / failure status
+- Error message (if failed)
+
+**Why:**
+It is simple and effective for event history and audit tracking.
+
+**Important:**
+Alert history is also deleted on logout for privacy protection.
+
+
+#### Privacy Decision
+
+Because motion alerts contain sensitive data (email, location, timestamps), the app performs cleanup on logout:
+
+- Stop active monitoring
+- Clear SharedPreferences alert settings
+- Delete local alert history file
+
+This prevents old session data from being visible after a new login.
 
 ---
+
+#### Summary
+
+The app combines:
+
+- **SharedPreferences** → small settings and preferences
+- **SQLite** → structured offline-capable feature data
+- **Local Files** → alert history records
+
+This strategy improves offline support, performance, and user privacy.
 
 ### Kotlin
 
-#### Nikol Katherin Rodriguez Ortiz
+# 5. Local Storage Strategy
 
-##### Technologies Used
-(content unchanged)
+###Nikol Katherin Rodriguez Ortiz
 
----
+## Technologies Used
 
-##### 5.1 Home Page
-
-###### Stored Data
-(content unchanged)
-
-###### Table: `cache_home`
-(content unchanged)
-
-###### Policy
-(content unchanged)
+| Component | Technology | Justification |
+|-----------|------------|----------------|
+| API cache | SQLite | Lightweight persistence |
+| Offline queue | SQLite | Reliable storage for pending operations |
+| Preferences | DataStore | Reactive key-value storage |
+| BQ records | Room (SQLite) | Structured persistence |
 
 ---
 
-##### 5.2 Availabilities
+## 5.1 Home Page
 
-###### Stored Data
-(content unchanged)
+### Stored Data
 
-###### Benefits
-(content unchanged)
+- Sessions
+- Occupancy
+- Recommended subjects
+
+### Table: `cache_home`
+
+| Field | Description |
+|-------|-------------|
+| `id` | Primary key |
+| `json_data` | Cached response payload |
+| `timestamp` | Time of cache storage |
+
+### Policy
+
+- **TTL**: 5 minutes (configurable)
+- If expired:
+  - With internet → refresh
+  - Without internet → serve stale data
 
 ---
+
+## 5.2 Availabilities
+
+### Stored Data
+
+- Cached availability list
+- Pending operations queue
+
+### Benefits
+
+- Data persistence across sessions
+- Deferred synchronization
+
+---
+
+
 
 ## 6. Multithreading Strategies 
-
 ### Flutter 
+** Maria Lucia Benavides Domínguez **
+The first implementation was focused on the features: Upcomming Sessions, Your Go To Tutor, Available in the next 4 hours and Movement detection
+#### 1. Future Strategy (Request-Response Asynchrony)
 
-#### Maria Lucia Benavides Domínguez
+`Future` was used for specific backend query operations where the app needs to wait for a response without blocking the UI.
 
-(content unchanged)
+##### Where it was used
 
-##### 1. Future Strategy (Request-Response Asynchrony)
-(content unchanged)
+- `StudentTutoringRepositoryImpl.getAvailableTutorsNext4Hours(...)`
+- `StudentTutoringRepositoryImpl.getGoToTutor(...)`
+- `StudentTutoringRepositoryImpl.getUpcomingSessions(...)` (fetch phase)
 
-##### 2. Stream Strategy (Continuous Reactive Processing)
-(content unchanged)
+##### Why it was used
 
-##### 3. Isolate Strategy (Explicit Multithreading in Flutter)
-(content unchanged)
+- These operations are I/O-bound (network/API calls), not continuous processing.
+- `Future` allows the interface to remain responsive while data is being retrieved.
 
----
+
+#### 2. Stream Strategy (Continuous Reactive Processing)
+
+`Stream` was used for real-time accelerometer monitoring in the alert feature.
+
+##### Where it was used
+
+- `MotionAlertService` with `accelerometerEventStream().listen(...)`
+
+##### Why it was used
+
+- Sensors generate continuous events, not a single response.
+- `Stream` allows reacting to each event individually and applying detection rules (threshold, time window, cooldown) to trigger alerts.
+
+
+#### 3. Isolate Strategy (Explicit Multithreading in Flutter)
+
+`Isolate` was explicitly implemented to move processing outside the main UI thread.
+
+##### Where it was used
+
+- `StudentTutoringRepositoryImpl.getUpcomingSessions(...)`
+- Using `dart:isolate`, `ReceivePort`, `SendPort`, and `Isolate.spawn(...)`
+- Isolate entry function: `_upcomingSessionsIsolateEntry(...)`
+
+##### What is processed inside the isolate
+
+- Filtering upcoming sessions
+- Sorting sessions by start date
+
+##### Why it was used
+
+- This processing can grow significantly as the number of sessions increases.
+- Running it inside an isolate prevents heavy work on the main thread and helps maintain better UI responsiveness.
+
 
 ### Kotlin
 
-#### Problem in Sprint 2
-(content unchanged)
+## Problem in Sprint 2
 
-#### Solution
-(content unchanged)
+- Operations executed on main thread
+- UI blocking
+- No concurrency handling
 
----
+## Solution
 
-#### 6.1 Home Page
+Implemented using **Kotlin Coroutines**
 
-##### Pipeline
-(content unchanged)
-
-##### Code Example
-(content unchanged)
-
----
-
-#### 6.2 Availabilities
-
-##### Key Pattern: Fire-and-forget
-(content unchanged)
-
-##### Flow
-(content unchanged)
-
-##### Advantage
-(content unchanged)
+| Operation | Dispatcher |
+|-----------|------------|
+| Database | `Dispatchers.IO` |
+| Network | `Dispatchers.IO` (OkHttp) |
+| UI updates | `Dispatchers.Main` |
+| Background sync | `WorkManager` |
 
 ---
 
-#### 6.3 Controlled Synchronization
+## 6.1 Home Page
 
-(content unchanged)
+### Pipeline
+
+1. Memory cache (fast)
+2. SQLite (IO thread)
+3. API call (IO thread)
+4. UI update (Main thread)
+
+### Code Example
+
+```kotlin
+viewModelScope.launch {
+    val data = withContext(Dispatchers.IO) {
+        repository.getData()
+    }
+    _uiState.value = data
+}
+
+## 6.2 Availabilities
+
+### Key Pattern: Fire-and-forget
+
+### Flow
+
+1. UI updates immediately
+2. Data saved locally
+3. Network request executed in background
+
+### Advantage
+
+- UI response < 100ms
+- Independent from network latency
 
 ---
+
+## 6.3 Controlled Synchronization
+
+A `Job` is used as a lock:
+
+```kotlin
+if (syncJob?.isActive == true) return
+Prevents concurrent sync executions.
 
 ## 7. Caching Strategies
-
 ### Flutter 
-
 ### Kotlin
-
 #### Nikol Katherin Rodriguez ortiz 
+# 7. Caching Strategy
 
-##### 7.1 Caching Strategy
+## Architecture
 
-###### Architecture
-(content unchanged)
+Two-level caching system:
 
----
-
-###### 7.2 L1 – In-Memory Cache
-(content unchanged)
-
-###### Advantage
-(content unchanged)
+- **L1:** In-memory cache
+- **L2:** SQLite persistent cache
 
 ---
 
-###### 7.3 L2 – SQLite Cache
-(content unchanged)
+## 7.1 L1 – In-Memory Cache
+
+- Implemented using `LinkedHashMap`
+- LRU eviction policy
+- Max size: 20 entries
+
+### Advantage
+
+- Extremely fast (nanoseconds)
+- Ideal for UI recompositions
 
 ---
 
-###### 7.4 Invalidation Policies
-(content unchanged)
+## 7.2 L2 – SQLite Cache
 
----
+- Persistent storage
+- TTL-based validation
 
-###### 7.5 Home Page
-(content unchanged)
+```kotlin
+isFresh = now - timestamp < expiryMs
 
----
+## 7.3 Invalidation Policies
 
-###### 7.6 Availabilities
+| Event | Action |
+|-------|--------|
+| Successful mutation | Clear cache |
+| Sync completed | Reload data |
+| Normal read | No invalidation |
+| Offline update | Optimistic write |
 
-##### Includes
-(content unchanged)
+## 7.4 Home Page
 
-##### Temporary IDs
-(content unchanged)
+- Independent cache per section
+- Allows partial failures without breaking UI
 
----
+## 7.5 Availabilities
+
+### Includes
+
+- Read cache
+- Optimistic write cache
+
+### Temporary IDs
+local-{timestamp}
+
+
+Replaced after backend synchronization.
 
 ## Aditional info
+APK Link: 
 
-- APK Link:  
-- Ethics video:  
+Ethics video:
+ 
