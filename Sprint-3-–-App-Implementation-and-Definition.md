@@ -40,7 +40,77 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 | **BQ15** | Does the average homepage load time exceed the performance threshold of 2 seconds, and in what percentage of sessions is this target not met? | Type 1 | Nikol Katherin Rodriguez Ortiz |
 | **BQ10** | What percentage of booked sessions originate from the "Combined availability" view versus the standard search results with specific availability? | Type 3 | Paola Catherine Jimenez Jaque |
 
-### BQ14
+### BQ15
+#### Business Question 15 (BQ15) — Homepage Load Time Performance
+
+---
+
+#### How the Question Is Answered
+
+For each app session within a defined time window, a performance record is built containing:
+
+- The measured homepage load time in milliseconds (`load_time_ms`)
+- A binary flag indicating whether the session exceeded the 2-second threshold (`exceeded_threshold`)
+- Session metadata: `user_id`, `session_id`, `timestamp`, `device_type`
+
+Then, across all sessions, the following are computed:
+
+- **Average load time** — mean of all `load_time_ms` values
+- **Threshold exceedance rate** — percentage of sessions where `load_time_ms > 2000 ms`
+
+The BQ is answered with two outcomes:
+1. Does the average load time exceed 2 seconds? → **Yes / No**
+2. What percentage of individual sessions fail to meet the target? → **X%**
+
+---
+
+#### Processing Steps (High-Level Summary)
+
+1. Read raw `app_events` from the data source, filtering by `event_type = 'homepage_load'` and the selected analysis time window
+2. Join with `users` to enrich records with user context (optional: segment by user role, device, OS)
+3. Filter valid sessions — exclude:
+   - Incomplete loads (app crashed before homepage rendered)
+   - Sessions with missing or null `load_time_ms`
+4. Per session, evaluate:
+   - `exceeded_threshold = load_time_ms > 2000`
+5. Aggregate:
+   - `total_sessions` — total valid homepage load events
+   - `exceeded_sessions` — count where `exceeded_threshold = true`
+6. Calculate final metrics:
+   - `avg_load_time_ms = mean(load_time_ms)`
+   - `pct_exceeding = (exceeded_sessions / total_sessions) × 100`
+7. Return BQ15 answer via `GET /analytics/homepage-performance`
+
+---
+
+#### Metrics Derived from This Processing
+
+| Metric | Description |
+|---|---|
+| **Sessions (Cohort)** | Total valid homepage load events within the selected time window |
+| **Average Load Time (ms)** | Mean homepage load duration across all sessions in the cohort |
+| **Threshold Exceedance Rate (%)** | Percentage of sessions where load time exceeded 2000 ms |
+| **Exceeded Session Count** | Raw count of sessions above the 2-second threshold |
+| **Within-Threshold Session Count** | Raw count of sessions that met the ≤ 2s target |
+| **BQ15 Answer** | Boolean: does `avg_load_time_ms > 2000`? + the exceedance percentage |
+| **Temporal Trend** | Whether exceedance rate remains stable or worsens across time buckets within the window |
+
+---
+
+### Pipeline Diagram
+
+
+
+---
+
+### Integration with Sprint 3 Strategies
+
+| Strategy | Integration in BQ15 |
+|---|---|
+| **Eventual Connectivity** | Load time events are stored locally on the device when offline and synced to the backend when connectivity is restored, ensuring no measurement is lost |
+| **Local Storage** | Each homepage load event is persisted in Room (SQLite) with a `synced` flag before any network operation is attempted |
+| **Caching** | The computed BQ15 result (avg load time, % exceeding) is cached in-memory via `StateFlow` and in DataStore across sessions to avoid recalculation on every screen render |
+| **Multi-threading** | Event capture, local persistence, sync, and aggregation all run on `Dispatchers.IO` via Kotlin Coroutines, keeping the UI thread unblocked |
 
 ### BQ8
 
