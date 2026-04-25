@@ -342,7 +342,7 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 | **Storage type** | **SQLite** for the L2 persistent cache — lightweight, supports TTL-based validation, and survives app restarts. **DataStore** for user preferences. SQLite was preferred over Room here due to its simplicity for a single cached payload per section. |
 | **Stored data type** | `json_data TEXT` (full API response serialized as a JSON string) + `timestamp INTEGER` stored in the `cache_home` table. Deserialized to domain data classes in the repository layer inside `Dispatchers.IO`. |
 
-<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/home%20page%20eventual%20connectivity.png" />
+<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/home%20page%20eventual%20connectivity.pn" />
 
 
 ---
@@ -359,7 +359,7 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 | **Storage type** | **SQLite** for the offline mutations queue (`pending_availabilities` table) — persistent across app restarts, FIFO-processable, and reliable for deferred synchronization. Chosen over in-memory structures because pending operations must survive process death. |
 | **Stored data type** | `availability_json TEXT` (full availability object serialized as JSON), `action_type TEXT` (CREATE / UPDATE / DELETE), `availability_id TEXT`, `created_at INTEGER` (Unix timestamp). |
 
-<img width="100%" alt="image" src="https://github.com/user-attachments/assets/d0f62e77-375c-4672-b104-e149ec2d6b15" />
+<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/availability%20eventual%20connectivity.png" />
 
 ---
 
