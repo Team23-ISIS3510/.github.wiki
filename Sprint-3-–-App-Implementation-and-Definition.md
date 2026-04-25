@@ -437,7 +437,24 @@ The BQ is answered with the core metric:
 | **Storage type** | **SQLite** for the offline mutations queue (`pending_availabilities` table) — persistent across app restarts, FIFO-processable, and reliable for deferred synchronization. Chosen over in-memory structures because pending operations must survive process death. |
 | **Stored data type** | `availability_json TEXT` (full availability object serialized as JSON), `action_type TEXT` (CREATE / UPDATE / DELETE), `availability_id TEXT`, `created_at INTEGER` (Unix timestamp). |
 
+
 <img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/availability%20eventual%20connectivity.png" />
+
+##### offline message 
+
+<img width="25%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/message%20offline%20availability.png" />
+
+##### offline message when we create an availability
+
+<img width="25%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/create%20availability.png" />
+
+##### offline message when we edit an availability
+
+<img width="25%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/edit%20availability.png" />
+
+##### offline message when we delete an availability
+
+<img width="25%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/delite%20availability.png" />
 
 ---
 
