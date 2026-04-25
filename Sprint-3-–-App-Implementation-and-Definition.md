@@ -916,7 +916,12 @@ A **two-tier** approach (remote-first with local fallback):
 - **Offline UX:** upcoming sessions remain visible when network calls fail (L2).
 - **Correctness:** session list is re-derived on each successful refresh (filter “future”, sort by start time) before being persisted, ensuring consistency with the UI.
 
--- pics
+App: 
+<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/a8f0c5ca-ffdf-4491-ba86-a75168201f02" />
+
+Diagram that shows the caching strategy
+<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/1df21fcf-621f-4913-a242-d26ffc00186c" />
+
     
 ---
 
@@ -949,11 +954,15 @@ A **process-local memory mirror** plus **persisted key-value storage** (not an L
 
 **Why this pattern:** alert settings are **low cardinality** (one active configuration set), **read often** by UI and services, and **must survive restarts** — a full LRU layer would add complexity without benefit. Clearing on logout is handled elsewhere in the coordinator flow (see **§5** privacy notes); this section only covers the **cache-like** read path.
 
--- code
+<img width="636" height="143" alt="image" src="https://github.com/user-attachments/assets/f548f78d-84fc-4744-ab94-d1408dbc94cd" />
+<img width="584" height="344" alt="image" src="https://github.com/user-attachments/assets/95202c51-5ffe-4ed5-bdb6-465a9da863eb" />
 
-[Insert screenshot here: Profile or dialog showing motion alert configuration.]
 
-[Insert simple diagram here: UI / service → memory read; `save` → memory + SharedPreferences; logout → `clear`.]
+App: 
+<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/cfa20617-8c36-4513-acd7-1c42ca848411" />
+
+Diagram that shows the caching strategy
+<img width="1193" height="1032" alt="image" src="https://github.com/user-attachments/assets/0ae88a36-ca94-49aa-9845-1456506f11f3" />
 
 #### Results / expected impact
 
