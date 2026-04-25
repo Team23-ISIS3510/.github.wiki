@@ -564,49 +564,64 @@ This strategy improves offline support, performance, and user privacy.
 
 ### Kotlin
 
-
-#### Technologies Used
-
-| Component | Technology | Justification |
-|-----------|------------|----------------|
-| API cache | SQLite | Lightweight persistence |
-| Offline queue | SQLite | Reliable storage for pending operations |
-| Preferences | DataStore | Reactive key-value storage |
-| BQ records | Room (SQLite) | Structured persistence |
-
 #### 5.1 Home Page
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
-**Stored Data**
-- Sessions
-- Occupancy
-- Recommended subjects
+| Technology | Why chosen | Access pattern | Persistence |
+|------------|------------|----------------|-------------|
+| **LinkedHashMap (In-Memory — L1)** | Nanosecond-speed access for UI recompositions. LRU eviction with max 20 entries. Zero I/O cost — checked before any disk or network operation. | `cache[key]` · `cache.put(key, value)` | Session-only — cleared on process death |
+| **SQLite (`cache_home` — L2)** | Persistent fallback that survives app restarts. Stores the full API response as JSON with a timestamp for TTL validation. Allows the app to display data immediately with no network call. | `SELECT * WHERE id=1` · `INSERT OR REPLACE INTO cache_home` | 5-minute TTL — refreshed on every successful API call |
 
-**Table: `cache_home`**
+**Table schema — `cache_home`:**
 
-| Field | Description |
-|-------|-------------|
-| `id` | Primary key |
-| `json_data` | Cached response payload |
-| `timestamp` | Time of cache storage |
+| Column | Type | Description |
+|--------|------|-------------|
+| `id` | INTEGER PRIMARY KEY | Single-row cache (always `id = 1`) |
+| `json_data` | TEXT | Full API response serialized as JSON |
+| `timestamp` | INTEGER | Unix timestamp of last update — used for TTL check |
 
-**Policy**
-- **TTL**: 5 minutes (configurable)
-- If expired:
-  - With internet → refresh
-  - Without internet → serve stale data
+**Read policy:**
+
+| Step | Source | Condition |
+|------|--------|-----------|
+| 1 | L1 MemoryCache | Key present in `LinkedHashMap` |
+| 2 | L2 SQLite | L1 miss → query `cache_home`, check TTL |
+| 3 | API | L2 miss or TTL expired and device is online |
+| Fallback | L2 SQLite (stale) | API fails or device is offline |
+
+> **TTL policy:** `isFresh = System.currentTimeMillis() - timestamp < 300_000` (5 minutes, configurable)
+
+<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Local%20storage%20stratregy%20diagram%20home.png" />
+---
 
 #### 5.2 Availabilities
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
-**Stored Data**
-- Cached availability list
-- Pending operations queue
+| Technology | Why chosen | Access pattern | Persistence |
+|------------|------------|----------------|-------------|
+| **LinkedHashMap (In-Memory — L1)** | Holds the currently loaded availability list for instant UI access. Invalidated on every successful mutation (create / edit / delete). Prevents redundant SQLite reads during the same session. | `cache[key]` · `cache.put(key, value)` | Session-only — cleared on process death |
+| **SQLite (`pending_availabilities`)** | Persistent offline mutations queue that survives app restarts and process death. Needs FIFO ordering by `created_at` and typed `action_type` per row — impossible to query correctly with a key-value store. | `SELECT * ORDER BY created_at ASC` · `DELETE WHERE id=?` | Until each row is successfully synced with the backend |
 
-**Benefits**
-- Data persistence across sessions
-- Deferred synchronization
+**Table schema — `pending_availabilities`:**
 
+| Column | Type | Description |
+|--------|------|-------------|
+| `id` | INTEGER PRIMARY KEY AUTOINCREMENT | Unique row identifier |
+| `availability_json` | TEXT | Full availability object serialized as JSON |
+| `action_type` | TEXT | `CREATE` / `UPDATE` / `DELETE` |
+| `availability_id` | TEXT | Server ID or `local-{timestamp}` if not yet synced |
+| `created_at` | INTEGER | Unix timestamp — determines FIFO processing order |
+
+**Queue behavior:**
+
+| State | Action |
+|-------|--------|
+| Device offline — any mutation | Row inserted with `local-{timestamp}` as ID, UI updated optimistically |
+| Connectivity restored | `syncPendingActions()` reads all rows `ORDER BY created_at ASC` |
+| Sync success | Row deleted, `local-{timestamp}` replaced with real server ID |
+| Sync failure | Row kept in table — retried on next connectivity event |
+
+<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Local%20storage%20stratregy%20diagram%20availabilits.png" />
 ---
 
 ## 6. Multithreading Strategies
