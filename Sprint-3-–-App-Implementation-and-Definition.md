@@ -860,16 +860,6 @@ ViewModelScope.launch(Dispatchers.Main)
 └── async(Dispatchers.IO) ──► Fetch Bitmap   ──► await() ──┘    (Main Thread)
 
 ---
-
-## 7. Caching Strategies
-
-## 7. Caching Strategies
-
-### Flutter
-
-### Kotlin
-
----
 ## 7. Caching Strategies
 
 ### Flutter
