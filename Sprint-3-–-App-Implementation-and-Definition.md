@@ -405,6 +405,74 @@ The BQ is answered with the core metric:
 <img width="25%" alt="image" src="https://github.com/user-attachments/assets/0547c6dc-3038-4e91-8ead-49ecbec3f59b" />
 <img width="25%" alt="image" src="https://github.com/user-attachments/assets/3cd02769-3b9b-41f4-ae6c-b28bbdc6a571" />
 
+---
+
+
+### Feature 4 — Upcoming Sessions (Remote-First + SQLite Offline Fallback)
+
+**Owner:** Maria Lucia Benavides Domínguez
+
+| Field                      | Content                                                                                                                                                                                                                                                                                                                                                                            |
+| -------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Event description**      | Student opens Home and the app loads **Upcoming Sessions** (`getUpcomingSessions(studentId)`).                                                                                                                                                                                                                                                                                    |
+| **System response**        | **Online:** app fetches sessions from backend (`_sessions.getStudentSessions(studentId)`), filters future sessions (`startDateTime > now`), sorts by start time, then upserts cache in SQLite (`cache_upcoming_sessions`). **Offline / API failure:** app reads cached payload by `student_id` and returns it as `CachedResult(..., isFromCache: true)`.                                           |
+| **Possible anti-patterns** | Querying backend on every rebuild · Not filtering/sorting before persisting · Dropping cached data when one request fails · Storing each session in ad-hoc keys without user scoping.                                                                                                                                                                                            |
+| **Caching strategy**       | Remote-first with deterministic fallback. Cache entry is replaced on successful remote read. No fixed TTL; freshness is communicated through `last_updated`.                                                                                                                                                                                                                      |
+| **Storage type**           | **SQLite (`sqflite`)** via `AppDatabaseService`, because this feature needs stable keyed lookups by `student_id`, structured payload persistence, and timestamp metadata.                                                                                                                                                                                                         |
+| **Stored data type**       | `payload` JSON (`List<Map<String, dynamic>>`) + `last_updated` epoch milliseconds. Serialized with `jsonEncode`, restored with `jsonDecode`, then mapped back to `SessionEntity`.                                                                                                                                                                                                 |
+
+**Suggested evidence to add (diagram/screenshots):**
+
+1. Sequence diagram: `HomeScreen -> HomeController -> StudentTutoringRepositoryImpl.getUpcomingSessions() -> API -> SQLite upsert/fallback`.
+2. Screenshot (online): Upcoming sessions list populated from remote.
+3. Screenshot (offline with cache): Home showing cached sessions + offline/cached indicator.
+4. Screenshot (first-run offline): empty/error state when there is no previous cache.
+
+---
+
+### Feature 5 — Your Go-To Tutor (Per-Course Personalized Offline Cache)
+
+**Owner:** Maria Lucia Benavides Domínguez
+
+| Field                      | Content                                                                                                                                                                                                                                                                                                                                                                 |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Event description**      | Student opens a specific course detail and the app loads **Your Go-To Tutor** (`getGoToTutor(studentId, courseId)`).                                                                                                                                                                                                                                                  |
+| **System response**        | **Online:** app requests personalized tutor from analytics (`getReturningTutor`), then upserts SQLite row (`cached_go_to_tutor`) keyed by `student_id + course_id`. **Offline / API failure:** app reads local cached row and serves it with `isFromCache = true` and `lastUpdated`. **UI:** section shows cached badge/time when data is not fresh from network. |
+| **Possible anti-patterns** | Using global (non-scoped) cache keys that mix users/courses · Hiding whole section when request fails (no user feedback) · Not distinguishing cached vs fresh data in UI · Overwriting cache with null/error payloads.                                                                                                                                             |
+| **Caching strategy**       | Context-keyed cache (`student_id`, `course_id`) with replace-on-success semantics. Cache serves as personalized offline fallback and is refreshed whenever remote call succeeds.                                                                                                                                                                                       |
+| **Storage type**           | **SQLite (`sqflite`)** because composite-key lookups and deterministic overwrite behavior are required for per-user, per-course personalization.                                                                                                                                                                                                                       |
+| **Stored data type**       | JSON object under `payload` with tutor fields (`id`, `name`, `rating`, `location`, `nextSlotStart`, `nextSlotEnd`) plus `last_updated` timestamp.                                                                                                                                                                                                                     |
+
+**Suggested evidence to add (diagram/screenshots):**
+
+1. Data-flow diagram: `CourseDetailScreen -> repository -> analytics API OR SQLite fallback`.
+2. Screenshot (online): "Your Go-To Tutor" card with fresh data.
+3. Screenshot (offline): same card rendered from cache with cache/offline label.
+4. Screenshot (reconnect): screen refresh after connectivity recovers.
+
+---
+
+### Feature 6 — Motion Alert (Offline-Safe Settings + Deferred Delivery)
+
+**Owner:** Maria Lucia Benavides Domínguez
+
+| Field                      | Content                                                                                                                                                                                                                                                                                                                                                                                                        |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Event description**      | Student enables movement monitoring and configures alert destination (`alertEmail`, `studentName`, `location`). Motion events may trigger emergency alert attempts while connectivity changes.                                                                                                                                                                                                                 |
+| **System response**        | **Configuration path:** settings are persisted locally in `SharedPreferences` so monitoring state survives app restarts and can be loaded offline. **Trigger path:** motion coordinator attempts delivery through repository when possible; each attempt is logged to local file (success/failure). **Offline / network issue:** app keeps monitoring and records failed attempts locally, allowing traceability and retry logic on future valid triggers. |
+| **Possible anti-patterns** | Keeping critical settings only in memory · Losing alert-attempt evidence when network fails · Blocking UI on sensor callbacks · Failing to clear sensitive local motion data on logout.                                                                                                                                                                                                                       |
+| **Caching strategy**       | Persistent local configuration cache + append-only local event log. This guarantees offline continuity for monitoring setup and observability of delivery failures.                                                                                                                                                                                                                                            |
+| **Storage type**           | **SharedPreferences** for current settings (small key-value state) + **private local file** for audit/event history.                                                                                                                                                                                                                                                                                          |
+| **Stored data type**       | Scalars in `SharedPreferences` (`String`, `bool`) and newline/appended text records in local file (`timestamp`, `reason`, destination, location, result/error).                                                                                                                                                                                                                                               |
+
+**Suggested evidence to add (diagram/screenshots):**
+
+1. Sequence diagram: `Sensor stream -> MotionAlertCoordinator -> send alert -> success/failure logging`.
+2. Screenshot: motion alert configuration form (values saved).
+3. Screenshot: app behavior/notification when monitoring is active.
+4. Screenshot or snippet: local event log entries for success and failure.
+5. Screenshot: logout flow clearing motion preferences/log for privacy.
+
 
 ### Kotlin
 
