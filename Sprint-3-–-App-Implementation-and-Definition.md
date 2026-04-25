@@ -1013,6 +1013,88 @@ Diagram that shows the caching strategy
 
 ---
 
+#### 7.3 Cache Core & API Utilities
+**Owner:** Daniel Camilo Quimbay Velásquez
+
+**Cache layers:**
+
+| Layer | Implementation | Eviction policy | Max size | Speed |
+|-------|---------------|-----------------|----------|-------|
+| **L1 — In-Memory** | `InMemoryCache.kt` (LinkedHashMap) | LRU — @Synchronized access-order | 20 entries | Nanoseconds — no I/O |
+| **L1 — API Specialized** | `ApiResponseCache.kt` (LinkedHashMap) | LRU — Specific domain instances | 5-10 per type | Nanoseconds — no I/O |
+
+**Technical Implementation:**
+
+| Component | Logic | Location |
+|-----------|-------|----------|
+| **InMemoryCache** | Generic thread-safe container for high-speed object retrieval | `InMemoryCache.kt` (Lines 29-71) |
+| **ApiResponseCache** | Specialized instances for Courses, Applications, and Approved lists | `ApiResponseCache.kt` (Lines 14-94) |
+| **ServiceLocator** | Singleton registration and initialization for cache instances | `ServiceLocator.kt` (Lines 47-50) |
+
+---
+
+#### 7.4 Home Page
+**Owner:** Nikol Katherin Rodriguez Ortiz
+
+**Cache layers:**
+
+| Layer | Implementation | Eviction policy | Max size | Speed |
+|-------|---------------|-----------------|----------|-------|
+| **L1 — In-Memory** | `LinkedHashMap` with access-order enabled | LRU — oldest accessed entry removed first | 20 entries | Nanoseconds — no I/O |
+| **L2 — SQLite** | `cache_home` table (`json_data`, `timestamp`) | TTL-based — `isFresh = now - timestamp < expiryMs` (5 min) | Single row per section | Milliseconds — disk read |
+
+**Read policy:**
+
+| Priority | Source | Condition |
+|----------|--------|-----------|
+| 1st | L1 LinkedHashMap | Key present in memory |
+| 2nd | L2 SQLite | L1 miss → TTL still valid |
+| 3rd | API | L2 miss or TTL expired and online |
+| Fallback | L2 SQLite (stale) | API failure or offline |
+
+**Invalidation policies:**
+
+| Event | L1 action | L2 action |
+|-------|-----------|-----------|
+| Successful API response | Populate / overwrite | Write new `json_data` + `timestamp` |
+| API failure | No change | Serve stale (no invalidation) |
+| Normal read (cache hit) | No invalidation | No invalidation |
+
+<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Home%20Page%20Caching.png" />
+
+---
+
+#### 7.5 Availabilities
+**Owner:** Nikol Katherin Rodriguez Ortiz
+
+**Cache layers:**
+
+| Layer | Implementation | Purpose | Speed |
+|-------|---------------|---------|-------|
+| **L1 — Read cache** | `LinkedHashMap` (in-memory) | Holds the currently loaded availability list for instant UI access | Nanoseconds — no I/O |
+| **L1 — Optimistic write cache** | `LinkedHashMap` with `local-{timestamp}` keys | Reflects mutations immediately in the UI before backend confirmation | Nanoseconds — no I/O |
+
+**Optimistic write flow:**
+
+| Step | Action | ID used |
+|------|--------|---------|
+| User mutates offline | Write to L1 + enqueue to SQLite | `local-{timestamp}` (temporary) |
+| Sync completes | Replace entry in L1 | Real server ID replaces `local-{timestamp}` |
+| Sync fails | Entry kept in L1 with temporary ID | `local-{timestamp}` retained until next sync |
+
+**Invalidation policies:**
+
+| Event | L1 action |
+|-------|-----------|
+| Successful mutation (online) | Clear read cache → reload from API |
+| Sync completed | Replace `local-{timestamp}` keys with server IDs |
+| Offline mutation | Optimistic write — no invalidation of existing entries |
+| Connectivity lost | No invalidation — stale L1 continues serving the UI |
+
+<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Availabilities%20Caching.png" />
+
+---
+
 ## Additional Info
 
 **APK Link:**
