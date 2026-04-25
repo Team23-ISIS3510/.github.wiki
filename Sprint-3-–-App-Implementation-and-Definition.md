@@ -41,7 +41,10 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 | **BQ10** | What percentage of booked sessions originate from the "Combined availability" view versus the standard search results with specific availability? | Type 3 | Paola Catherine Jimenez Jaque |
 
 ### BQ15
-#### Business Question 15 (BQ15) — Homepage Load Time Performance
+
+**Owner:** Nikol Katherin Rodriguez Ortiz
+
+> **Question:** Does the average homepage load time exceed the performance threshold of 2 seconds, and in what percentage of sessions is this target not met??
 
 ---
 
