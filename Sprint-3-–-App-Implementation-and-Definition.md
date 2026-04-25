@@ -441,6 +441,34 @@ The BQ is answered with the core metric:
 
 ---
 
+#### Feature 3 — Course Management with Offline Fallback
+**Owner:** Daniel Camilo Quimbay Velásquez
+
+| Field | Content |
+|-------|---------|
+| **Event description** | User opens the "Courses" or "Available Subjects" screen to browse or apply for tutoring rights. |
+| **System response** | **Online:** Fetches fresh data via `Dispatchers.IO`. On success, the local SQLite tables (`courses`, `approved_courses`, `applications`) are cleared and repopulated with the new payload. **Offline:** The `isNetworkAvailable()` check fails, triggering `loadFromCache()`. Data is pulled from SQLite and the UI displays a `Success` state with `isOffline = true`, showing an orange *"Viewing offline data"* banner. **Network Recovery:** `ConnectivityManager.NetworkCallback` detects reconnection and triggers an automatic `refreshData()` to synchronize the UI with the server. |
+| **Possible anti-patterns** | Not showing a clear indicator/banner when data is cached (user confusion) · Performing SQLite operations on the Main thread · Failing to clear the old cache before inserting new API data (duplicate records) · Allowing "Apply" actions while offline without an outgoing queue. |
+| **Caching strategy** | **Mirror Cache:** The local SQLite database acts as a mirror of the last successful API response. There is no TTL; the cache is invalidated and overwritten every time a successful network request is completed. The state management uses a sealed class `CoursesState` to reactively update the UI when the `isOffline` flag toggles. |
+| **Storage type** | **SQLite (Relational)** via `SQLiteOpenHelper`. Chosen for its ability to handle structured, related data across three different tables (available, approved, and pending applications) which requires complex querying and filtering. |
+| **Stored data type** | Structured Relational Data: `id (TEXT)`, `title (TEXT)`, `description (TEXT)`, and `category (TEXT)`. This avoids the overhead of JSON serialization/deserialization for every list item during scroll. |
+
+---
+
+#### Feature 4 — Profile View with Triple-Layer Cache
+**Owner:** Daniel Camilo Quimbay Velásquez
+
+| Field | Content |
+|-------|---------|
+| **Event description** | User navigates to the Profile screen to view their tutor identity and profile picture. |
+| **System response** | **L1 (Memory):** The app first checks a manual **LruCache**; if a hit occurs, the bitmap is rendered instantly. **L2 (Disk/Cache):** If L1 is cold, it checks `context.cacheDir` for `profile_temp.jpg`. If found, it's decoded, added back to L1, and displayed. **L3 (Network):** If both caches are cold and `isNetworkAvailable()` is true, the image is downloaded, saved to the Disk Cache, and stored in the LruCache. **Offline:** If the image is not in L1 or L2, a default placeholder/initials avatar is shown to prevent a broken UI. |
+| **Possible anti-patterns** | Using a fixed cache size that ignores device RAM limits (causing OOM errors) · Downloading the profile picture on every view appearance · Not using `Dispatchers.IO` for file system or network streaming · Storing the high-res bitmap in SharedPreferences (it should only store the URL). |
+| **Caching strategy** | **LRU + Disk Persistence:** Uses a manual `LruCache` set to 1/8th of the available app memory for the "Active" session. The Disk cache (`cacheDir`) ensures the image survives app restarts. This "Triple-Check" flow (Memory → Disk → Network) minimizes data usage and maximizes UI snappiness. |
+| **Storage type** | **LruCache (Memory)** for high-speed access + **Internal App-Specific Storage (Disk)** for persistence. This satisfies the requirement for "Manual Cache Structures" and "App-Specific Files." |
+| **Stored data type** | `Bitmap` (in Memory) and `ByteArray/File` (on Disk). Binary data is handled via `InputStream.copyTo(FileOutputStream)` to ensure memory efficiency during the write process. |
+
+---
+
 ## 5. Local Storage Strategies
 
 ### Flutter
