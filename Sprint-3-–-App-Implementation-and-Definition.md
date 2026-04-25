@@ -342,7 +342,7 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 | **Storage type** | **SQLite** for the L2 persistent cache — lightweight, supports TTL-based validation, and survives app restarts. **DataStore** for user preferences. SQLite was preferred over Room here due to its simplicity for a single cached payload per section. |
 | **Stored data type** | `json_data TEXT` (full API response serialized as a JSON string) + `timestamp INTEGER` stored in the `cache_home` table. Deserialized to domain data classes in the repository layer inside `Dispatchers.IO`. |
 
-<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/home%20page%20eventual%20connectivity.pn" />
+<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/home%20page%20eventual%20connectivity.png" />
 
 
 ---
