@@ -654,70 +654,72 @@ The first implementation was focused on the features: Upcoming Sessions, Your Go
 
 ### Kotlin
 
-#### Problem in Sprint 2
+### Home Page
 
-- Operations executed on main thread
-- UI blocking
-- No concurrency handling
-
-#### Solution
-
-Implemented using **Kotlin Coroutines**
-
-| Operation | Dispatcher |
-|-----------|------------|
-| Database | `Dispatchers.IO` |
-| Network | `Dispatchers.IO` (OkHttp) |
-| UI updates | `Dispatchers.Main` |
-| Background sync | `WorkManager` |
-
-#### 6.1 Home Page
-
+#### Strategy 1 — `viewModelScope.launch` with `withContext(Dispatchers.IO)`
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
-**Pipeline**
+| Field | Content |
+|-------|---------|
+| **How it works** | When the Home screen initializes, `viewModelScope.launch` starts a coroutine on the main thread. Inside, `withContext(Dispatchers.IO)` suspends execution and resumes it on the IO dispatcher thread pool to perform all I/O work in sequence: L1 memory cache check → L2 SQLite query (`cache_home`) → API call if needed. After `withContext` completes, control automatically returns to `Dispatchers.Main`, where `_uiState.value = data` is assigned safely. The full L1 → L2 → API cascade runs sequentially inside a single coroutine — each layer is only queried if the previous one misses or is expired. |
+| **Why this over alternatives** | `Thread`/`AsyncTask` (deprecated) require manual `runOnUiThread` marshaling. `RxJava` adds heavy dependency overhead. `Handler`/`Looper` is verbose boilerplate. Kotlin Coroutines with `Dispatchers.IO` is the idiomatic Android solution: structured concurrency, automatic ViewModel-scoped cancellation, and sequential readable code with no callback nesting. Unlike Flutter's `Future`, `withContext` switches the actual execution context — the coroutine is truly moved to the IO thread pool, not just queued on an event loop. |
+| **Threading model** | Coroutine starts on **`Dispatchers.Main`** (main thread via `viewModelScope`), suspends into **`Dispatchers.IO`** (shared thread pool, up to 64 threads) for all cache and network I/O, then automatically returns to **`Dispatchers.Main`** for the UI state update. No thread is ever blocked — suspension releases the thread to do other work while waiting. |
+| **Error handling** | `try/catch` wraps the entire `withContext` block. Any exception from cache reads or the API call is caught, and the ViewModel falls back to serving stale L2 data. Error state is exposed via `StateFlow<HomeUiState>` so the UI reacts declaratively. The coroutine is bound to `viewModelScope` and cancelled automatically if the user navigates away before the load completes. |
+| **Code location** | `features/home/presentation/HomeViewModel.kt` → `loadHomeData()` · `features/home/data/HomeRepositoryImpl.kt` → `getData()` · `features/home/data/local/HomeCacheDao.kt` → `getCachedData()`, `saveData()` |
 
-1. Memory cache (fast)
-2. SQLite (IO thread)
-3. API call (IO thread)
-4. UI update (Main thread)
+---
 
-**Code Example**
-
-```kotlin
-viewModelScope.launch {
-    val data = withContext(Dispatchers.IO) {
-        repository.getData()
-    }
-    _uiState.value = data
-}
-```
-
-#### 6.2 Availabilities
+#### Strategy 2 — `MutableStateFlow` as a thread-safe UI state bridge
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
-**Key Pattern: Fire-and-forget**
+| Field | Content |
+|-------|---------|
+| **How it works** | The ViewModel declares `private val _uiState = MutableStateFlow<HomeUiState>(Loading)` and exposes `val uiState: StateFlow<HomeUiState> = _uiState.asStateFlow()`. After any coroutine completes work on `Dispatchers.IO` and returns to `Dispatchers.Main`, it assigns `_uiState.value = Success(data)` or `_uiState.value = Error(message)`. The Compose UI collects with `val state by viewModel.uiState.collectAsState()`, which triggers recomposition only on the parts of the tree that depend on the changed state. This entirely replaces the need for `LiveData`, `Handler`, or manual `runOnUiThread` calls. |
+| **Why this over alternatives** | `LiveData` requires lifecycle-aware observers and does not integrate as cleanly with Compose `collectAsState()`. `mutableStateOf` is UI-layer only and cannot be safely written from a background thread without an explicit dispatcher hop. `StateFlow` is coroutine-native, thread-safe by design, and the correct choice for ViewModel → Compose UI communication in a coroutine-first architecture. It also supports multiple collectors and replays the last value to new subscribers. |
+| **Threading model** | `_uiState.value` is always assigned on **`Dispatchers.Main`** after `withContext(Dispatchers.IO)` returns. `StateFlow` is internally thread-safe, but assigning on the main thread ensures Compose recomposition is triggered without needing `Dispatchers.Main.immediate` workarounds. Collectors on the UI side always receive emissions on the main thread via `collectAsState()`. |
+| **Error handling** | `HomeUiState` is a sealed class with `Loading`, `Success(data)`, and `Error(message)` subclasses. The ViewModel always emits `Loading` first, then transitions to `Success` or `Error`. This prevents the UI from ever rendering incomplete data and provides a clear state machine that the composable switches on exhaustively. |
+| **Code location** | `features/home/presentation/HomeViewModel.kt` → `_uiState`, `uiState` · `features/home/presentation/HomeScreen.kt` → `val state by viewModel.uiState.collectAsState()` |
 
-**Flow**
+---
 
-1. UI updates immediately
-2. Data saved locally
-3. Network request executed in background
+### Availabilities
 
-**Advantage**
-- UI response < 100ms
-- Independent from network latency
-
-#### 6.3 Controlled Synchronization
+#### Strategy 1 — Fire-and-forget coroutine for optimistic mutations
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
-A `Job` is used as a lock:
+| Field | Content |
+|-------|---------|
+| **How it works** | When the user creates, edits, or deletes a slot, `viewModelScope.launch` fires immediately. The first operation inside the coroutine is a synchronous UI state update (optimistic write) on `Dispatchers.Main` — the change appears in the list instantly. Then `withContext(Dispatchers.IO)` runs the actual persistence: if offline, the operation is enqueued to `pending_availabilities` (SQLite) with a `local-{timestamp}` ID; if online, the API call is made directly. The caller (the UI) does not `await` the result — it returns as soon as the optimistic update is applied. Total perceived latency is under 100ms regardless of connectivity. |
+| **Why this over alternatives** | A blocking call on the main thread causes ANR for slow networks. `AsyncTask` is deprecated since API 30. A plain `Thread` requires manual UI marshaling via `runOnUiThread`. The fire-and-forget coroutine pattern — optimistic update first, I/O second — is the correct model for mutation-heavy features where perceived responsiveness is more important than strict consistency. Unlike Flutter's `Future`, a Kotlin coroutine is scoped to the ViewModel and cancelled automatically on lifecycle end. |
+| **Threading model** | The optimistic UI update runs synchronously on **`Dispatchers.Main`** before any suspension point. The SQLite write / API call runs on **`Dispatchers.IO`** inside `withContext`. The caller returns immediately after the optimistic update — the `launch` block is detached from the call site. |
+| **Error handling** | If the DB write or API call fails inside `withContext(Dispatchers.IO)`, the coroutine catches the exception, reverts the optimistic UI update (removes the slot from the list), and shows an error snackbar. If the SQLite queue write itself fails, the user is notified that the action could not be saved and must retry manually. |
+| **Code location** | `features/availability/presentation/AvailabilityViewModel.kt` → `createAvailability()`, `editAvailability()`, `deleteAvailability()` · `features/availability/data/AvailabilityRepositoryImpl.kt` → `saveLocally()`, `callApi()` |
 
-```kotlin
-if (syncJob?.isActive == true) return
-```
+---
 
-Prevents concurrent sync executions.
+#### Strategy 2 — `Job` reference as a coroutine mutex for sync control
+**Owner:** Nikol Katherin Rodriguez Ortiz
+
+| Field | Content |
+|-------|---------|
+| **How it works** | The ViewModel holds `private var syncJob: Job? = null`. When `syncPendingActions()` is called, the first line checks `if (syncJob?.isActive == true) return` — if a sync coroutine is already running, the new call is silently discarded. Otherwise, `syncJob = viewModelScope.launch { ... }` starts a new sync coroutine and stores its reference. The coroutine reads all rows from `pending_availabilities` in FIFO order via `Dispatchers.IO`, sends each to the API, replaces `local-{timestamp}` IDs with real server IDs, and deletes the synced rows. When finished, `syncJob` becomes inactive and the next trigger can start a new sync. |
+| **Why this over alternatives** | A `kotlinx.coroutines.sync.Mutex` would also prevent concurrent execution but adds `withLock` boilerplate and can suspend the caller. A `synchronized` block blocks the calling thread. The `Job.isActive` check is the simplest idiomatic pattern for preventing duplicate one-off background operations — it is a non-blocking check, not a lock, so it never suspends or creates contention. |
+| **Threading model** | The `isActive` guard check runs on **`Dispatchers.Main`** (non-suspending, instant). The queue processing loop runs on **`Dispatchers.IO`** inside `withContext`. Multiple concurrent `syncPendingActions()` calls (e.g., rapid connectivity events) are safely serialized by the guard with zero blocking. |
+| **Error handling** | If an individual API call fails inside the loop, that row is left in `pending_availabilities` and retried on the next `syncPendingActions()` invocation. If the entire sync coroutine is cancelled (user leaves the screen), `syncJob` becomes inactive and the next `NetworkCallback` event starts a fresh sync. No data is ever lost because the queue persists in SQLite across process death. |
+| **Code location** | `features/availability/presentation/AvailabilityViewModel.kt` → `syncJob`, `syncPendingActions()` · `features/availability/data/local/PendingAvailabilityDao.kt` → `getPending()`, `delete()` |
+
+---
+
+#### Strategy 3 — `ConnectivityManager.NetworkCallback` + coroutine for reactive sync
+**Owner:** Nikol Katherin Rodriguez Ortiz
+
+| Field | Content |
+|-------|---------|
+| **How it works** | The ViewModel registers a `ConnectivityManager.NetworkCallback`. `onAvailable(network)` is called by the Android OS on a system binder thread whenever connectivity is restored. From inside `onAvailable`, `viewModelScope.launch` is called to hop back to `Dispatchers.Main` and then trigger `syncPendingActions()`. `onLost(network)` sets `_isOffline = true` and emits an updated UI state to show the offline banner. The callback is unregistered in `onCleared()` to prevent memory leaks and stale callbacks after ViewModel destruction. |
+| **Why this over alternatives** | Polling with `Timer` or `WorkManager` periodic tasks introduces latency between reconnection and sync, and wastes battery during offline periods. `BroadcastReceiver` with `CONNECTIVITY_ACTION` is deprecated since API 28. `NetworkCallback` is the modern battery-efficient Android API for connectivity events — it fires exactly when the network state changes. Pairing it with `viewModelScope.launch` is mandatory because `onAvailable` runs on an OS binder thread, not the main thread, so UI state cannot be updated directly from inside the callback. |
+| **Threading model** | `onAvailable` / `onLost` are called on an **OS binder thread** (not Main, not IO). `viewModelScope.launch` inside the callback posts work to **`Dispatchers.Main`**, where UI state is updated and `syncPendingActions()` is called, which then dispatches queue processing to **`Dispatchers.IO`**. Three threads are involved, each with a clear responsibility. |
+| **Error handling** | If `viewModelScope` has already been cancelled when `onAvailable` fires (screen destroyed), the `launch` is a no-op. The callback is unregistered in `onCleared()`, making this scenario rare. Duplicate sync launches triggered by rapid connectivity events are prevented by the `Job.isActive` guard in Strategy 2. Individual sync failures leave rows in the queue for the next reconnection event. |
+| **Code location** | `features/availability/presentation/AvailabilityViewModel.kt` → `registerNetworkCallback()`, `unregisterNetworkCallback()`, `onCleared()` · `features/availability/presentation/AvailabilityScreen.kt` → offline banner composable |
 
 ---
 
