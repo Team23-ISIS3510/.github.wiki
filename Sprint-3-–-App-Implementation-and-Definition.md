@@ -863,59 +863,76 @@ ViewModelScope.launch(Dispatchers.Main)
 
 ## 7. Caching Strategies
 
+## 7. Caching Strategies
+
 ### Flutter
 
 ### Kotlin
 
+---
+
+#### 7.1 Home Page
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
-#### Architecture
 
-Two-level caching system:
+**Cache layers:**
 
-- **L1:** In-memory cache
-- **L2:** SQLite persistent cache
+| Layer | Implementation | Eviction policy | Max size | Speed |
+|-------|---------------|-----------------|----------|-------|
+| **L1 — In-Memory** | `LinkedHashMap` with access-order enabled | LRU — oldest accessed entry removed first | 20 entries | Nanoseconds — no I/O |
+| **L2 — SQLite** | `cache_home` table (`json_data`, `timestamp`) | TTL-based — `isFresh = now - timestamp < expiryMs` (5 min) | Single row per section | Milliseconds — disk read |
 
-#### 7.1 L1 – In-Memory Cache
+**Read policy:**
 
-- Implemented using `LinkedHashMap`
-- LRU eviction policy
-- Max size: 20 entries
+| Priority | Source | Condition |
+|----------|--------|-----------|
+| 1st | L1 LinkedHashMap | Key present in memory |
+| 2nd | L2 SQLite | L1 miss → TTL still valid |
+| 3rd | API | L2 miss or TTL expired and online |
+| Fallback | L2 SQLite (stale) | API failure or offline |
 
-**Advantage:**
-- Extremely fast (nanoseconds)
-- Ideal for UI recompositions
+**Invalidation policies:**
 
-#### 7.2 L2 – SQLite Cache
+| Event | L1 action | L2 action |
+|-------|-----------|-----------|
+| Successful API response | Populate / overwrite | Write new `json_data` + `timestamp` |
+| API failure | No change | Serve stale (no invalidation) |
+| Normal read (cache hit) | No invalidation | No invalidation |
+| User navigates away | No invalidation | No invalidation |
 
-- Persistent storage
-- TTL-based validation
+<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Home%20Page%20Caching.png" />
+---
 
-```kotlin
-isFresh = now - timestamp < expiryMs
-```
+#### 7.2 Availabilities
+**Owner:** Nikol Katherin Rodriguez Ortiz
 
-#### 7.3 Invalidation Policies
+**Cache layers:**
 
-| Event | Action |
-|-------|--------|
-| Successful mutation | Clear cache |
-| Sync completed | Reload data |
-| Normal read | No invalidation |
-| Offline update | Optimistic write |
+| Layer | Implementation | Purpose | Speed |
+|-------|---------------|---------|-------|
+| **L1 — Read cache** | `LinkedHashMap` (in-memory) | Holds the currently loaded availability list for instant UI access | Nanoseconds — no I/O |
+| **L1 — Optimistic write cache** | `LinkedHashMap` with `local-{timestamp}` keys | Reflects mutations immediately in the UI before backend confirmation | Nanoseconds — no I/O |
 
-#### 7.4 Home Page
+**Optimistic write flow:**
 
-- Independent cache per section
-- Allows partial failures without breaking UI
+| Step | Action | ID used |
+|------|--------|---------|
+| User mutates offline | Write to L1 + enqueue to SQLite | `local-{timestamp}` (temporary) |
+| Sync completes | Replace entry in L1 | Real server ID replaces `local-{timestamp}` |
+| Sync fails | Entry kept in L1 with temporary ID | `local-{timestamp}` retained until next sync |
 
-#### 7.5 Availabilities
+**Invalidation policies:**
 
-**Includes:**
-- Read cache
-- Optimistic write cache
+| Event | L1 action |
+|-------|-----------|
+| Successful mutation (online) | Clear read cache → reload from API |
+| Sync completed | Replace `local-{timestamp}` keys with server IDs |
+| Normal read (cache hit) | No invalidation |
+| Offline mutation | Optimistic write — no invalidation of existing entries |
+| Connectivity lost | No invalidation — stale L1 continues serving the UI |
 
-**Temporary IDs:** `local-{timestamp}` — replaced after backend synchronization.
+<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Availabilities%20Caching.png" />
+---
 
 ---
 
