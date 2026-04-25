@@ -332,8 +332,6 @@ The BQ is answered with the core metric:
 
 ### Kotlin
 
-### 5.1 Kotlin Features (Full Implementation)
-
 | Category | Feature | Description |
 |:---|:---|:---|
 | **Authentication** | **Secure Multi-Provider Auth** | Complete flow supporting Firebase Email/Password and **Google Login**. Implements **EncryptedSharedPreferences** to secure auth tokens and persist sessions. |
