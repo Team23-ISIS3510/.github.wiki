@@ -624,6 +624,18 @@ Logout flow clearing motion preferences/log for privacy.
 
 <img width="3643" height="4996" alt="Feature3EvCKmilo" src="https://github.com/user-attachments/assets/ffe4bc1c-972c-47cc-bd10-38ac35bcc38f" />
 
+Courses feature when disable wifi connection:
+
+<img width="610" height="1356" alt="image" src="https://github.com/user-attachments/assets/76d602df-7e08-48f6-a002-8e77f16fbce2" />
+
+Courses feature after applying to a course without internet connection:
+
+<img width="610" height="1356" alt="image" src="https://github.com/user-attachments/assets/365044d6-e11f-4799-9b5a-8921b47e7253" />
+
+Courses feature after syncing when internet connection is re-stablished:
+
+<img width="1220" height="2712" alt="image" src="https://github.com/user-attachments/assets/91bb742f-701f-4f0a-9a1a-d0299c9c7709" />
+
 
 ---
 
