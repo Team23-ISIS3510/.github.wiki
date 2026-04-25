@@ -269,9 +269,10 @@ The Home Page follows a **read-through cache with offline fallback**.
 3. If not found or expired → call API
 4. If API fails → fallback to cached data
 
-> ✅ This ensures the UI is never empty, even without internet.
+> This ensures the UI is never empty, even without internet.
 
 ### 4.2 Availabilities
+**Owner:** Nikol Katherin Rodriguez Ortiz
 
 #### Covered Scenarios
 
@@ -328,7 +329,7 @@ Implemented using: `ConnectivityManager.NetworkCallback`
 | Offline banner | *"No internet connection. Changes will be saved later."* |
 | Sync success banner | *"Changes synchronized successfully."* |
 
-> ✅ This improves UX and keeps users informed.
+> This improves UX and keeps users informed.
 
 ---
 
@@ -414,7 +415,7 @@ The app combines:
 This strategy improves offline support, performance, and user privacy.
 
 ### Kotlin
-**Owner:** Nikol Katherin Rodriguez Ortiz
+
 
 #### Technologies Used
 
@@ -426,6 +427,7 @@ This strategy improves offline support, performance, and user privacy.
 | BQ records | Room (SQLite) | Structured persistence |
 
 #### 5.1 Home Page
+**Owner:** Nikol Katherin Rodriguez Ortiz
 
 **Stored Data**
 - Sessions
@@ -447,6 +449,7 @@ This strategy improves offline support, performance, and user privacy.
   - Without internet → serve stale data
 
 #### 5.2 Availabilities
+**Owner:** Nikol Katherin Rodriguez Ortiz
 
 **Stored Data**
 - Cached availability list
@@ -521,6 +524,8 @@ Implemented using **Kotlin Coroutines**
 
 #### 6.1 Home Page
 
+**Owner:** Nikol Katherin Rodriguez Ortiz
+
 **Pipeline**
 
 1. Memory cache (fast)
@@ -540,6 +545,7 @@ viewModelScope.launch {
 ```
 
 #### 6.2 Availabilities
+**Owner:** Nikol Katherin Rodriguez Ortiz
 
 **Key Pattern: Fire-and-forget**
 
@@ -554,6 +560,7 @@ viewModelScope.launch {
 - Independent from network latency
 
 #### 6.3 Controlled Synchronization
+**Owner:** Nikol Katherin Rodriguez Ortiz
 
 A `Job` is used as a lock:
 
@@ -570,6 +577,7 @@ Prevents concurrent sync executions.
 ### Flutter
 
 ### Kotlin
+
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
 #### Architecture
