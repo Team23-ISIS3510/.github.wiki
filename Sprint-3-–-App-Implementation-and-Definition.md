@@ -885,6 +885,7 @@ The first implementation was focused on the features: Upcoming Sessions, Your Go
 | User navigates away | No invalidation | No invalidation |
 
 <img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Home%20Page%20Caching.png" />
+
 ---
 
 #### 7.2 Availabilities
@@ -916,6 +917,7 @@ The first implementation was focused on the features: Upcoming Sessions, Your Go
 | Connectivity lost | No invalidation — stale L1 continues serving the UI |
 
 <img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Availabilities%20Caching.png" />
+
 ---
 
 ## Additional Info
