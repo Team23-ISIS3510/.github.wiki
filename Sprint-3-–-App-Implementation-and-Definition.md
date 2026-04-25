@@ -1035,6 +1035,10 @@ This prevents previous-user sensitive data from leaking into a new session.
 | **Error handling** | Uses a Sealed Class `CoursesState` to exhaustively handle `Loading`, `Success`, and `Error` cases. This prevents the UI from entering inconsistent states and ensures the "Offline" banner is displayed only when the `isOffline` flag is verified. |
 | **Code location** | `features/courses/presentation/CoursesViewModel.kt` → `_coursesState`, `coursesState` · `features/courses/presentation/CoursesScreen.kt` |
 
+
+<img width="100%" alt="CourseMultiThreading" src="https://github.com/user-attachments/assets/91d7beda-634d-408d-85ea-806e7f13e4ff" />
+
+
 ---
 
 ### Profile Identity
@@ -1062,6 +1066,10 @@ This prevents previous-user sensitive data from leaking into a new session.
 | **Threading model** | Uses JVM-level synchronization to protect shared memory across **Main** and **IO** threads. |
 | **Error handling** | Prevents race conditions during cache eviction. If two threads try to insert a bitmap simultaneously, the lock ensures they are serialized, preventing memory corruption or null-pointer hits. |
 | **Code location** | `core/cache/InMemoryCache.kt` → `@Synchronized put()`, `get()` |
+
+<img width="100%" alt="ProfileMultiThreading" src="https://github.com/user-attachments/assets/9b25bfad-1029-49aa-8aa6-58e28afa6f26" />
+
+
 
 ---
 ## 7. Caching Strategies
@@ -1325,6 +1333,10 @@ Diagram that shows the caching strategy
 | **InMemoryCache** | Generic thread-safe container for high-speed object retrieval | `InMemoryCache.kt` (Lines 29-71) |
 | **ApiResponseCache** | Specialized instances for Courses, Applications, and Approved lists | `ApiResponseCache.kt` (Lines 14-94) |
 | **ServiceLocator** | Singleton registration and initialization for cache instances | `ServiceLocator.kt` (Lines 47-50) |
+
+<img width="100%" alt="Cache1" src="https://github.com/user-attachments/assets/0d6ef472-fb23-46fa-98c6-7a68545912d5" />
+
+
 ---
 
 ## Additional Info
