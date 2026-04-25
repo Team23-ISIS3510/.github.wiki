@@ -564,16 +564,17 @@ This strategy improves offline support, performance, and user privacy.
 
 ### Kotlin
 
+**Owner:** Daniel Camilo Quimbay Velásquez
 ### Relational Local DB (SQLite)
 
 | Requirement Field | Technical Implementation & Specification |
 |:---|:---|
-| **Database Engines** | **Primary:** `DatabaseHelper` (`app_database.db`) <br> **Cache:** `CacheDatabase` (`calico_cache.db`) |
-| **Schema & Entities** | **Business Data:** `courses`, `approved_courses`, `tutor_profile`. <br> **Sync Queues:** `pending_applications`, `pending_availabilities`. |
-| **Data Integrity** | Uses **SQLite Transactions** (`beginTransaction`, `endTransaction`) to ensure atomicity during batch operations and prevent database corruption. |
-| **Multithreading** | All database I/O is offloaded to `Dispatchers.IO` using structured concurrency to avoid blocking the UI thread (Main). |
-| **Sync Strategy** | Implements an **Offline Queue pattern** where pending writes are stored with a timestamp and a `sync_status` flag for eventual connectivity. |
-| **Code Reference** | `ui/screen/DatabaseHelper.kt` (Lines 10-397) · `data/local/CacheDatabase.kt` (Lines 19-146) |
+| **Database Engines** | **Primary:** `DatabaseHelper.kt` (Name: `app_database.db` / Version: 5) <br> **Cache:** `CacheDatabase.kt` (Name: `calico_cache.db` / Version: 2) |
+| **Schema & Entities** | **Courses & Applications:** `courses`, `approved_courses`, `applications`. <br> **Sync Queues:** `pending_applications` (stores course ID and notes) and `pending_availabilities` (stores action types: CREATE, UPDATE, DELETE). |
+| **Data Integrity** | Uses **SQLite Transactions** (`beginTransaction`, `setTransactionSuccessful`, `endTransaction`) in methods like `saveCourses` and `saveApplications` to ensure batch operations are atomic and prevent corruption. |
+| **Multithreading** | All operations are `suspend` functions using `withContext(Dispatchers.IO)`. This offloads heavy I/O from the Main thread to the IO thread pool to maintain 60fps UI performance. |
+| **Sync Strategy** | Implements a **Write-Ahead Offline Queue**. Pending applications are stored in SQLite with a `created_at` timestamp and synced via background workers once `ConnectivityManager` detects internet restoration. |
+| **Code Reference** | `DatabaseHelper.kt` (Lines 10-397) - Primary data management. <br> `CacheDatabase.kt` (Lines 19-146) - Home screen JSON caching and availability sync. |
 
 ---
 
@@ -581,26 +582,26 @@ This strategy improves offline support, performance, and user privacy.
 
 | Requirement Field | Technical Implementation & Specification |
 |:---|:---|
-| **Technology** | **SharedPreferences API** (XML-based) and **Jetpack DataStore** (Protocol Buffers/Preferences). |
-| **Storage Purpose** | Auth tokens (`access_token`), user metadata (`user_email`), and application flags (Theme, Notifications, Sync timestamps). |
-| **Security Layer** | *Optional:* Integration of **EncryptedSharedPreferences** for sensitive tokens using the Android Keystore System. |
-| **Reactivity** | Implementation of **Kotlin Flows** in `UserPreferencesDataStore` to allow the UI to observe preference changes in real-time. |
-| **Token Lifecycle** | Logic for `isTokenValid()` and expiration thresholds to manage session persistence without redundant network calls. |
-| **Code Reference** | `data/datasource/local/TokenManager.kt` · `data/local/UserPreferencesDataStore.kt` |
+| **Technology** | **EncryptedSharedPreferences** (Security Layer) for sensitive tokens and **Jetpack DataStore** for reactive UI settings. |
+| **Storage Purpose** | **Auth Management:** Stores Firebase `ID_TOKEN`, `REFRESH_TOKEN`, and `user_email`. <br> **App State:** Stores `cache_expiry_ms`, `last_sync_time`, and `notifications_enabled`. |
+| **Security Layer** | Uses **AES-256 GCM** encryption via `EncryptedSharedPreferences`. If the keystore becomes corrupted, a fail-safe catch block clears and recreates the file to prevent app crashes. |
+| **Reactivity** | Uses **Kotlin Flows** in `UserPreferencesDataStore.kt`. This allows the UI to observe changes to settings like `last_sync_time` automatically without manual polling. |
+| **Token Lifecycle** | Implements `isTokenValid()` (comparing current time vs. save time) and `isTokenExpiringSoon()` (5-minute threshold) to manage proactive session renewal. |
+| **Code Reference** | `TokenManager.kt` (Lines 8-130) - Token security and validation. <br> `UserPreferencesDataStore.kt` (Lines 32-69) - App settings and sync metadata. |
 
 ---
 
 ### App-Specific File Storage
-*Focuses on unstructured data, internal file management, and system-level auditing.*
 
 | Requirement Field | Technical Implementation & Specification |
 |:---|:---|
-| **File Location** | **Internal Storage** (`context.filesDir`), ensuring data is private to the app and cleared upon uninstallation. |
-| **Managed Content** | **Backups:** JSON snapshots of pending state. <br> **Logs:** Persistent `.txt` files for error tracking and sync history. |
-| **Maintenance Logic** | Automatic cleanup protocols (e.g., `cleanOldBackups`) that maintain a "Rolling Buffer" (keeping only the N most recent files) to prevent storage bloat. |
-| **I/O Management** | Use of `OutputStream` and `BufferedReaders` within `Dispatchers.IO` for memory-efficient file handling of large JSON strings. |
-| **Backup Integrity** | Checksum or timestamp verification to ensure that offline backups are valid before attempting a synchronization with the backend. |
-| **Code Reference** | `data/local/FileManager.kt` (Lines 22-68) |
+| **File Location** | **Internal Storage** (`context.filesDir`), ensuring data is isolated from other apps and automatically cleared upon uninstallation. |
+| **Managed Content** | **Backups:** `/backups/` directory containing JSON snapshots of pending actions as a fail-safe for the DB. <br> **Logs:** `logs.txt` containing timestamped system events for debugging sync cycles. |
+| **Maintenance Logic** | **Automatic Cleanup:** The `cleanOldBackups(maxFiles = 5)` method ensures storage is not bloated by keeping only the 5 most recent JSON snapshots. |
+| **I/O Management** | File operations use `File.appendText()` and `File.writeText()` within `Dispatchers.IO` blocks. This ensures large log files or backup strings don't cause "Application Not Responding" (ANR) errors. |
+| **Backup Integrity** | The `saveBackup()` method uses timestamp-based naming (`pending_${System.currentTimeMillis()}.json`) to prevent overwriting critical historical data before sync. |
+| **Code Reference** | `FileManager.kt` (Lines 22-68) - Log and backup management. |
+
 
 ---
 ## 6. Multithreading Strategies
