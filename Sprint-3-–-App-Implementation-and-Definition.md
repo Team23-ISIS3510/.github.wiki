@@ -488,7 +488,22 @@ Reconnect to internet:
 | **Storage type**           | **SharedPreferences** for current settings (small key-value state) + **private local file** for audit/event history.                                                                                                                                                                                                                                                                                          |
 | **Stored data type**       | Scalars in `SharedPreferences` (`String`, `bool`) and newline/appended text records in local file (`timestamp`, `reason`, destination, location, result/error).                                                                                                                                                                                                                                               |
 
-**Suggested evidence to add (diagram/screenshots):**
+Sequence Diagram of eventual connectivity: 
+
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/1a5a7c7e-9bd5-40b5-b54e-3a5f6a8d36d5" />
+
+App: 
+
+
+Connect it with internet: 
+
+<img width="25%" alt="image" src="https://github.com/user-attachments/assets/f69408a7-4200-47fb-8a6b-41b150b6608d" />
+
+
+Without internet connection
+
+<img width="25%" height="1600" alt="image" src="https://github.com/user-attachments/assets/1d99d246-653b-41cb-bd23-507a1e535184" />
+
 
 1. Sequence diagram: `Sensor stream -> MotionAlertCoordinator -> send alert -> success/failure logging`.
 2. Screenshot: motion alert configuration form (values saved).
