@@ -651,6 +651,15 @@ Courses feature after syncing when internet connection is re-stablished:
 | **Storage type** | **LruCache (Memory)** for high-speed access + **Internal App-Specific Storage (Disk)** for persistence. This satisfies the requirement for "Manual Cache Structures" and "App-Specific Files." |
 | **Stored data type** | `Bitmap` (in Memory) and `ByteArray/File` (on Disk). Binary data is handled via `InputStream.copyTo(FileOutputStream)` to ensure memory efficiency during the write process. |
 
+<img width="4192" height="4962" alt="Feature4EvCKmilo" src="https://github.com/user-attachments/assets/20baf022-ee11-4494-b5a8-ba2769b48393" />
+
+
+Profile feature without connection:
+
+<img width="610" height="1356" alt="image" src="https://github.com/user-attachments/assets/1116993e-641f-434c-a227-d09abc870bbf" />
+
+As shown, the profile image is displayed even without connection if its saved on the device in some of the 3 options of storage.
+
 ---
 
 ## 5. Local Storage Strategies
