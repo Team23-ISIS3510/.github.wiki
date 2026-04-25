@@ -622,6 +622,9 @@ Logout flow clearing motion preferences/log for privacy.
 | **Storage type** | **SQLite (Relational)**. This is required because each pending application needs metadata (Course ID, Timestamp, Sync Status) that must survive a device reboot. |
 | **Stored data type** | **Relational Table:** `course_id (TEXT)`, `application_data (TEXT/JSON)`, `sync_status (BOOLEAN)`, `created_at (INTEGER)`. |
 
+<img width="3643" height="4996" alt="Feature3EvCKmilo" src="https://github.com/user-attachments/assets/ffe4bc1c-972c-47cc-bd10-38ac35bcc38f" />
+
+
 ---
 
 #### Feature 4 — Profile View with Triple-Layer Cache
