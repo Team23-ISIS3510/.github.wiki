@@ -421,9 +421,10 @@ The BQ is answered with the core metric:
 | **Storage type**           | **SQLite (`sqflite`)** via `AppDatabaseService`, because this feature needs stable keyed lookups by `student_id`, structured payload persistence, and timestamp metadata.                                                                                                                                                                                                         |
 | **Stored data type**       | `payload` JSON (`List<Map<String, dynamic>>`) + `last_updated` epoch milliseconds. Serialized with `jsonEncode`, restored with `jsonDecode`, then mapped back to `SessionEntity`.                                                                                                                                                                                                 |
 
-**Suggested evidence to add (diagram/screenshots):**
+Sequence Diagram of eventual connectivity: 
 
-1. Sequence diagram: `HomeScreen -> HomeController -> StudentTutoringRepositoryImpl.getUpcomingSessions() -> API -> SQLite upsert/fallback`.
+<img width="1600" height="1230" alt="image" src="https://github.com/user-attachments/assets/b93be6f2-d34f-4224-b59b-0cc3fc402fd6" />
+
 2. Screenshot (online): Upcoming sessions list populated from remote.
 3. Screenshot (offline with cache): Home showing cached sessions + offline/cached indicator.
 4. Screenshot (first-run offline): empty/error state when there is no previous cache.
