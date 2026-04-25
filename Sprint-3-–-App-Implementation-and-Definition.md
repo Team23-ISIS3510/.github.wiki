@@ -44,7 +44,17 @@ Our solution is a Centralized Peer-Tutoring Marketplace that replaces informal n
 
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
-> **Question:** Does the average homepage load time exceed the performance threshold of 2 seconds, and in what percentage of sessions is this target not met??
+> **Question:** Does the average homepage load time exceed the performance threshold of 2 seconds, and in what percentage of sessions is this target not met?
+
+---
+
+#### Type of BQ
+
+This is a **Type 1 Business Question (App Telemetry & Performance Monitoring)** because it:
+- Measures application performance through homepage load time
+- Uses internal telemetry data collected from user sessions
+- Evaluates whether the system meets a defined performance threshold (2 seconds)
+- Helps identify stability and performance issues that impact user perception
 
 ---
 
