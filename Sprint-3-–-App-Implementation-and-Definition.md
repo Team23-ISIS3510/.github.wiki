@@ -270,7 +270,6 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 #### Type of BQ
 
 This is a **Type \*** Business Question because it encompasses a mix nature of several categories:
-- **Type 1 (Telemetry):** It monitors the stability of the scheduling system and identifies "Short-Notice" events that impact system reliability.
 - **Type 2 (UX Improvement):** By analyzing cancellation behavior during high-stress exam weeks, it helps refine notifications or reminders to support the user's academic context.
 - **Type 4 (Benefits from Data):** It evaluates the effectiveness of the **deposit-based policy** (financial friction) in protecting revenue and tutor availability, allowing the business to optimize profit by reducing lost opportunity costs.
 
@@ -280,30 +279,27 @@ This is a **Type \*** Business Question because it encompasses a mix nature of s
 
 For each tutoring session scheduled within the defined "Exam Week" cohorts, a performance record is processed containing:
 
-- **Policy Compliance:** A binary flag indicating if a deposit was successfully captured (`is_confirmed`).
+- **Policy Compliance:** A binary flag in the payment entity related to the session indicating if a deposit was successfully captured (`paid`).
 - **Cancellation Latency:** The time delta in hours between `cancellation_timestamp` and `scheduled_start_time`.
-- **Temporal Context:** Metadata identifying the session as part of an "Exam Week" via a join with the academic calendar.
 
-The BQ is answered with two core metrics:
+The BQ is answered with the core metric:
 1. **Late Attrition Rate** — The percentage of confirmed sessions where cancellation occurred within the < 12h window.
-2. **Policy Resilience** — Whether the deposit successfully discouraged cancellations compared to baseline non-exam weeks.
 
 ---
 
 #### Processing Steps (High-Level Summary)
 
 1. **Ingestion & Filtering:** Read raw `tutoring_sessions` from the data source, filtering for sessions with `status = 'cancelled'`.
-2. **Temporal Alignment:** Join with the `academic_calendar` dataset to isolate sessions occurring during exam windows.
-3. **Data Cleansing:** Exclude system-generated cancellations (e.g., payment failures) to focus strictly on **User-Initiated Attrition**.
-4. **Latency Calculation:** Compute the cancellation window per session:
+2. **Data Cleansing:** Exclude system-generated cancellations (e.g., payment failures) to focus strictly on **User-Initiated Attrition**.
+3. **Latency Calculation:** Compute the cancellation window per session:
    $$Latency = \frac{StartTime - CancellationTime}{3600000}$$
-5. **Categorization:** Flag sessions where $Latency \leq 12$.
-6. **Aggregation:**
+4. **Categorization:** Flag sessions where $Latency \leq 12$.
+5. **Aggregation:**
    - `total_confirmed_sessions`: Count of all sessions with a deposit in the window.
    - `critical_cancellations`: Count of sessions cancelled with $\leq 12$ hours notice.
-7. **Final Computation:**
+6. **Final Computation:**
    - `late_cancellation_rate = (critical_cancellations / total_confirmed_sessions) * 100`
-8. **Output:** Return BQ14 result via `GET /analytics/cancellation-policy-impact`.
+7. **Output:** Return BQ14 result in the dasboard via `GET /analytics/dashboard`.
 
 ---
 
@@ -326,13 +322,9 @@ The BQ is answered with two core metrics:
 |-------|----------|
 | **Bronze** | Raw `tutoring_sessions` and `payments` collections with status and timestamps. |
 | **Silver** | Latency calculation ($StartTime - CancelTime$) + Academic Calendar join. |
-| **Gold** | AGGREGATE → SHAPE → SERVE `GET /analytics/cancellation-policy-impact` → Dashboard Gauge Chart. |
+| **Gold** | AGGREGATE → SHAPE → SERVE `GET /analytics/dashboard` → Metrics displayed on the dashboard. |
 
 ---
-
-### Pipeline Diagram
-
-<img width="688" height="1843" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/bq14_pipeline_cancellation_logic.png" />
 
 ## 3. All the Features in Each App
 
