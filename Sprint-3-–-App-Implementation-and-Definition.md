@@ -1098,6 +1098,10 @@ This prevents previous-user sensitive data from leaking into a new session.
 | **Why ArrayMap over HashMap** | At n ≤ 10, binary search (≤ 4 ops on contiguous memory) outperforms hashing (hash computation + bucket lookup + pointer dereference). Memory footprint is 3× smaller. The sorted invariant also makes the structure self-documenting — iteration order is predictable |
 | **Why ArrayMap over LRUCache** | No eviction needed — `_sessionCountCache` is rebuilt from scratch on every data reload and nulled explicitly; `_inMemoryPatch` holds at most one entry per user. LRU overhead (reordering on access) would add complexity with no benefit |
 
+### Summary for the two previous strategies: 
+<img width="348" height="600" alt="image" src="https://github.com/user-attachments/assets/29152cf8-fce6-4245-9395-58a9680125c1" />
+
+
 
 ### Cache 3 — Your go-to tutor
 **Owner:** Maria Lucia Benavides Domínguez
