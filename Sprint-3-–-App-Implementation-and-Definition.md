@@ -693,6 +693,7 @@ The first implementation was focused on the features: Upcoming Sessions, Your Go
 | **Error handling** | `HomeUiState` is a sealed class with `Loading`, `Success(data)`, and `Error(message)` subclasses. The ViewModel always emits `Loading` first, then transitions to `Success` or `Error`. This prevents the UI from ever rendering incomplete data and provides a clear state machine that the composable switches on exhaustively. |
 | **Code location** | `features/home/presentation/HomeViewModel.kt` → `_uiState`, `uiState` · `features/home/presentation/HomeScreen.kt` → `val state by viewModel.uiState.collectAsState()` |
 
+<img width="25%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Multithreading%20Strategies%20%20home%20page.png" />
 ---
 
 ### Availabilities
@@ -720,6 +721,10 @@ The first implementation was focused on the features: Upcoming Sessions, Your Go
 | **Threading model** | The `isActive` guard check runs on **`Dispatchers.Main`** (non-suspending, instant). The queue processing loop runs on **`Dispatchers.IO`** inside `withContext`. Multiple concurrent `syncPendingActions()` calls (e.g., rapid connectivity events) are safely serialized by the guard with zero blocking. |
 | **Error handling** | If an individual API call fails inside the loop, that row is left in `pending_availabilities` and retried on the next `syncPendingActions()` invocation. If the entire sync coroutine is cancelled (user leaves the screen), `syncJob` becomes inactive and the next `NetworkCallback` event starts a fresh sync. No data is ever lost because the queue persists in SQLite across process death. |
 | **Code location** | `features/availability/presentation/AvailabilityViewModel.kt` → `syncJob`, `syncPendingActions()` · `features/availability/data/local/PendingAvailabilityDao.kt` → `getPending()`, `delete()` |
+
+<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Multithreading%20Strategies%20%20availability.png" />
+
+
 
 ---
 
