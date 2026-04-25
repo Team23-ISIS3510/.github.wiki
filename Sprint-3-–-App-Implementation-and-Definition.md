@@ -791,6 +791,77 @@ The first implementation was focused on the features: Upcoming Sessions, Your Go
 
 ---
 
+### Kotlin
+
+### Courses Management
+
+#### Strategy 1 — `withContext(Dispatchers.IO)` for Relational Data Persistence
+**Owner:** Daniel Camilo Quimbay Velásquez
+
+| Field | Content |
+|-------|---------|
+| **How it works** | When loading the catalog or applying for a course, the ViewModel initiates a coroutine. Inside, `withContext(Dispatchers.IO)` shifts execution to the IO thread pool to interact with the SQLite database and the NestJS API. This ensures that complex relational queries (joining available vs. approved courses) and network latency do not block the Main thread. Once the background work is finished, the coroutine automatically resumes on the Main thread to update the UI state. |
+| **Why this over alternatives** | Traditional `Thread` or `AsyncTask` implementations would require manual handlers to return data to the UI, increasing the risk of memory leaks. `withContext` is the idiomatic Kotlin solution for context-shifting, providing a sequential and readable flow while ensuring that expensive I/O operations are offloaded from the frame-rendering thread. |
+| **Threading model** | Starts on **`Dispatchers.Main`**, suspends into **`Dispatchers.IO`** for SQLite/API transactions, and resumes on **`Dispatchers.Main`** for state notification. |
+| **Error handling** | Wrapped in `try/catch` blocks. If the API call fails or the database is locked, the exception is caught and the UI is updated with an `Error` state or falls back to the `isOffline` cached data from the local DB. |
+| **Code location** | `features/courses/data/CoursesRepository.kt` → `fetchCourses()` · `features/courses/presentation/CoursesViewModel.kt` → `loadData()` |
+
+---
+
+#### Strategy 2 — `MutableStateFlow` as a reactive UI bridge
+**Owner:** Daniel Camilo Quimbay Velásquez
+
+| Field | Content |
+|-------|---------|
+| **How it works** | The ViewModel maintains a private `MutableStateFlow<CoursesState>` that defaults to `Loading`. After background tasks complete, the new state (Success or Error) is assigned on the Main thread. The Compose UI observes this via `collectAsState()`. This ensures that any data emitted from the repository layer is safely bridged to the UI, triggering recomposition only when the state actually changes. |
+| **Why this over alternatives** | Unlike `LiveData`, `StateFlow` is native to coroutines and doesn't require a lifecycle owner to be passed into the repository. It provides a more robust and type-safe way to handle UI states in a modern Compose-based architecture compared to manual `runOnUiThread` calls. |
+| **Threading model** | State assignments occur on **`Dispatchers.Main`**. The `StateFlow` mechanism is internally thread-safe, but UI consumption is strictly bound to the Main thread to avoid illegal state exceptions during recomposition. |
+| **Error handling** | Uses a Sealed Class `CoursesState` to exhaustively handle `Loading`, `Success`, and `Error` cases. This prevents the UI from entering inconsistent states and ensures the "Offline" banner is displayed only when the `isOffline` flag is verified. |
+| **Code location** | `features/courses/presentation/CoursesViewModel.kt` → `_coursesState`, `coursesState` · `features/courses/presentation/CoursesScreen.kt` |
+
+---
+
+### Profile Identity
+
+#### Strategy 1 — Parallel Execution via `async/await` for Multi-Source Loading
+**Owner:** Daniel Camilo Quimbay Velásquez
+
+| Field | Content |
+|-------|---------|
+| **How it works** | To populate the Profile view, the app must fetch tutor metadata and a profile image simultaneously. Instead of sequential calls, `viewModelScope.launch` uses `async(Dispatchers.IO)` for each task. Both requests run in parallel. The UI then `await()`s both results. This reduces total load time to the duration of the slowest individual request rather than the sum of all requests. |
+| **Why this over alternatives** | Sequential loading with `withContext` would double the perceived latency. Spawning raw Threads would be resource-heavy and lack structured cancellation. `async` provides the perfect balance of parallel execution and easy synchronization within the same coroutine scope. |
+| **Threading model** | Multiple concurrent tasks are dispatched to the **`Dispatchers.IO`** thread pool. The results are gathered and returned to **`Dispatchers.Main`** using structured suspension. |
+| **Error handling** | Each `deferred.await()` is monitored. If the image fails to load, the metadata can still be displayed using a placeholder avatar, ensuring the entire screen doesn't fail due to a single non-critical resource. |
+| **Code location** | `features/profile/presentation/ProfileViewModel.kt` → `loadProfileData()` |
+
+---
+
+#### Strategy 2 — Defensive Synchronization for Manual LRU Cache
+**Owner:** Daniel Camilo Quimbay Velásquez
+
+| Field | Content |
+|-------|---------|
+| **How it works** | The profile uses a manual `LruCache` to store Bitmaps. Because the cache can be accessed by the Main thread (for rendering) and background threads (for decoding newly downloaded images), all access methods are marked with `@Synchronized`. This creates a monitor lock that ensures only one thread can modify the cache's internal `LinkedHashMap` at a time. |
+| **Why this over alternatives** | Without `@Synchronized`, concurrent access would trigger a `ConcurrentModificationException`. While a `Mutex` could be used, `@Synchronized` is more performant for the millisecond-fast operations required by a memory cache, as it avoids the overhead of coroutine suspension for simple memory writes. |
+| **Threading model** | Uses JVM-level synchronization to protect shared memory across **Main** and **IO** threads. |
+| **Error handling** | Prevents race conditions during cache eviction. If two threads try to insert a bitmap simultaneously, the lock ensures they are serialized, preventing memory corruption or null-pointer hits. |
+| **Code location** | `core/cache/InMemoryCache.kt` → `@Synchronized put()`, `get()` |
+
+---
+
+#### Threading Architecture (Parallel & Context Shift)
+
+```text
+ViewModelScope.launch(Dispatchers.Main)
+│
+├── withContext(Dispatchers.IO) { ... }  ──► [Sequential DB/API Work]
+│
+├── async(Dispatchers.IO) ──► Fetch Metadata ──► await() ──┐
+│                                                           ├──► Update MutableStateFlow
+└── async(Dispatchers.IO) ──► Fetch Bitmap   ──► await() ──┘    (Main Thread)
+
+---
+
 ## 7. Caching Strategies
 
 ### Flutter
