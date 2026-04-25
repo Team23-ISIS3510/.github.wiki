@@ -564,66 +564,52 @@ This strategy improves offline support, performance, and user privacy.
 
 ### Kotlin
 
-#### 5.1 Home Page
-**Owner:** Nikol Katherin Rodriguez Ortiz
-
-| Technology | Why chosen | Access pattern | Persistence |
-|------------|------------|----------------|-------------|
-| **LinkedHashMap (In-Memory — L1)** | Nanosecond-speed access for UI recompositions. LRU eviction with max 20 entries. Zero I/O cost — checked before any disk or network operation. | `cache[key]` · `cache.put(key, value)` | Session-only — cleared on process death |
-| **SQLite (`cache_home` — L2)** | Persistent fallback that survives app restarts. Stores the full API response as JSON with a timestamp for TTL validation. Allows the app to display data immediately with no network call. | `SELECT * WHERE id=1` · `INSERT OR REPLACE INTO cache_home` | 5-minute TTL — refreshed on every successful API call |
-
-**Table schema — `cache_home`:**
-
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | INTEGER PRIMARY KEY | Single-row cache (always `id = 1`) |
-| `json_data` | TEXT | Full API response serialized as JSON |
-| `timestamp` | INTEGER | Unix timestamp of last update — used for TTL check |
-
-**Read policy:**
-
-| Step | Source | Condition |
-|------|--------|-----------|
-| 1 | L1 MemoryCache | Key present in `LinkedHashMap` |
-| 2 | L2 SQLite | L1 miss → query `cache_home`, check TTL |
-| 3 | API | L2 miss or TTL expired and device is online |
-| Fallback | L2 SQLite (stale) | API fails or device is offline |
-
-> **TTL policy:** `isFresh = System.currentTimeMillis() - timestamp < 300_000` (5 minutes, configurable)
-
-<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Local%20storage%20stratregy%20diagram%20home.png" />
 ---
 
-#### 5.2 Availabilities
-**Owner:** Nikol Katherin Rodriguez Ortiz
+#### Relational Local DB (SQLiteOpenHelper)
 
-| Technology | Why chosen | Access pattern | Persistence |
-|------------|------------|----------------|-------------|
-| **LinkedHashMap (In-Memory — L1)** | Holds the currently loaded availability list for instant UI access. Invalidated on every successful mutation (create / edit / delete). Prevents redundant SQLite reads during the same session. | `cache[key]` · `cache.put(key, value)` | Session-only — cleared on process death |
-| **SQLite (`pending_availabilities`)** | Persistent offline mutations queue that survives app restarts and process death. Needs FIFO ordering by `created_at` and typed `action_type` per row — impossible to query correctly with a key-value store. | `SELECT * ORDER BY created_at ASC` · `DELETE WHERE id=?` | Until each row is successfully synced with the backend |
+This layer handles complex, structured data and persistence for the offline synchronization engine. It is split into two specialized databases to separate business logic from UI caching.
 
-**Table schema — `pending_availabilities`:**
+| Component | Technical Specification |
+|:---|:---|
+| **Primary Database** | `DatabaseHelper.kt` (Name: `app_database.db` / Version: 5) |
+| **Cache Database** | `CacheDatabase.kt` (Name: `calico_cache.db` / Version: 2) |
+| **Tables & Schema** | **`courses`**: `api_id`, `title`, `description`, `category`<br>**`pending_applications`**: `course_id`, `notes`, `created_at` (Offline Queue)<br>**`cache_home`**: `id` (PK), `json_data`, `timestamp` |
+| **Thread Safety** | Uses `SQLiteDatabase` transactions (`beginTransaction`, `setTransactionSuccessful`) to ensure atomicity. All methods are executed within `withContext(Dispatchers.IO)` to prevent Main thread blocking. |
+| **Key Operations** | `saveCourses(list)` (Batch Insert), `getPendingApplications()` (Queue retrieval), `saveCache(key, json)` (Home screen persistence). |
+| **Code Reference** | `ui/screen/DatabaseHelper.kt` (Lines 10-397) · `data/local/CacheDatabase.kt` (Lines 19-146) |
 
-| Column | Type | Description |
-|--------|------|-------------|
-| `id` | INTEGER PRIMARY KEY AUTOINCREMENT | Unique row identifier |
-| `availability_json` | TEXT | Full availability object serialized as JSON |
-| `action_type` | TEXT | `CREATE` / `UPDATE` / `DELETE` |
-| `availability_id` | TEXT | Server ID or `local-{timestamp}` if not yet synced |
-| `created_at` | INTEGER | Unix timestamp — determines FIFO processing order |
-
-**Queue behavior:**
-
-| State | Action |
-|-------|--------|
-| Device offline — any mutation | Row inserted with `local-{timestamp}` as ID, UI updated optimistically |
-| Connectivity restored | `syncPendingActions()` reads all rows `ORDER BY created_at ASC` |
-| Sync success | Row deleted, `local-{timestamp}` replaced with real server ID |
-| Sync failure | Row kept in table — retried on next connectivity event |
-
-<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Local%20storage%20stratregy%20diagram%20availabilits.png" />
 ---
 
+#### Encrypted Shared Preferences (Security Layer)
+
+Critical for security compliance, this layer ensures that sensitive authentication data is not stored in plain text, protecting against unauthorized access on rooted devices.
+
+| Component | Technical Specification |
+|:---|:---|
+| **Technology** | **Jetpack Security** (`EncryptedSharedPreferences`) |
+| **Encryption Scheme** | **Master Key:** AES256-GCM (Stored in Android Keystore)<br>**Key Encryption:** AES256-SIV<br>**Value Encryption:** AES256-GCM |
+| **Stored Credentials** | `KEY_ID_TOKEN` (Firebase), `KEY_REFRESH_TOKEN`, `KEY_EMAIL`, `KEY_EXPIRES_IN` |
+| **Validation Logic** | Implements `isTokenValid()` and `isTokenExpiringSoon()` (5-minute threshold) to trigger proactive silent renewals before API calls fail. |
+| **Resilience** | Automatic Error Recovery: If the encrypted file is corrupted (e.g., Keystore update), the system catches the exception, clears the file, and recreates the encrypted instance. |
+| **Code Reference** | `data/datasource/local/TokenManager.kt` (Lines 8-130) |
+
+---
+
+#### App-Specific File Storage (FileManager)
+
+Used for unstructured data and persistence that must survive app updates but remain private to the application.
+
+| Component | Technical Specification |
+|:---|:---|
+| **Storage Type** | **Internal Storage** (`context.filesDir`) |
+| **Target Directories** | `/backups/`: JSON copies of pending actions.<br>`logs.txt`: Internal system audit logs for debugging. |
+| **Persistence Logic** | Uses `File.appendText()` for logging and `File.writeText()` for backups. All file I/O is wrapped in `try-catch` blocks and dispatched to the IO thread pool. |
+| **Maintenance** | **Automatic Cleanup:** The `cleanOldBackups()` method sorts files by timestamp and retains only the 5 most recent backups to manage storage space efficiently. |
+| **DataStore Integration** | Uses **Jetpack DataStore** for reactive preferences (`cache_expiry_ms`, `last_sync_time`) using a Flow-based architecture. |
+| **Code Reference** | `data/local/FileManager.kt` (Lines 22-68) · `data/local/UserPreferencesDataStore.kt` (Lines 32-69) |
+
+---
 ## 6. Multithreading Strategies
 
 ### Flutter
