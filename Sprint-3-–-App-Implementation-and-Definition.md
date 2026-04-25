@@ -1343,6 +1343,6 @@ Diagram that shows the caching strategy
 
 **APK Link (Flutter):** https://appdistribution.firebase.google.com/testerapps/1:1056254794426:android:a6657b597388a2d7188083/releases/2ga5b08b0s0v8?utm_source=firebase-console
 
-**APK Link (Kotlin):**
+**APK Link (Kotlin):** https://appdistribution.firebase.google.com/testerapps/1:1056254794426:android:7d1c09752dcd0486188083/releases/50m8ro4tq8duo?utm_source=firebase-console
 
 **Ethics video:** https://youtu.be/gTEPZZqC3DU
