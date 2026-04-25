@@ -241,7 +241,6 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 
 ### Flutter
 
-
 ### Feature 1 — Profile Edit with Offline Queue
 **Owner:** Paola Catherine Jimenez Jaque
 
@@ -253,6 +252,9 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 | **Caching strategy** | Full profile JSON cached after every successful API call. No TTL, invalidated explicitly when a successful PATCH returns. Cache hit shows an orange *"Showing saved data"* badge. |
 | **Storage type** | **SharedPreferences**, ideal for a single small JSON object per user. Hive or SQLite would be overkill here. |
 | **Stored data type** | `String` (JSON). Serialized via `jsonEncode(profile.toJson())`, deserialized via `UserProfile.fromJson(jsonDecode(stored))`. |
+
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/977384f0-2cc3-405d-b7ca-f405fbf2dbcf" />
+
 
 ---
 
@@ -268,6 +270,9 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 | **Storage type** | **Hive**, stores multiple entries (one per courseId) efficiently. Simpler than SQLite for a key-value structure with no relational needs. |
 | **Stored data type** | `String` (JSON with shape `{"tutors": [...], "cachedAt": "ISO8601"}`). Deserialized via `AvailableTutorModel.fromJson()`. |
 
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/d0f62e77-375c-4672-b104-e149ec2d6b15" />
+
+
 ---
 
 ### Feature 3 — Offline Session Booking Queue 
@@ -281,6 +286,8 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 | **Caching strategy** | No TTL, rows kept until synced. `synced = true` acts as the invalidation flag. Audit trail preserved after sync. |
 | **Storage type** | **SQLite via Drift**, structured relational data with sync state that needs querying (`WHERE synced = false`). SharedPreferences can't query by field; Hive lacks type-safe queries. |
 | **Stored data type** | Typed Drift columns, `TextColumn`, `DateTimeColumn`, `IntColumn`, `BoolColumn`. No manual serialization needed; Drift handles all type mapping automatically. |
+
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/edc86894-536e-473a-a923-9b4f25f66ec0" />
 
 ### Kotlin
 
