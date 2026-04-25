@@ -113,7 +113,7 @@ The BQ is answered with two outcomes:
 #### Pipeline Diagram
 
 
-<img width="688" height="1843" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/bq15_pipeline_bronze_silver_gold.png" />
+<img width="35%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/bq15_pipeline_bronze_silver_gold.png" />
 
 ---
 ### BQ8
@@ -205,7 +205,7 @@ The BQ is answered with two outcomes:
 ###@ Pipeline Diagram
 
 
-<img width="688" height="1843" alt="image" src="https://github.com/user-attachments/assets/a63c7b49-1206-4da4-b039-e1ff8c08a318" />
+<img width="35%" alt="image" src="https://github.com/user-attachments/assets/a63c7b49-1206-4da4-b039-e1ff8c08a318" />
 
 -----
 
@@ -615,19 +615,19 @@ Logout flow clearing motion preferences/log for privacy.
 | **Storage type** | **SQLite (Relational)**. This is required because each pending application needs metadata (Course ID, Timestamp, Sync Status) that must survive a device reboot. |
 | **Stored data type** | **Relational Table:** `course_id (TEXT)`, `application_data (TEXT/JSON)`, `sync_status (BOOLEAN)`, `created_at (INTEGER)`. |
 
-<img width="3643" height="4996" alt="Feature3EvCKmilo" src="https://github.com/user-attachments/assets/ffe4bc1c-972c-47cc-bd10-38ac35bcc38f" />
+<img width="35%" alt="Feature3EvCKmilo" src="https://github.com/user-attachments/assets/ffe4bc1c-972c-47cc-bd10-38ac35bcc38f" />
 
 Courses feature when disable wifi connection:
 
-<img width="610" height="1356" alt="image" src="https://github.com/user-attachments/assets/76d602df-7e08-48f6-a002-8e77f16fbce2" />
+<img width="35%" alt="image" src="https://github.com/user-attachments/assets/76d602df-7e08-48f6-a002-8e77f16fbce2" />
 
 Courses feature after applying to a course without internet connection:
 
-<img width="610" height="1356" alt="image" src="https://github.com/user-attachments/assets/365044d6-e11f-4799-9b5a-8921b47e7253" />
+<img width="35%" alt="image" src="https://github.com/user-attachments/assets/365044d6-e11f-4799-9b5a-8921b47e7253" />
 
 Courses feature after syncing when internet connection is re-stablished:
 
-<img width="1220" height="2712" alt="image" src="https://github.com/user-attachments/assets/91bb742f-701f-4f0a-9a1a-d0299c9c7709" />
+<img width="35%" alt="image" src="https://github.com/user-attachments/assets/91bb742f-701f-4f0a-9a1a-d0299c9c7709" />
 
 
 ---
@@ -644,12 +644,12 @@ Courses feature after syncing when internet connection is re-stablished:
 | **Storage type** | **LruCache (Memory)** for high-speed access + **Internal App-Specific Storage (Disk)** for persistence. This satisfies the requirement for "Manual Cache Structures" and "App-Specific Files." |
 | **Stored data type** | `Bitmap` (in Memory) and `ByteArray/File` (on Disk). Binary data is handled via `InputStream.copyTo(FileOutputStream)` to ensure memory efficiency during the write process. |
 
-<img width="4192" height="4962" alt="Feature4EvCKmilo" src="https://github.com/user-attachments/assets/20baf022-ee11-4494-b5a8-ba2769b48393" />
+<img width="35%" alt="Feature4EvCKmilo" src="https://github.com/user-attachments/assets/20baf022-ee11-4494-b5a8-ba2769b48393" />
 
 
 Profile feature without connection:
 
-<img width="610" height="1356" alt="image" src="https://github.com/user-attachments/assets/1116993e-641f-434c-a227-d09abc870bbf" />
+<img width="35%" alt="image" src="https://github.com/user-attachments/assets/1116993e-641f-434c-a227-d09abc870bbf" />
 
 As shown, the profile image is displayed even without connection if its saved on the device in some of the 3 options of storage.
 
@@ -802,7 +802,7 @@ This prevents previous-user sensitive data from leaking into a new session.
 | **Key Logic** | `isTokenValid()` and `isTokenExpiringSoon()` to manage session longevity. |
 | **Location** | `app/src/main/java/com/calico/tutor/data/datasource/local/TokenManager.kt` (Lines 8-130) |
 
-<img width="5522" height="8192" alt="LocalStorageCourses" src="https://github.com/user-attachments/assets/f5c73c1f-20ab-4907-8ad3-f7b0a5144198" />
+<img width="35%" alt="LocalStorageCourses" src="https://github.com/user-attachments/assets/f5c73c1f-20ab-4907-8ad3-f7b0a5144198" />
 
 ---
 
@@ -837,7 +837,7 @@ This prevents previous-user sensitive data from leaking into a new session.
 | **Key Methods** | `updateLastSyncTime()`, `setNotificationsEnabled()`. |
 | **Location** | `app/src/main/java/com/calico/tutor/data/local/UserPreferencesDataStore.kt` (Lines 32-69) |
 
-<img width="5778" height="8192" alt="LocalStorageProfile" src="https://github.com/user-attachments/assets/c0fbdcc7-57e0-4c2d-bd13-1fc4ded28645" />
+<img width="35%" alt="LocalStorageProfile" src="https://github.com/user-attachments/assets/c0fbdcc7-57e0-4c2d-bd13-1fc4ded28645" />
 
 
 ---
@@ -990,8 +990,6 @@ This prevents previous-user sensitive data from leaking into a new session.
 
 
 
-
-
 ---
 
 #### Strategy 3 — `ConnectivityManager.NetworkCallback` + coroutine for reactive sync
@@ -1086,7 +1084,7 @@ This prevents previous-user sensitive data from leaking into a new session.
 
 ---
 
-### Cache 2 — ArrayMap (`array_map.dart`)
+### Cache 2 — ArrayMap (`array_map.dart`) 
 **Owner:** Paola Catherine Jimenez Jaque
 
 | Field | Content |
@@ -1129,16 +1127,16 @@ A **two-tier** approach:
 
 **Why LRU + TTL (L1):** bounded memory and time-bound freshness for repeated `(studentId, courseId)` lookups in the same session, without unbounded growth of heap structures.
 
-<img width="726" height="401" alt="image" src="https://github.com/user-attachments/assets/89d3e633-e5e5-45b0-bab0-db4e44ca95d8" />
-<img width="726" height="506" alt="image" src="https://github.com/user-attachments/assets/c016b0bb-c5d4-433f-a4c7-fac6e18f09ca" />
+<img width="35%" alt="image" src="https://github.com/user-attachments/assets/89d3e633-e5e5-45b0-bab0-db4e44ca95d8" />
+<img width="35%" alt="image" src="https://github.com/user-attachments/assets/c016b0bb-c5d4-433f-a4c7-fac6e18f09ca" />
 
 
 App
-<img width="1080" height="1347" alt="image" src="https://github.com/user-attachments/assets/b1ae5dab-ca45-4214-bb7f-7eb6b45b1d7b" />
+<img width="35%" alt="image" src="https://github.com/user-attachments/assets/b1ae5dab-ca45-4214-bb7f-7eb6b45b1d7b" />
 
 
 Diagram of how the caching strategy works: 
-<img width="1507" height="771" alt="image" src="https://github.com/user-attachments/assets/b8f90dee-3811-4026-b7d7-e3043e31fafe" />
+<img width="35%" alt="image" src="https://github.com/user-attachments/assets/b8f90dee-3811-4026-b7d7-e3043e31fafe" />
 
 
 #### Expected impact
@@ -1184,10 +1182,10 @@ A **two-tier** approach (remote-first with local fallback):
 - **Correctness:** session list is re-derived on each successful refresh (filter “future”, sort by start time) before being persisted, ensuring consistency with the UI.
 
 App: 
-<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/a8f0c5ca-ffdf-4491-ba86-a75168201f02" />
+<img width="35%" alt="image" src="https://github.com/user-attachments/assets/a8f0c5ca-ffdf-4491-ba86-a75168201f02" />
 
 Diagram that shows the caching strategy
-<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/1df21fcf-621f-4913-a242-d26ffc00186c" />
+<img width="35%" alt="image" src="https://github.com/user-attachments/assets/1df21fcf-621f-4913-a242-d26ffc00186c" />
 
     
 ---
@@ -1220,15 +1218,15 @@ A **process-local memory mirror** plus **persisted key-value storage** (not an L
 
 **Why this pattern:** alert settings are **low cardinality** (one active configuration set), **read often** by UI and services, and **must survive restarts** — a full LRU layer would add complexity without benefit. Clearing on logout is handled elsewhere in the coordinator flow (see **§5** privacy notes); this section only covers the **cache-like** read path.
 
-<img width="636" height="143" alt="image" src="https://github.com/user-attachments/assets/f548f78d-84fc-4744-ab94-d1408dbc94cd" />
-<img width="584" height="344" alt="image" src="https://github.com/user-attachments/assets/95202c51-5ffe-4ed5-bdb6-465a9da863eb" />
+<img width="35%"alt="image" src="https://github.com/user-attachments/assets/f548f78d-84fc-4744-ab94-d1408dbc94cd" />
+<img width="35%" alt="image" src="https://github.com/user-attachments/assets/95202c51-5ffe-4ed5-bdb6-465a9da863eb" />
 
 
 App: 
-<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/cfa20617-8c36-4513-acd7-1c42ca848411" />
+<img width="35%" alt="image" src="https://github.com/user-attachments/assets/cfa20617-8c36-4513-acd7-1c42ca848411" />
 
 Diagram that shows the caching strategy
-<img width="1193" height="1032" alt="image" src="https://github.com/user-attachments/assets/0ae88a36-ca94-49aa-9845-1456506f11f3" />
+<img width="35%" alt="image" src="https://github.com/user-attachments/assets/0ae88a36-ca94-49aa-9845-1456506f11f3" />
 
 #### Results / expected impact
 
