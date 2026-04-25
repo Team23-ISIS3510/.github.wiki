@@ -474,83 +474,38 @@ The BQ is answered with the core metric:
 ## 5. Local Storage Strategies
 
 ### Flutter
+
 **Owner:** Maria Lucia Benavides Domínguez
 
 #### Local Storage Strategy
 
-The app uses 3 local storage strategies depending on the type of data and the required behavior.
+The app uses three complementary local-storage strategies in the features of your go to tutor, alert motion and Upcomming sessions. Each one was chosen based on data shape, query needs, and offline behavior.
 
-#### 5.1 SharedPreferences (Key-Value)
+| Technology                    | Feature / data stored                                                                                                                      | Why chosen                                                                                                                                                                                     | Access pattern                                                                                                               | Persistence / invalidation                                                                 |
+| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
+| **SharedPreferences**        | Motion alert configuration: `alertEmail`, `studentName`, `location`, `isEnabled`                                                          | Small, low-cardinality user settings. Fast key-value reads/writes with minimal overhead; no relational queries required.                                                                     | `load()` / `save()` / `clear()` in `motion_alert_preferences.dart` using scalar keys.                                      | Persists across app restarts. Cleared on logout for privacy.                              |
+| **SQLite (`sqflite`)**       | Offline fallback cache for **Upcoming Sessions** and **Your Go-To Tutor**                                                                  | Structured cache entries keyed by user context (`student_id`, `course_id`) with deterministic lookup. Supports remote-first + local-fallback behavior when network/API calls fail.          | `upsert()` on successful remote response, `queryOne()` on failure. Tables: `cache_upcoming_sessions`, `cached_go_to_tutor`. | Persists until replaced by newer remote data or cleared on logout (`clearAll()`).         |
+| **Private local files**      | Motion alert event history log (timestamp, reason, destination email, location, success/failure, error)                                   | Append-only audit trail is simpler and cheaper as a file than as relational rows. No complex filtering or joins required.                                                                    | Append event on each alert attempt; clear file on logout.                                                                    | Persists locally for history/audit until explicit cleanup.                                |
 
-Used for small and simple user settings that must persist between app restarts.
+#### Upcoming Sessions strategy (clear flow)
 
-**Used for:**
-- Motion emergency alert configuration
-- Alert email
-- Student name
-- Location
-- Enabled/disabled status
+- **Remote-first:** `getUpcomingSessions(studentId)` requests the full list from backend via `_sessions.getStudentSessions(studentId)`.
+- **Derivation before persistence:** repository filters `startDateTime > now` and sorts by start date.
+- **SQLite write shape:** stores one row in `cache_upcoming_sessions` (`AppDatabaseService.tableUpcomingSessions`) with `student_id`, `payload` (JSON), and `last_updated` (epoch ms).
+- **Offline fallback:** if remote fails, reads by `student_id`, decodes `payload`, and returns `CachedResult(..., isFromCache: true)`. If row is missing (first offline run), it rethrows.
+- **Code location:** `lib/features/home/data/repositories/student_tutoring_repository_impl.dart` → `getUpcomingSessions()`, `_safeUpsert()`, `_readUpcomingSessionsCache()`.
 
-**Why:** It provides fast access for lightweight data and is ideal for user preferences.
+#### Privacy decision
 
-> **Important:** Sensitive alert preferences are cleared on logout for privacy.
+Because motion-alert data is sensitive (email, location, timestamps), logout cleanup always:
 
-#### 5.2 SQLite (Local Database)
+- Stops active monitoring
+- Clears motion settings from SharedPreferences
+- Deletes local alert-history file
 
-Used for structured data that requires querying, ordering, and offline fallback.
+This prevents previous-user sensitive data from leaking into a new session.
 
-**Used for:**
-- Upcoming sessions
-- Availability for the next 4 hours
-- "Your go-to tutor"
-- Profile offline fallback
-
-**Why:** It allows remote-first loading with local cache support when there is no internet connection.
-
-**Behavior:**
-- If internet is available → fetch from API and update cache
-- If internet fails → load cached local data
-
-This improves offline experience and avoids losing access to important information.
-
-#### 5.3 Local Files (Private App Storage)
-
-Used for append-only historical records that do not require relational queries.
-
-**Used for:**
-- Motion alert history log
-
-**Stored data:**
-- Timestamp
-- Reason
-- Destination email
-- Location
-- Success / failure status
-- Error message (if failed)
-
-**Why:** It is simple and effective for event history and audit tracking.
-
-> **Important:** Alert history is also deleted on logout for privacy protection.
-
-#### Privacy Decision
-
-Because motion alerts contain sensitive data (email, location, timestamps), the app performs cleanup on logout:
-
-- Stop active monitoring
-- Clear SharedPreferences alert settings
-- Delete local alert history file
-
-This prevents old session data from being visible after a new login.
-
-#### Summary
-
-The app combines:
-
-- **SharedPreferences** → small settings and preferences
-- **SQLite** → structured offline-capable feature data
-- **Local Files** → alert history records
-
-This strategy improves offline support, performance, and user privacy.
+---
 
 **Owner:** Paola Catherine Jimenez Jaque
 
