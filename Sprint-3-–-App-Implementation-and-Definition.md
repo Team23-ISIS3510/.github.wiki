@@ -336,13 +336,13 @@ The BQ is answered with the core metric:
 |:---|:---|:---|
 | **Authentication** | **Secure Multi-Provider Auth** | Complete flow supporting Firebase Email/Password and **Google Login**. Implements **EncryptedSharedPreferences** to secure auth tokens and persist sessions. |
 | **User Profile** | **Profile Management** | Dedicated view for tutor identity. Implements a **Triple-Layer Cache Strategy** (Manual LRU Memory Cache + Disk Cache + Network) to optimize image loading and data consumption. |
-| **Tutor Lifecycle** | **Course Catalog & Application** | Dynamic interface to browse and apply for tutoring subjects. Implements **Eventual Connectivity** using **SQLite Relational DB** to allow browsing previously loaded courses while offline. |
-| **Tutor Lifecycle** | **Availability Management (CRUD)** | Comprehensive management system to **Create, Read, Update, and Delete** tutoring time slots, ensuring real-time synchronization with the backend availability engine. |
+| **Courses** | **Course Catalog & Application** | Dynamic interface to browse and apply for tutoring subjects. Implements **Eventual Connectivity** using **SQLite Relational DB** to allow browsing previously loaded courses while offline. |
+| **Availability** | **Availability Management (CRUD)** | Comprehensive management system to **Create, Read, Update, and Delete** tutoring time slots, ensuring real-time synchronization with the backend availability engine. |
 | **Sensor Feature** | **Shake-to-Report Bug** | Hardware integration using the **Accelerometer** to detect shake gestures, triggering an automated bug report via Email Intent with embedded device telemetry. |
-| **Core UI** | **Session Overview** | Centralized dashboard displaying synchronized "Incoming" and "Upcoming" sessions via the NestJS API. |
-| **Type 2 — BQ4** | **Occupancy Analysis** | Algorithmic visualization of tutor workload by calculating sessions per hour vs. available slots to identify peak demand periods. |
-| **Smart Feature** | **Tutor Recommendations** | Intelligent suggestion engine utilizing collaborative filtering based on historical booking patterns and search intent. |
-| **Type 1 — BQ1** | **Stability Dashboard** | Telemetry monitoring module that tracks application health, crash-free session percentages, and API latency. |
+| **Home Page** | **Session Overview** | Centralized dashboard displaying synchronized "Incoming" and "Upcoming" sessions via the NestJS API. |
+| **Home Page** | **Occupancy Analysis** | Algorithmic visualization of tutor workload by calculating sessions per hour vs. available slots to identify peak demand periods. |
+| **Home Page** | **Tutor Recommendations** | Intelligent suggestion engine utilizing collaborative filtering based on historical booking patterns and search intent. |
+| **Analytics** | **Stability Dashboard** | Telemetry monitoring module that tracks application health, crash-free session percentages, and API latency. |
 | **External Service** | **Session History** | Chronological aggregation of the two most recent and two upcoming tutoring engagements. |
 
 ---
