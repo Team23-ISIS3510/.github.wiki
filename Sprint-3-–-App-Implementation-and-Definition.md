@@ -791,7 +791,6 @@ The first implementation was focused on the features: Upcoming Sessions, Your Go
 
 ---
 
-### Kotlin
 
 ### Courses Management
 
