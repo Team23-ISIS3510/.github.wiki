@@ -259,6 +259,82 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 
 <img width="65%" alt="Pipeline2" src="https://github.com/user-attachments/assets/2a1aa1b0-9072-4d5a-94ef-12fd7dfb0f70" />
 
+### BQ14 – Cancellation Elasticity & Policy Impact
+
+**Owner:** Daniel Camilo Quimbay Velásquez
+
+> **Question:** What is the cancellation rate of confirmed tutoring sessions within 12 hours of the start time under the current deposit-based confirmation policy during exam weeks?
+
+---
+
+#### Type of BQ
+
+This is a **Type 2 Business Question (Behavioral Drivers & Policy Impact Analysis)** because it:
+- Evaluates the effectiveness of the **deposit-based confirmation policy** in mitigating last-minute attrition.
+- Analyzes user behavior under high-stress temporal constraints (**Exam Weeks**).
+- Determines if the financial friction (the deposit) is sufficient to protect tutor opportunity costs during peak demand.
+- Provides data-driven insights to adjust policy thresholds for future academic cycles.
+
+---
+
+#### How the Question Is Answered
+
+For each tutoring session scheduled within the defined "Exam Week" cohorts, a performance record is processed containing:
+
+- **Policy Compliance:** A binary flag indicating if a deposit was successfully captured (`is_confirmed`).
+- **Cancellation Latency:** The time delta in hours between `cancellation_timestamp` and `scheduled_start_time`.
+- **Temporal Context:** Metadata identifying the session as part of an "Exam Week" via a join with the academic calendar.
+
+The BQ is answered with two core metrics:
+1. **Late Attrition Rate** — The percentage of confirmed sessions where cancellation occurred within the < 12h window.
+2. **Policy Resilience** — Whether the deposit successfully discouraged cancellations compared to baseline non-exam weeks.
+
+---
+
+#### Processing Steps (High-Level Summary)
+
+1. **Ingestion & Filtering:** Read raw `tutoring_sessions` from the data source, filtering for sessions with `status = 'cancelled'`.
+2. **Temporal Alignment:** Join with the `academic_calendar` dataset to isolate sessions occurring during exam windows.
+3. **Data Cleansing:** Exclude system-generated cancellations (e.g., payment failures) to focus strictly on **User-Initiated Attrition**.
+4. **Latency Calculation:** Compute the cancellation window per session:
+   $$Latency = \frac{StartTime - CancellationTime}{3600000}$$
+5. **Categorization:** Flag sessions where $Latency \leq 12$.
+6. **Aggregation:**
+   - `total_confirmed_sessions`: Count of all sessions with a deposit in the window.
+   - `critical_cancellations`: Count of sessions cancelled with $\leq 12$ hours notice.
+7. **Final Computation:**
+   - `late_cancellation_rate = (critical_cancellations / total_confirmed_sessions) * 100`
+8. **Output:** Return BQ14 result via `GET /analytics/cancellation-policy-impact`.
+
+---
+
+#### Metrics Derived from This Processing
+
+| Metric | Description |
+|---|---|
+| **Peak Demand Cohort** | Total valid tutoring sessions processed within the Exam Week window. |
+| **Late Cancellation Rate (%)** | Percentage of confirmed sessions cancelled within 12 hours of start. |
+| **Opportunity Cost (Hours)** | Total tutor hours lost due to late-window cancellations. |
+| **Deposit Yield** | Total revenue/points forfeited by students due to policy enforcement. |
+| **Policy Sensitivity** | Variance in cancellation rates during high-stress weeks vs. standard weeks. |
+| **BQ14 Answer** | The final percentage of attrition and its trend relative to previous exam cycles. |
+
+---
+
+#### Pipeline Architecture
+
+| Layer | Contents |
+|-------|----------|
+| **Bronze** | Raw `tutoring_sessions` and `payments` collections with status and timestamps. |
+| **Silver** | Latency calculation ($StartTime - CancelTime$) + Academic Calendar join. |
+| **Gold** | AGGREGATE → SHAPE → SERVE `GET /analytics/cancellation-policy-impact` → Dashboard Gauge Chart. |
+
+---
+
+### Pipeline Diagram
+
+<img width="688" height="1843" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/bq14_pipeline_cancellation_logic.png" />
+
 ---
 
 ## 3. All the Features in Each App
