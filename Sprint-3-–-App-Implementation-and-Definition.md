@@ -435,7 +435,7 @@ Connect it with internet:
 
 Without internet connection
 
-<img width="25%" height="1600" alt="image" src="https://github.com/user-attachments/assets/1d99d246-653b-41cb-bd23-507a1e535184" />
+<img width="25%"  alt="image" src="https://github.com/user-attachments/assets/1d99d246-653b-41cb-bd23-507a1e535184" />
 
 
 ---
@@ -494,22 +494,20 @@ Sequence Diagram of eventual connectivity:
 
 App: 
 
+Motion alert configuration form (values saved).
+<img width="25%" alt="image" src="https://github.com/user-attachments/assets/1edb1473-ed0b-4a02-9553-2fab69bb51e7" />
 
-Connect it with internet: 
-
-<img width="25%" alt="image" src="https://github.com/user-attachments/assets/f69408a7-4200-47fb-8a6b-41b150b6608d" />
-
-
-Without internet connection
-
-<img width="25%" height="1600" alt="image" src="https://github.com/user-attachments/assets/1d99d246-653b-41cb-bd23-507a1e535184" />
+App behavior/notification when monitoring is active.
+<img width="25%" alt="image" src="https://github.com/user-attachments/assets/865bad78-94eb-4d6b-adcd-540b5b30d37a" />
+<img width="25%" alt="image" src="https://github.com/user-attachments/assets/d3f64e22-36fd-42d3-86e3-85f0748a9eda" />
 
 
-1. Sequence diagram: `Sensor stream -> MotionAlertCoordinator -> send alert -> success/failure logging`.
-2. Screenshot: motion alert configuration form (values saved).
-3. Screenshot: app behavior/notification when monitoring is active.
-4. Screenshot or snippet: local event log entries for success and failure.
-5. Screenshot: logout flow clearing motion preferences/log for privacy.
+Local event log entries for success and failure.
+<img width="25%" height="1600" alt="image" src="https://github.com/user-attachments/assets/ffa4396f-a3b3-41e8-b77f-4d064161ec38" />
+
+
+Logout flow clearing motion preferences/log for privacy.
+<img width="25%" height="2408" alt="image" src="https://github.com/user-attachments/assets/ff0894c5-ba87-4e54-8a74-cff868318938" />
 
 
 ### Kotlin
