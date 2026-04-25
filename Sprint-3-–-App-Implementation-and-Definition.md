@@ -564,50 +564,43 @@ This strategy improves offline support, performance, and user privacy.
 
 ### Kotlin
 
----
+### Relational Local DB (SQLite)
 
-#### Relational Local DB (SQLiteOpenHelper)
-
-This layer handles complex, structured data and persistence for the offline synchronization engine. It is split into two specialized databases to separate business logic from UI caching.
-
-| Component | Technical Specification |
+| Requirement Field | Technical Implementation & Specification |
 |:---|:---|
-| **Primary Database** | `DatabaseHelper.kt` (Name: `app_database.db` / Version: 5) |
-| **Cache Database** | `CacheDatabase.kt` (Name: `calico_cache.db` / Version: 2) |
-| **Tables & Schema** | **`courses`**: `api_id`, `title`, `description`, `category`<br>**`pending_applications`**: `course_id`, `notes`, `created_at` (Offline Queue)<br>**`cache_home`**: `id` (PK), `json_data`, `timestamp` |
-| **Thread Safety** | Uses `SQLiteDatabase` transactions (`beginTransaction`, `setTransactionSuccessful`) to ensure atomicity. All methods are executed within `withContext(Dispatchers.IO)` to prevent Main thread blocking. |
-| **Key Operations** | `saveCourses(list)` (Batch Insert), `getPendingApplications()` (Queue retrieval), `saveCache(key, json)` (Home screen persistence). |
+| **Database Engines** | **Primary:** `DatabaseHelper` (`app_database.db`) <br> **Cache:** `CacheDatabase` (`calico_cache.db`) |
+| **Schema & Entities** | **Business Data:** `courses`, `approved_courses`, `tutor_profile`. <br> **Sync Queues:** `pending_applications`, `pending_availabilities`. |
+| **Data Integrity** | Uses **SQLite Transactions** (`beginTransaction`, `endTransaction`) to ensure atomicity during batch operations and prevent database corruption. |
+| **Multithreading** | All database I/O is offloaded to `Dispatchers.IO` using structured concurrency to avoid blocking the UI thread (Main). |
+| **Sync Strategy** | Implements an **Offline Queue pattern** where pending writes are stored with a timestamp and a `sync_status` flag for eventual connectivity. |
 | **Code Reference** | `ui/screen/DatabaseHelper.kt` (Lines 10-397) · `data/local/CacheDatabase.kt` (Lines 19-146) |
 
 ---
 
-#### Encrypted Shared Preferences (Security Layer)
+### User Preferences (SharedPreferences / DataStore)
 
-Critical for security compliance, this layer ensures that sensitive authentication data is not stored in plain text, protecting against unauthorized access on rooted devices.
-
-| Component | Technical Specification |
+| Requirement Field | Technical Implementation & Specification |
 |:---|:---|
-| **Technology** | **Jetpack Security** (`EncryptedSharedPreferences`) |
-| **Encryption Scheme** | **Master Key:** AES256-GCM (Stored in Android Keystore)<br>**Key Encryption:** AES256-SIV<br>**Value Encryption:** AES256-GCM |
-| **Stored Credentials** | `KEY_ID_TOKEN` (Firebase), `KEY_REFRESH_TOKEN`, `KEY_EMAIL`, `KEY_EXPIRES_IN` |
-| **Validation Logic** | Implements `isTokenValid()` and `isTokenExpiringSoon()` (5-minute threshold) to trigger proactive silent renewals before API calls fail. |
-| **Resilience** | Automatic Error Recovery: If the encrypted file is corrupted (e.g., Keystore update), the system catches the exception, clears the file, and recreates the encrypted instance. |
-| **Code Reference** | `data/datasource/local/TokenManager.kt` (Lines 8-130) |
+| **Technology** | **SharedPreferences API** (XML-based) and **Jetpack DataStore** (Protocol Buffers/Preferences). |
+| **Storage Purpose** | Auth tokens (`access_token`), user metadata (`user_email`), and application flags (Theme, Notifications, Sync timestamps). |
+| **Security Layer** | *Optional:* Integration of **EncryptedSharedPreferences** for sensitive tokens using the Android Keystore System. |
+| **Reactivity** | Implementation of **Kotlin Flows** in `UserPreferencesDataStore` to allow the UI to observe preference changes in real-time. |
+| **Token Lifecycle** | Logic for `isTokenValid()` and expiration thresholds to manage session persistence without redundant network calls. |
+| **Code Reference** | `data/datasource/local/TokenManager.kt` · `data/local/UserPreferencesDataStore.kt` |
 
 ---
 
-#### App-Specific File Storage (FileManager)
+### App-Specific File Storage
+*Focuses on unstructured data, internal file management, and system-level auditing.*
 
-Used for unstructured data and persistence that must survive app updates but remain private to the application.
-
-| Component | Technical Specification |
+| Requirement Field | Technical Implementation & Specification |
 |:---|:---|
-| **Storage Type** | **Internal Storage** (`context.filesDir`) |
-| **Target Directories** | `/backups/`: JSON copies of pending actions.<br>`logs.txt`: Internal system audit logs for debugging. |
-| **Persistence Logic** | Uses `File.appendText()` for logging and `File.writeText()` for backups. All file I/O is wrapped in `try-catch` blocks and dispatched to the IO thread pool. |
-| **Maintenance** | **Automatic Cleanup:** The `cleanOldBackups()` method sorts files by timestamp and retains only the 5 most recent backups to manage storage space efficiently. |
-| **DataStore Integration** | Uses **Jetpack DataStore** for reactive preferences (`cache_expiry_ms`, `last_sync_time`) using a Flow-based architecture. |
-| **Code Reference** | `data/local/FileManager.kt` (Lines 22-68) · `data/local/UserPreferencesDataStore.kt` (Lines 32-69) |
+| **File Location** | **Internal Storage** (`context.filesDir`), ensuring data is private to the app and cleared upon uninstallation. |
+| **Managed Content** | **Backups:** JSON snapshots of pending state. <br> **Logs:** Persistent `.txt` files for error tracking and sync history. |
+| **Maintenance Logic** | Automatic cleanup protocols (e.g., `cleanOldBackups`) that maintain a "Rolling Buffer" (keeping only the N most recent files) to prevent storage bloat. |
+| **I/O Management** | Use of `OutputStream` and `BufferedReaders` within `Dispatchers.IO` for memory-efficient file handling of large JSON strings. |
+| **Backup Integrity** | Checksum or timestamp verification to ensure that offline backups are valid before attempting a synchronization with the backend. |
+| **Code Reference** | `data/local/FileManager.kt` (Lines 22-68) |
 
 ---
 ## 6. Multithreading Strategies
