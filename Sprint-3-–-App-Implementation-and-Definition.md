@@ -116,9 +116,23 @@ The BQ is answered with two outcomes:
 <img width="688" height="1843" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/bq15_pipeline_bronze_silver_gold.png" />
 
 ---
-
-
 ### BQ8
+
+**Owner:** Maria Lucia Benavides Domínguez
+
+> **Question:** Which student features are most strongly associated with higher booking frequency and higher repeat session rate, and do these relationships remain stable over time?
+
+---
+
+#### Type of BQ
+
+This is a **Type 2 Business Question (Behavioral Drivers & Retention Analysis)** because it:
+- Identifies which student behaviors or product features are associated with stronger engagement
+- Uses internal platform usage and tutoring session data
+- Evaluates how specific binary features influence booking frequency and repeat session rate
+- Helps prioritize product improvements that increase retention and repeated usage
+
+---
 
 #### How the Question Is Answered
 
@@ -138,40 +152,58 @@ Then, for each feature, the association between that yes/no condition and each o
 
 Features are then ranked by the strength of that association, and a time-based analysis is added to evaluate whether the pattern remains stable across different periods.
 
+The BQ is answered with two outcomes:
+1. Which features show the strongest positive association with booking frequency and repeat rate? → **Ranked feature list**
+2. Are these relationships stable across time periods? → **Yes / No + temporal trend interpretation**
+
+---
+
 #### Processing Steps (High-Level Summary)
 
-1. Read tutoring sessions and auxiliary datasets
-   (booking context, carousel events when applicable, tutor ratings)
+1. Read tutoring sessions and auxiliary datasets from the data source, including:
+   - booking context
+   - carousel events when applicable
+   - tutor ratings
 2. Filter by:
-   - analysis time window
-   - valid sessions only
-   (excluding cancelled / declined / rejected sessions)
+   - selected analysis time window
+   - valid sessions only, excluding:
+     - cancelled sessions
+     - declined sessions
+     - rejected sessions
 3. Aggregate by student:
    - binary feature flags
-   - the two outcome metrics
+   - booking frequency
+   - repeat session rate
 4. Calculate:
-   - feature × outcome correlations
-   - uplift values
-5. Flag low-support features
-   (insufficient sample size)
-6. Rank features by absolute correlation
+   - feature × outcome correlations using point-biserial correlation
+   - uplift values between students with and without each feature
+5. Flag low-support features where one group has insufficient sample size
+6. Rank features by absolute correlation strength
 7. Add temporal trend analysis using time buckets
+8. Return BQ8 answer via `GET /analytics/student-feature-impact`
+
+---
 
 #### Metrics Derived from This Processing
 
-| Metric | Reference |
+| Metric | Description |
 |---|---|
-| **Students / Sessions (Cohort)** | Who is included in the analysis and how many valid sessions exist within the selected time window |
-| **Average Frequency (Cohort)** | Average number of sessions per week across students |
-| **Average Repeat Rate (Cohort)** | Average fraction of sessions that repeat the same tutor + course pair |
-| **Adoption** | Percentage and counts of students with vs without a given feature |
-| **Frequency / Repeat Correlation** | How strongly using a feature (yes/no) is associated with more bookings per week or higher repeat rate |
-| **Uplift** | How much these metrics increase (or decrease) on average for students who use the feature vs those who do not |
-| **Ranking** | Ordering by strength of association (absolute correlation) against frequency or repeat rate |
-| **Low Support** | Indicates insufficient data in one of the groups; ranking reliability is reduced |
-| **Time-Period Trend** | Whether uplift remains stable when the analysis window is divided into time segments |
+| **Students / Sessions (Cohort)** | Total students and valid tutoring sessions included within the selected time window |
+| **Average Frequency (Cohort)** | Mean number of tutoring sessions per week across students |
+| **Average Repeat Rate (Cohort)** | Mean fraction of sessions that repeat the same tutor + course pair |
+| **Feature Adoption** | Percentage and counts of students with vs without a given feature |
+| **Frequency Correlation** | Strength of association between a binary feature and booking frequency |
+| **Repeat Rate Correlation** | Strength of association between a binary feature and repeat session rate |
+| **Uplift** | Difference in average outcomes between students who use a feature and those who do not |
+| **Feature Ranking** | Ordered list of features based on strongest absolute association with frequency or repeat rate |
+| **Low Support Flag** | Indicates insufficient sample size for reliable comparison |
+| **Temporal Trend** | Whether feature impact remains stable or changes across time buckets within the analysis window |
+| **BQ8 Answer** | Ranked list of strongest drivers + interpretation of temporal stability |
 
-#### Pipeline Diagram
+---
+
+### Pipeline Diagram
+
 
 <img width="688" height="1843" alt="image" src="https://github.com/user-attachments/assets/a63c7b49-1206-4da4-b039-e1ff8c08a318" />
 
