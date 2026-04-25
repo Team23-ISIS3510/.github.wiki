@@ -522,8 +522,6 @@ This prevents previous-user sensitive data from leaking into a new session.
 #### Feature: Course & Application Management
 **Owner:** Daniel Camilo Quimbay Velásquez
 
-This feature manages the core academic catalog and the lifecycle of student applications, utilizing a robust relational structure and secure session management.
-
 ##### Local Relational DB — `DatabaseHelper.kt`
 | Field | Content |
 |:---|:---|
@@ -545,36 +543,34 @@ This feature manages the core academic catalog and the lifecycle of student appl
 
 ---
 
-#### Feature: Home Dashboard & Availability Sync
+#### Feature: Profile Identity
 **Owner:** Daniel Camilo Quimbay Velásquez
 
-Focuses on high-performance caching for the dashboard and a specialized queue for managing tutor availability slots.
-
-##### Local Relational DB — `CacheDatabase.kt`
+##### Local Relational DB — `DatabaseHelper.kt`
 | Field | Content |
 |:---|:---|
-| **Database** | `calico_cache.db` (Version 2) |
-| **Purpose** | JSON caching for Home screen responses and availability action queues. |
-| **Key Tables** | `cache_home` (JSON cache), `pending_availabilities` (Offline availability actions). |
-| **Mechanism** | All operations are `suspend` functions using `withContext(Dispatchers.IO)`. |
-| **Key Methods** | `saveCache()`, `getCache()`, `savePending()`. |
-| **Location** | `app/src/main/java/com/calico/tutor/data/local/CacheDatabase.kt` (Lines 19-146) |
+| **Database** | `app_database.db` (Version 5) |
+| **Purpose** | Persistent caching of the tutor's identity to avoid redundant API calls on startup. |
+| **Key Table** | `tutor_profile` (Stores: `name`, `email`, `subject`, `profile_image_url`). |
+| **Mechanism** | Query results are mapped to the `TutorProfile` data class for immediate UI injection. |
+| **Key Methods** | `saveTutorProfile(tutor)`, `getTutorProfiles()`. |
+| **Location** | `app/src/main/java/com/calico/tutor/ui/screen/DatabaseHelper.kt` (Lines 220-259) |
 
 ##### App-Specific Files — `FileManager.kt`
 | Field | Content |
 |:---|:---|
-| **Purpose** | Management of JSON backups and persistent system logs. |
+| **Purpose** | Persistence of internal audit logs for profile updates and backup of session data. |
 | **Mechanism** | Internal File API (`context.filesDir`). |
-| **Cleanup** | `cleanOldBackups()` automatically keeps only the last 5 backup files. |
-| **Format** | Timestamped log entries for auditability. |
+| **Cleanup** | `cleanOldBackups()` ensures only the 5 most recent JSON backups are stored. |
+| **Format** | `logs.txt` uses `appendText` to record errors and profile sync success timestamped with `SimpleDateFormat`. |
 | **Location** | `app/src/main/java/com/calico/tutor/data/local/FileManager.kt` (Lines 22-68) |
 
 ##### User Preferences — `UserPreferencesDataStore.kt`
 | Field | Content |
 |:---|:---|
-| **Purpose** | Reactive key-value storage for user settings and sync metadata. |
+| **Purpose** | Reactive storage for profile-related settings like notifications and sync intervals. |
 | **Stored Keys** | `cache_expiry_ms`, `last_sync_time`, `notifications_enabled`. |
-| **Mechanism** | Jetpack DataStore (Flow-based observability). |
+| **Mechanism** | Jetpack DataStore (Flow-based observability for reactive UI updates). |
 | **Key Methods** | `updateLastSyncTime()`, `setNotificationsEnabled()`. |
 | **Location** | `app/src/main/java/com/calico/tutor/data/local/UserPreferencesDataStore.kt` (Lines 32-69) |
 
