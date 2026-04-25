@@ -453,12 +453,25 @@ Without internet connection
 | **Storage type**           | **SQLite (`sqflite`)** because composite-key lookups and deterministic overwrite behavior are required for per-user, per-course personalization.                                                                                                                                                                                                                       |
 | **Stored data type**       | JSON object under `payload` with tutor fields (`id`, `name`, `rating`, `location`, `nextSlotStart`, `nextSlotEnd`) plus `last_updated` timestamp.                                                                                                                                                                                                                     |
 
-**Suggested evidence to add (diagram/screenshots):**
+Sequence Diagram of eventual connectivity: 
 
-1. Data-flow diagram: `CourseDetailScreen -> repository -> analytics API OR SQLite fallback`.
-2. Screenshot (online): "Your Go-To Tutor" card with fresh data.
-3. Screenshot (offline): same card rendered from cache with cache/offline label.
-4. Screenshot (reconnect): screen refresh after connectivity recovers.
+<img width="1600" height="1100" alt="image" src="https://github.com/user-attachments/assets/1606f52e-1ecc-4ecb-8ea0-8e12617be10d" />
+
+App: 
+
+
+Connect it with internet: 
+
+<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/85ab7f5a-6dfa-45f2-b2be-4b7fdc96a7cc" />
+
+Without internet connection
+
+<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/70c4867f-f19c-46b7-ae28-802635187aea" />
+
+Reconnect to internet: 
+
+<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/5565ea14-88cb-4032-ba8c-52f29d4638f7" />
+
 
 ---
 
