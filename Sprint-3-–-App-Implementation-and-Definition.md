@@ -110,7 +110,7 @@ The BQ is answered with two outcomes:
 
 ---
 
-### Pipeline Diagram
+#### Pipeline Diagram
 
 
 <img width="688" height="1843" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/bq15_pipeline_bronze_silver_gold.png" />
@@ -202,7 +202,7 @@ The BQ is answered with two outcomes:
 
 ---
 
-### Pipeline Diagram
+###@ Pipeline Diagram
 
 
 <img width="688" height="1843" alt="image" src="https://github.com/user-attachments/assets/a63c7b49-1206-4da4-b039-e1ff8c08a318" />
