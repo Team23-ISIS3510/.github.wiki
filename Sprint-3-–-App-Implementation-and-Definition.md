@@ -423,19 +423,19 @@ The BQ is answered with the core metric:
 
 Sequence Diagram of eventual connectivity: 
 
-<img width="1600" height="1030" alt="image" src="https://github.com/user-attachments/assets/b93be6f2-d34f-4224-b59b-0cc3fc402fd6" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/b93be6f2-d34f-4224-b59b-0cc3fc402fd6" />
 
 App: 
 
 
 Connect it with internet: 
 
-<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/f69408a7-4200-47fb-8a6b-41b150b6608d" />
+<img width="25%" alt="image" src="https://github.com/user-attachments/assets/f69408a7-4200-47fb-8a6b-41b150b6608d" />
 
 
 Without internet connection
 
-<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/1d99d246-653b-41cb-bd23-507a1e535184" />
+<img width="25%" height="1600" alt="image" src="https://github.com/user-attachments/assets/1d99d246-653b-41cb-bd23-507a1e535184" />
 
 
 ---
@@ -455,22 +455,22 @@ Without internet connection
 
 Sequence Diagram of eventual connectivity: 
 
-<img width="1600" height="1100" alt="image" src="https://github.com/user-attachments/assets/1606f52e-1ecc-4ecb-8ea0-8e12617be10d" />
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/1606f52e-1ecc-4ecb-8ea0-8e12617be10d" />
 
 App: 
 
 
 Connect it with internet: 
 
-<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/85ab7f5a-6dfa-45f2-b2be-4b7fdc96a7cc" />
+<img width="25%" alt="image" src="https://github.com/user-attachments/assets/85ab7f5a-6dfa-45f2-b2be-4b7fdc96a7cc" />
 
 Without internet connection
 
-<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/70c4867f-f19c-46b7-ae28-802635187aea" />
+<img width="25%" alt="image" src="https://github.com/user-attachments/assets/70c4867f-f19c-46b7-ae28-802635187aea" />
 
 Reconnect to internet: 
 
-<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/5565ea14-88cb-4032-ba8c-52f29d4638f7" />
+<img width="25%" alt="image" src="https://github.com/user-attachments/assets/5565ea14-88cb-4032-ba8c-52f29d4638f7" />
 
 
 ---
