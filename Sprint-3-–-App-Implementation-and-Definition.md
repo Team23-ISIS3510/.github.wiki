@@ -519,46 +519,67 @@ This prevents previous-user sensitive data from leaking into a new session.
 
 ### Kotlin
 
+#### Feature: Course & Application Management
 **Owner:** Daniel Camilo Quimbay Velásquez
-### Relational Local DB (SQLite)
 
-| Requirement Field | Technical Implementation & Specification |
+This feature manages the core academic catalog and the lifecycle of student applications, utilizing a robust relational structure and secure session management.
+
+##### Local Relational DB — `DatabaseHelper.kt`
+| Field | Content |
 |:---|:---|
-| **Database Engines** | **Primary:** `DatabaseHelper.kt` (Name: `app_database.db` / Version: 5) <br> **Cache:** `CacheDatabase.kt` (Name: `calico_cache.db` / Version: 2) |
-| **Schema & Entities** | **Courses & Applications:** `courses`, `approved_courses`, `applications`. <br> **Sync Queues:** `pending_applications` (stores course ID and notes) and `pending_availabilities` (stores action types: CREATE, UPDATE, DELETE). |
-| **Data Integrity** | Uses **SQLite Transactions** (`beginTransaction`, `setTransactionSuccessful`, `endTransaction`) in methods like `saveCourses` and `saveApplications` to ensure batch operations are atomic and prevent corruption. |
-| **Multithreading** | All operations are `suspend` functions using `withContext(Dispatchers.IO)`. This offloads heavy I/O from the Main thread to the IO thread pool to maintain 60fps UI performance. |
-| **Sync Strategy** | Implements a **Write-Ahead Offline Queue**. Pending applications are stored in SQLite with a `created_at` timestamp and synced via background workers once `ConnectivityManager` detects internet restoration. |
-| **Code Reference** | `DatabaseHelper.kt` (Lines 10-397) - Primary data management. <br> `CacheDatabase.kt` (Lines 19-146) - Home screen JSON caching and availability sync. |
+| **Database** | `app_database.db` (Version 5) |
+| **Purpose** | Primary storage for courses, applications, and tutor profiles. |
+| **Key Tables** | `courses`, `approved_courses`, `applications`, `pending_applications` (Offline Sync Queue). |
+| **Thread Safety** | Implements `SQLiteDatabase` transactions (`beginTransaction()`, `setTransactionSuccessful()`) to ensure atomicity. |
+| **Key Methods** | `saveCourses()`, `saveApplications()`, `savePendingApplication()`. |
+| **Location** | `app/src/main/java/com/calico/tutor/ui/screen/DatabaseHelper.kt` (Lines 10-397) |
+
+##### SharedPreferences — `TokenManager.kt`
+| Field | Content |
+|:---|:---|
+| **Purpose** | Secure storage for authentication tokens and user email. |
+| **Mechanism** | **EncryptedSharedPreferences** using AES-256 GCM (Master Key) and AES-256 SIV (Keys). |
+| **Stored Data** | `KEY_ID_TOKEN`, `KEY_REFRESH_TOKEN`, `KEY_EMAIL`. |
+| **Key Logic** | `isTokenValid()` and `isTokenExpiringSoon()` to manage session longevity. |
+| **Location** | `app/src/main/java/com/calico/tutor/data/datasource/local/TokenManager.kt` (Lines 8-130) |
 
 ---
 
-### User Preferences (SharedPreferences / DataStore)
+#### Feature: Home Dashboard & Availability Sync
+**Owner:** Daniel Camilo Quimbay Velásquez
 
-| Requirement Field | Technical Implementation & Specification |
+Focuses on high-performance caching for the dashboard and a specialized queue for managing tutor availability slots.
+
+##### Local Relational DB — `CacheDatabase.kt`
+| Field | Content |
 |:---|:---|
-| **Technology** | **EncryptedSharedPreferences** (Security Layer) for sensitive tokens and **Jetpack DataStore** for reactive UI settings. |
-| **Storage Purpose** | **Auth Management:** Stores Firebase `ID_TOKEN`, `REFRESH_TOKEN`, and `user_email`. <br> **App State:** Stores `cache_expiry_ms`, `last_sync_time`, and `notifications_enabled`. |
-| **Security Layer** | Uses **AES-256 GCM** encryption via `EncryptedSharedPreferences`. If the keystore becomes corrupted, a fail-safe catch block clears and recreates the file to prevent app crashes. |
-| **Reactivity** | Uses **Kotlin Flows** in `UserPreferencesDataStore.kt`. This allows the UI to observe changes to settings like `last_sync_time` automatically without manual polling. |
-| **Token Lifecycle** | Implements `isTokenValid()` (comparing current time vs. save time) and `isTokenExpiringSoon()` (5-minute threshold) to manage proactive session renewal. |
-| **Code Reference** | `TokenManager.kt` (Lines 8-130) - Token security and validation. <br> `UserPreferencesDataStore.kt` (Lines 32-69) - App settings and sync metadata. |
+| **Database** | `calico_cache.db` (Version 2) |
+| **Purpose** | JSON caching for Home screen responses and availability action queues. |
+| **Key Tables** | `cache_home` (JSON cache), `pending_availabilities` (Offline availability actions). |
+| **Mechanism** | All operations are `suspend` functions using `withContext(Dispatchers.IO)`. |
+| **Key Methods** | `saveCache()`, `getCache()`, `savePending()`. |
+| **Location** | `app/src/main/java/com/calico/tutor/data/local/CacheDatabase.kt` (Lines 19-146) |
+
+##### App-Specific Files — `FileManager.kt`
+| Field | Content |
+|:---|:---|
+| **Purpose** | Management of JSON backups and persistent system logs. |
+| **Mechanism** | Internal File API (`context.filesDir`). |
+| **Cleanup** | `cleanOldBackups()` automatically keeps only the last 5 backup files. |
+| **Format** | Timestamped log entries for auditability. |
+| **Location** | `app/src/main/java/com/calico/tutor/data/local/FileManager.kt` (Lines 22-68) |
+
+##### User Preferences — `UserPreferencesDataStore.kt`
+| Field | Content |
+|:---|:---|
+| **Purpose** | Reactive key-value storage for user settings and sync metadata. |
+| **Stored Keys** | `cache_expiry_ms`, `last_sync_time`, `notifications_enabled`. |
+| **Mechanism** | Jetpack DataStore (Flow-based observability). |
+| **Key Methods** | `updateLastSyncTime()`, `setNotificationsEnabled()`. |
+| **Location** | `app/src/main/java/com/calico/tutor/data/local/UserPreferencesDataStore.kt` (Lines 32-69) |
 
 ---
 
-### App-Specific File Storage
-
-| Requirement Field | Technical Implementation & Specification |
-|:---|:---|
-| **File Location** | **Internal Storage** (`context.filesDir`), ensuring data is isolated from other apps and automatically cleared upon uninstallation. |
-| **Managed Content** | **Backups:** `/backups/` directory containing JSON snapshots of pending actions as a fail-safe for the DB. <br> **Logs:** `logs.txt` containing timestamped system events for debugging sync cycles. |
-| **Maintenance Logic** | **Automatic Cleanup:** The `cleanOldBackups(maxFiles = 5)` method ensures storage is not bloated by keeping only the 5 most recent JSON snapshots. |
-| **I/O Management** | File operations use `File.appendText()` and `File.writeText()` within `Dispatchers.IO` blocks. This ensures large log files or backup strings don't cause "Application Not Responding" (ANR) errors. |
-| **Backup Integrity** | The `saveBackup()` method uses timestamp-based naming (`pending_${System.currentTimeMillis()}.json`) to prevent overwriting critical historical data before sync. |
-| **Code Reference** | `FileManager.kt` (Lines 22-68) - Log and backup management. |
-
-
----
 ## 6. Multithreading Strategies
 
 ### Flutter
