@@ -330,105 +330,36 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 
 ### Kotlin
 
-#### Overview
-
-The application implements an **offline-first eventual connectivity strategy**, ensuring that users can interact with the app regardless of network availability.
-
-All operations are executed locally and synchronized with the backend once connectivity is restored. This guarantees:
-
-- No data loss
-- Smooth user experience without blocking
-- Eventual consistency with the backend
-
-### 4.1 Home Page
+#### Feature 1 — Home Page with Offline Cache
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
-#### Covered Scenarios
+| Field | Content |
+|-------|---------|
+| **Event description** | User opens the Home Page, which must display sessions, occupancy, and recommended subjects. The event occurs regardless of network availability. |
+| **System response** | **Offline:** L1 memory cache is checked first; if cold, L2 SQLite (`cache_home`) is queried and stale data is displayed immediately — UI is never empty. **Online:** Fresh data is fetched from the API via `Dispatchers.IO`, stored in both L1 (in-memory `LinkedHashMap`) and L2 (SQLite with 5-minute TTL), then rendered on `Dispatchers.Main`. **API failure despite connection:** Stale cached data is served as a silent fallback without blocking the UI. **On app relaunch:** L1 is cold but L2 persists across restarts, guaranteeing data is always available. |
+| **Possible anti-patterns** | Calling the API on the main thread (UI freeze) · Skipping the TTL check and serving indefinitely stale data · Not populating L2 after a successful API response · Relying solely on in-memory cache and losing all data on restart · Not switching to `Dispatchers.Main` before updating UI state. |
+| **Caching strategy** | Two-level cache. **L1:** In-memory `LinkedHashMap` with LRU eviction (max 20 entries) — nanosecond access, ideal for UI recompositions. **L2:** SQLite `cache_home` table with a configurable 5-minute TTL. Read policy: L1 → L2 → API. If TTL expired: refresh from API when online, serve stale when offline. Cache is invalidated on every successful mutation. |
+| **Storage type** | **SQLite** for the L2 persistent cache — lightweight, supports TTL-based validation, and survives app restarts. **DataStore** for user preferences. SQLite was preferred over Room here due to its simplicity for a single cached payload per section. |
+| **Stored data type** | `json_data TEXT` (full API response serialized as a JSON string) + `timestamp INTEGER` stored in the `cache_home` table. Deserialized to domain data classes in the repository layer inside `Dispatchers.IO`. |
 
-- User opens the app without internet connection
-- Connection is lost during data loading
-- API fails despite having connectivity
+<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/home%20page%20eventual%20connectivity.png" />
 
-#### Behavior
 
-| Situation | Behavior |
-|-----------|----------|
-| No connection | Data is loaded from local cache (memory or SQLite) |
-| Connection available | Data is fetched from API and cache is updated |
-| API failure | Stale cached data is served (stale fallback) |
+---
 
-#### Strategy
-
-The Home Page follows a **read-through cache with offline fallback**.
-
-**Flow**
-
-1. Attempt to retrieve data from memory cache (L1)
-2. If not found → retrieve from SQLite (L2)
-3. If not found or expired → call API
-4. If API fails → fallback to cached data
-
-> This ensures the UI is never empty, even without internet.
-
-### 4.2 Availabilities
+#### Feature 2 — Availabilities with Offline Queue
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
-#### Covered Scenarios
+| Field | Content |
+|-------|---------|
+| **Event description** | Tutor creates, edits, or deletes an availability slot. The action may occur with or without an active internet connection, and the result must eventually reach the backend. |
+| **System response** | **Offline (Create):** Availability is stored in the local SQLite queue (`pending_availabilities`) with action type `CREATE` and a temporary `local-{timestamp}` ID. The new slot appears in the UI immediately (optimistic update) and an *"No internet connection. Changes will be saved later."* banner is shown. **Offline (Edit / Delete):** Same flow — queued as `UPDATE` or `DELETE`, UI reflects the change instantly. **Online:** API call is made directly; the queue is bypassed entirely. **On reconnect:** `ConnectivityManager.NetworkCallback` triggers `syncPendingActions()`, which processes the queue in FIFO order, replaces temporary IDs with real server IDs, removes synced records, and displays a *"Changes synchronized successfully."* banner. |
+| **Possible anti-patterns** | Blocking the UI while waiting for the API response · Not persisting the queue to SQLite (operations lost on restart) · Processing the queue concurrently without a `Job` lock (race conditions and duplicate requests) · Not replacing `local-{timestamp}` IDs with real server IDs after sync · Overwriting newer server state with stale offline mutations · Triggering a new sync while a previous one is still running. |
+| **Caching strategy** | Read cache for the availability list, invalidated on every successful mutation. Optimistic write cache: mutations are applied locally before server confirmation, keeping UI response under 100ms regardless of network latency. Temporary IDs (`local-{timestamp}`) are replaced with real server IDs after synchronization completes. A `Job` is used as a mutex to prevent concurrent sync executions. |
+| **Storage type** | **SQLite** for the offline mutations queue (`pending_availabilities` table) — persistent across app restarts, FIFO-processable, and reliable for deferred synchronization. Chosen over in-memory structures because pending operations must survive process death. |
+| **Stored data type** | `availability_json TEXT` (full availability object serialized as JSON), `action_type TEXT` (CREATE / UPDATE / DELETE), `availability_id TEXT`, `created_at INTEGER` (Unix timestamp). |
 
-- Create availability without internet
-- Edit availability without internet
-- Delete availability without internet
-- Automatic recovery after reconnection
-
-#### Strategy
-
-The Availabilities feature implements:
-**Offline mutations + synchronization queue (eventual consistency)**
-
-#### Behavior per Action
-
-| Action | Offline | Online |
-|--------|---------|--------|
-| Create | Stored in local queue + optimistic UI update | Sent to API and removed from queue |
-| Edit | Local update + queued operation | Same flow with immediate sync |
-| Delete | Immediate removal in UI + queued operation | Deleted in backend |
-
-#### Pending Operations Queue
-
-Stored in SQLite table: `pending_availabilities`
-
-| Field | Description |
-|-------|-------------|
-| `id` | Primary key |
-| `availability_json` | Full data of the operation |
-| `action_type` | CREATE, UPDATE, DELETE |
-| `availability_id` | ID of the affected availability |
-| `created_at` | Timestamp |
-
-**Characteristics:**
-- Persistent across app restarts
-- FIFO processing
-- Automatic retry on failure
-
-#### Automatic Synchronization
-
-Implemented using: `ConnectivityManager.NetworkCallback`
-
-**Process when connection is restored:**
-
-1. Network becomes available
-2. `syncPendingActions()` is triggered
-3. Pending operations are sent to backend
-4. Records are marked as synced
-
-#### User Feedback
-
-| Banner | Message |
-|--------|---------|
-| Offline banner | *"No internet connection. Changes will be saved later."* |
-| Sync success banner | *"Changes synchronized successfully."* |
-
-> This improves UX and keeps users informed.
+<img width="100%" alt="image" src="https://github.com/user-attachments/assets/d0f62e77-375c-4672-b104-e149ec2d6b15" />
 
 ---
 
