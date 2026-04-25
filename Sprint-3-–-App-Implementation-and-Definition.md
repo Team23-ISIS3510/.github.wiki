@@ -694,6 +694,7 @@ The first implementation was focused on the features: Upcoming Sessions, Your Go
 | **Code location** | `features/home/presentation/HomeViewModel.kt` → `_uiState`, `uiState` · `features/home/presentation/HomeScreen.kt` → `val state by viewModel.uiState.collectAsState()` |
 
 <img width="25%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Multithreading%20Strategies%20%20home%20page.png" />
+
 ---
 
 ### Availabilities
