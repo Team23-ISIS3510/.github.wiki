@@ -324,6 +324,10 @@ The BQ is answered with the core metric:
 | **Silver** | Latency calculation ($StartTime - CancelTime$) + Academic Calendar join. |
 | **Gold** | AGGREGATE → SHAPE → SERVE `GET /analytics/dashboard` → Metrics displayed on the dashboard. |
 
+#### Pipeline Diagram
+
+<img width="2239" height="10925" alt="KmiloBQ" src="https://github.com/user-attachments/assets/ba77fefd-88cd-4609-960c-e047cba7b7f7" />
+
 ---
 
 ## 3. All the Features in Each App
