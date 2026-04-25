@@ -619,6 +619,7 @@ This prevents previous-user sensitive data from leaking into a new session.
 | **Key Methods** | `put(key: String, value: Any)` (Line 52) · `get(key: String): CacheEntry?` (Line 61) · `clear()` (Line 65) |
 | **Location** | `app/src/main/java/com/calico/tutor/data/cache/InMemoryCache.kt` (Lines 52–70) |
 
+
 ##### Local Relational DB — `CacheDatabase.kt`
 | Field | Content |
 |:---|:---|
@@ -638,6 +639,9 @@ This prevents previous-user sensitive data from leaking into a new session.
 | **Stored Keys** | `cache_expiry_ms` (default: 300 000 ms) · `last_sync_time` · `notifications_enabled` |
 | **Key Methods** | `setCacheExpiryMs(expiryMs: Long)` (Line 58) · `updateLastSyncTime()` (Line 62) |
 | **Location** | `app/src/main/java/com/calico/tutor/data/local/UserPreferencesDataStore.kt` (Lines 32–68) |
+
+
+<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Home%20Page%20Local%20Storage.png" />
 
 ---
 
@@ -675,6 +679,10 @@ This prevents previous-user sensitive data from leaking into a new session.
 | **Key Methods** | `doWork(): Result` (Line 35) · `schedulePeriodicWork(context)` (Line 113) |
 | **Location** | `app/src/main/java/com/calico/tutor/data/worker/PendingAvailabilitiesWorker.kt` (Lines 35–130) |
 
+
+<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/vailabilities%20Local%20Storage.png" />
+
+---
 #### Feature: Course & Application Management
 **Owner:** Daniel Camilo Quimbay Velásquez
 
