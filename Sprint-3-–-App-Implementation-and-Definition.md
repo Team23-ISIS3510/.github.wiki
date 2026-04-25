@@ -425,9 +425,18 @@ Sequence Diagram of eventual connectivity:
 
 <img width="1600" height="1030" alt="image" src="https://github.com/user-attachments/assets/b93be6f2-d34f-4224-b59b-0cc3fc402fd6" />
 
-2. Screenshot (online): Upcoming sessions list populated from remote.
-3. Screenshot (offline with cache): Home showing cached sessions + offline/cached indicator.
-4. Screenshot (first-run offline): empty/error state when there is no previous cache.
+App: 
+
+
+Connect it with internet: 
+
+<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/f69408a7-4200-47fb-8a6b-41b150b6608d" />
+
+
+Without internet connection
+
+<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/1d99d246-653b-41cb-bd23-507a1e535184" />
+
 
 ---
 
