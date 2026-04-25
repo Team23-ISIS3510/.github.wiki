@@ -810,60 +810,7 @@ This prevents previous-user sensitive data from leaking into a new session.
 | **Key Logic** | `isTokenValid()` and `isTokenExpiringSoon()` to manage session longevity. |
 | **Location** | `app/src/main/java/com/calico/tutor/data/datasource/local/TokenManager.kt` (Lines 8-130) |
 
----
-
-#### Feature: Profile Identity
-**Owner:** Daniel Camilo Quimbay Velásquez
-
-##### Local Relational DB — `DatabaseHelper.kt`
-| Field | Content |
-|:---|:---|
-| **Database** | `app_database.db` (Version 5) |
-| **Purpose** | Persistent caching of the tutor's identity to avoid redundant API calls on startup. |
-| **Key Table** | `tutor_profile` (Stores: `name`, `email`, `subject`, `profile_image_url`). |
-| **Mechanism** | Query results are mapped to the `TutorProfile` data class for immediate UI injection. |
-| **Key Methods** | `saveTutorProfile(tutor)`, `getTutorProfiles()`. |
-| **Location** | `app/src/main/java/com/calico/tutor/ui/screen/DatabaseHelper.kt` (Lines 220-259) |
-
-##### App-Specific Files — `FileManager.kt`
-| Field | Content |
-|:---|:---|
-| **Purpose** | Persistence of internal audit logs for profile updates and backup of session data. |
-| **Mechanism** | Internal File API (`context.filesDir`). |
-| **Cleanup** | `cleanOldBackups()` ensures only the 5 most recent JSON backups are stored. |
-| **Format** | `logs.txt` uses `appendText` to record errors and profile sync success timestamped with `SimpleDateFormat`. |
-| **Location** | `app/src/main/java/com/calico/tutor/data/local/FileManager.kt` (Lines 22-68) |
-
-##### User Preferences — `UserPreferencesDataStore.kt`
-| Field | Content |
-|:---|:---|
-| **Purpose** | Reactive storage for profile-related settings like notifications and sync intervals. |
-| **Stored Keys** | `cache_expiry_ms`, `last_sync_time`, `notifications_enabled`. |
-| **Mechanism** | Jetpack DataStore (Flow-based observability for reactive UI updates). |
-| **Key Methods** | `updateLastSyncTime()`, `setNotificationsEnabled()`. |
-| **Location** | `app/src/main/java/com/calico/tutor/data/local/UserPreferencesDataStore.kt` (Lines 32-69) |
-
-#### Feature: Course & Application Management
-**Owner:** Daniel Camilo Quimbay Velásquez
-
-##### Local Relational DB — `DatabaseHelper.kt`
-| Field | Content |
-|:---|:---|
-| **Database** | `app_database.db` (Version 5) |
-| **Purpose** | Primary storage for courses, applications, and tutor profiles. |
-| **Key Tables** | `courses`, `approved_courses`, `applications`, `pending_applications` (Offline Sync Queue). |
-| **Thread Safety** | Implements `SQLiteDatabase` transactions (`beginTransaction()`, `setTransactionSuccessful()`) to ensure atomicity. |
-| **Key Methods** | `saveCourses()`, `saveApplications()`, `savePendingApplication()`. |
-| **Location** | `app/src/main/java/com/calico/tutor/ui/screen/DatabaseHelper.kt` (Lines 10-397) |
-
-##### SharedPreferences — `TokenManager.kt`
-| Field | Content |
-|:---|:---|
-| **Purpose** | Secure storage for authentication tokens and user email. |
-| **Mechanism** | **EncryptedSharedPreferences** using AES-256 GCM (Master Key) and AES-256 SIV (Keys). |
-| **Stored Data** | `KEY_ID_TOKEN`, `KEY_REFRESH_TOKEN`, `KEY_EMAIL`. |
-| **Key Logic** | `isTokenValid()` and `isTokenExpiringSoon()` to manage session longevity. |
-| **Location** | `app/src/main/java/com/calico/tutor/data/datasource/local/TokenManager.kt` (Lines 8-130) |
+<img width="5522" height="8192" alt="LocalStorageCourses" src="https://github.com/user-attachments/assets/f5c73c1f-20ab-4907-8ad3-f7b0a5144198" />
 
 ---
 
@@ -897,6 +844,10 @@ This prevents previous-user sensitive data from leaking into a new session.
 | **Mechanism** | Jetpack DataStore (Flow-based observability for reactive UI updates). |
 | **Key Methods** | `updateLastSyncTime()`, `setNotificationsEnabled()`. |
 | **Location** | `app/src/main/java/com/calico/tutor/data/local/UserPreferencesDataStore.kt` (Lines 32-69) |
+
+<img width="5778" height="8192" alt="LocalStorageProfile" src="https://github.com/user-attachments/assets/c0fbdcc7-57e0-4c2d-bd13-1fc4ded28645" />
+
+
 ---
 
 ## 6. Multithreading Strategies
