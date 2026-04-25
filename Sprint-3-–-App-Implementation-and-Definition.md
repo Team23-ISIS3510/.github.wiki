@@ -100,17 +100,10 @@ The BQ is answered with two outcomes:
 ### Pipeline Diagram
 
 
+<img width="688" height="1843" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/bq15_pipeline_bronze_silver_gold.png" />
 
 ---
 
-### Integration with Sprint 3 Strategies
-
-| Strategy | Integration in BQ15 |
-|---|---|
-| **Eventual Connectivity** | Load time events are stored locally on the device when offline and synced to the backend when connectivity is restored, ensuring no measurement is lost |
-| **Local Storage** | Each homepage load event is persisted in Room (SQLite) with a `synced` flag before any network operation is attempted |
-| **Caching** | The computed BQ15 result (avg load time, % exceeding) is cached in-memory via `StateFlow` and in DataStore across sessions to avoid recalculation on every screen render |
-| **Multi-threading** | Event capture, local persistence, sync, and aggregation all run on `Dispatchers.IO` via Kotlin Coroutines, keeping the UI thread unblocked |
 
 ### BQ8
 
