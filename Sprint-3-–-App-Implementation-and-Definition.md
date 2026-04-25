@@ -423,7 +423,7 @@ The BQ is answered with the core metric:
 
 Sequence Diagram of eventual connectivity: 
 
-<img width="1600" height="1230" alt="image" src="https://github.com/user-attachments/assets/b93be6f2-d34f-4224-b59b-0cc3fc402fd6" />
+<img width="1600" height="1030" alt="image" src="https://github.com/user-attachments/assets/b93be6f2-d34f-4224-b59b-0cc3fc402fd6" />
 
 2. Screenshot (online): Upcoming sessions list populated from remote.
 3. Screenshot (offline with cache): Home showing cached sessions + offline/cached indicator.
