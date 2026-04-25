@@ -330,6 +330,24 @@ The BQ is answered with the core metric:
 
 ### Flutter
 
+#### Features Implemented: 
+
+| Category | Feature | Description |
+|:---|:---|:---|
+| **Authentication** | **Email/Password + Google Login** | Complete auth flow with Firebase and backend integration: register, login, Google sign-in, password reset, logout, and session restoration on app start. |
+| **Authentication** | **Connectivity-Aware Login** | Login screen detects offline state, informs the user, and applies eventual connectivity behavior (pending login intent + retry on reconnect) for smoother sign-in UX. |
+| **Home** | **Session Overview (Upcoming + Pending Sync)** | Home dashboard consolidates upcoming sessions from backend and offline-pending bookings queued locally, including contextual states for loading, retry, and sync progress. |
+| **Home** | **Recommended Courses** | Recommendation view highlights top courses using session history frequency, helping students quickly return to frequently used tutoring topics. |
+| **Home** | **Course Search & Filtering** | Real-time course filtering from the home search bar, including isolate-based filtering to keep UI responsive while typing. |
+| **Course Detail** | **Tutor Availability (Next 4 Hours)** | Course detail loads top-rated tutors available soon, supports booking from carousel cards, and tracks interaction analytics events. |
+| **Course Detail** | **Your Go-To Tutor** | Personalized per-course tutor card based on past student behavior, with booking entry point and offline fallback from local cache when network/API fails. |
+| **Booking** | **Offline Booking Queue + Reconnect Sync** | When offline, bookings are stored locally (SQLite/Drift queue) and automatically synchronized to backend once connectivity returns, preserving user intent. |
+| **Profile** | **Profile Management + Offline Edit Sync** | Profile data is cached for offline reads, description edits are saved as pending updates, and sync is executed automatically on reconnection. |
+| **Sensor Feature** | **Motion Alert Configuration** | Users can configure alert destination, identity, and location; settings persist locally and are restored across app restarts. |
+| **Sensor Feature** | **Motion Alert Trigger + Local Audit Log** | Motion events can trigger emergency alert attempts; success/failure is recorded in local logs and exposed in alert history for traceability. |
+| **Offline & Cache** | **Multi-Storage Connectivity Strategy** | Combines SharedPreferences, Hive, SQLite/sqflite, and Drift to provide remote-first behavior with robust offline fallback and eventual consistency by feature. |
+
+
 ### Kotlin
 
 | Category | Feature | Description |
