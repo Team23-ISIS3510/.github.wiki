@@ -351,6 +351,25 @@ The BQ is answered with the core metric:
 | **Sensor Feature** | **Motion Alert Trigger + Local Audit Log** | Motion events can trigger emergency alert attempts; success/failure is recorded in local logs and exposed in alert history for traceability. |
 | **Offline & Cache** | **Multi-Storage Connectivity Strategy** | Combines SharedPreferences, Hive, SQLite/sqflite, and Drift to provide remote-first behavior with robust offline fallback and eventual consistency by feature. |
 
+Design choices
+
+| Category | Diseño | Detalle |
+|---|---|---|
+| Design System | Identidad visual consistente | Uso de paleta cálida institucional (primario/natural), tipografía uniforme y estilos centralizados para botones, textos y estados. |
+| Design System | Componentes reutilizables | Construcción basada en widgets compartidos (SectionHeader, AppBottomNav, OfflineCacheNotice, tarjetas) para mantener coherencia visual entre pantallas. |
+| Navigation UX | Flujo principal simplificado | Navegación lineal clara: autenticación → inicio → detalle de curso/sesión → perfil, minimizando fricción para tareas frecuentes. |
+| Navigation UX | Navegación contextual por tareas | Desde Home se priorizan acciones de alto valor (buscar curso, revisar sesiones, reservar tutor) con accesos directos y CTA visibles. |
+| Home UX | Jerarquía de información | Home organiza contenido por prioridad: estado/contexto, recomendados, cursos y sesiones; facilita escaneo rápido para estudiantes. |
+| Home UX | Diseño orientado a estado | Vistas diferenciadas para loading, success, offline, error y retry, evitando pantallas ambiguas o vacías sin explicación. |
+| Course Detail UX | Card-centric decision flow | Tarjetas de tutor diseñadas para comparación rápida (rating, disponibilidad, ubicación), con acción de reserva integrada. |
+| Course Detail UX | Feedback de conectividad en contexto | En detalle de curso se muestran avisos de caché/offline y opciones de reintento donde ocurre el problema, no en un mensaje global. |
+| Profile UX | Perfil editable con confianza | Edición con confirmación visual y estados de “pendiente de sincronización”, permitiendo continuidad incluso sin red. |
+| Sensor Feature UX | Configuración guiada de Motion Alert | Formulario orientado a propósito (correo, nombre, ubicación, activación) con foco en claridad y bajo esfuerzo cognitivo. |
+| Offline UX | Transparencia de datos locales | La UI comunica cuándo los datos provienen de caché y cuándo hay sincronización pendiente, mejorando confianza del usuario. |
+| Resilience UX | Recuperación explícita | Botones de “Reintentar”, refresco al reconectar y mensajes accionables; evita depender de un único mensaje genérico para toda la app. |
+| Accessibility & Readability | Legibilidad y contraste | Tamaños de texto, espaciado y contraste diseñados para lectura móvil rápida; iconografía de soporte para reforzar semántica de estado. |
+| Performance Perception | Respuesta percibida fluida | Cargas parciales, caché local y actualizaciones progresivas reducen espera percibida y mantienen sensación de app “siempre disponible”. |
+
 
 ### Kotlin
 
