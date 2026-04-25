@@ -870,6 +870,13 @@ ViewModelScope.launch(Dispatchers.Main)
 ### Kotlin
 
 ---
+## 7. Caching Strategies
+
+### Flutter
+
+### Kotlin
+
+---
 
 #### 7.1 Home Page
 **Owner:** Nikol Katherin Rodriguez Ortiz
@@ -932,8 +939,6 @@ ViewModelScope.launch(Dispatchers.Main)
 | Connectivity lost | No invalidation — stale L1 continues serving the UI |
 
 <img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Availabilities%20Caching.png" />
----
-
 ---
 
 ## Additional Info
