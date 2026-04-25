@@ -230,7 +230,47 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 ## 4. Eventual Connectivity Strategies
 
 ### Flutter
-**Owner:** Maria Lucia Benavides Domínguez
+
+
+### Feature 1 — Profile Edit with Offline Queue
+**Owner:** Paola Catherine Jimenez Jaque
+
+| Field | Content |
+|-------|---------|
+| **Event description** | User taps edit on their profile description and saves. |
+| **System response** | **Offline:** description saved to `SharedPreferences` under `pending_profile_update_<userId>`. Profile updated optimistically in memory, UI reflects change immediately with a *"Pending sync"* badge. **Online:** `PATCH /users/<userId>` called normally, response cached. **On reconnect:** `StreamSubscription` detects connectivity, syncs pending update, removes key on success. |
+| **Possible anti-patterns** | Blocking UI waiting for PATCH response · Not clearing the pending key after sync · Overwriting a newer server value with stale local data · Storing raw objects instead of JSON strings. |
+| **Caching strategy** | Full profile JSON cached after every successful API call. No TTL, invalidated explicitly when a successful PATCH returns. Cache hit shows an orange *"Showing saved data"* badge. |
+| **Storage type** | **SharedPreferences**, ideal for a single small JSON object per user. Hive or SQLite would be overkill here. |
+| **Stored data type** | `String` (JSON). Serialized via `jsonEncode(profile.toJson())`, deserialized via `UserProfile.fromJson(jsonDecode(stored))`. |
+
+---
+
+### Feature 2 — Tutor Availability Cache 
+**Owner:** Paola Catherine Jimenez Jaque
+
+| Field | Content |
+|-------|---------|
+| **Event description** | User opens a course detail screen, triggering `getAvailableTutors(courseId)`. |
+| **System response** | **Cache hit (< 30 min):** returns cached JSON immediately, no network call. **Cache miss / expired:** fetches from `/analytics/bookable-tutors`, caches result with timestamp. **Offline + expired:** serves stale cache instead of empty screen. |
+| **Possible anti-patterns** | No TTL (stale slots shown as available) · In-memory only cache (lost on restart) · Never invalidating after a booking. |
+| **Caching strategy** | TTL-based (30 min). Each entry stores a `cachedAt` timestamp. Explicitly invalidated per `courseId` after a successful booking. |
+| **Storage type** | **Hive**, stores multiple entries (one per courseId) efficiently. Simpler than SQLite for a key-value structure with no relational needs. |
+| **Stored data type** | `String` (JSON with shape `{"tutors": [...], "cachedAt": "ISO8601"}`). Deserialized via `AvailableTutorModel.fromJson()`. |
+
+---
+
+### Feature 3 — Offline Session Booking Queue 
+**Owner:** Paola Catherine Jimenez Jaque
+
+| Field | Content |
+|-------|---------|
+| **Event description** | User taps "Book Now" while offline. Sync triggered on reconnect via `StreamSubscription`. |
+| **System response** | **Offline:** row inserted into `pending_sessions` table with `synced = false`. Home screen shows a *"Pending Sync"* section with badges. **On reconnect:** `SyncService` reads all unsynced rows, POSTs each to `/tutoring-sessions`, marks `synced = true` on success. Booking moves to *"Upcoming Sessions"* automatically. |
+| **Possible anti-patterns** | Blocking UI on DB insert · No per-row failure isolation (one bad row blocks all) · Polling instead of streaming connectivity · Deleting rows instead of marking synced. |
+| **Caching strategy** | No TTL, rows kept until synced. `synced = true` acts as the invalidation flag. Audit trail preserved after sync. |
+| **Storage type** | **SQLite via Drift**, structured relational data with sync state that needs querying (`WHERE synced = false`). SharedPreferences can't query by field; Hive lacks type-safe queries. |
+| **Stored data type** | Typed Drift columns, `TextColumn`, `DateTimeColumn`, `IntColumn`, `BoolColumn`. No manual serialization needed; Drift handles all type mapping automatically. |
 
 ### Kotlin
 
