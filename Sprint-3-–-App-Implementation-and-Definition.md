@@ -604,6 +604,76 @@ This prevents previous-user sensitive data from leaking into a new session.
 
 ### Kotlin
 
+#### Feature: Home Page
+**Owner:** Nikol Katherin Rodriguez Ortiz
+
+##### In-Memory Cache — `InMemoryCache.kt`
+| Field | Content |
+|:---|:---|
+| **Purpose** | L1 cache layer — fastest data access for UI recompositions, checked before any I/O operation. |
+| **Implementation** | `LinkedHashMap(maxSize, 0.75f, accessOrder = true)` with LRU eviction. Entries wrapped in `CacheEntry(value: Any, timestamp: Long)`. |
+| **Max Size** | 20 entries (default). Oldest accessed entry evicted automatically when limit is reached. |
+| **Thread Safety** | All public methods (`put`, `get`, `clear`) annotated with `@Synchronized`. |
+| **Cache Keys** | `${CacheDatabase.KEY_SESSIONS}_$tutorId` · `${CacheDatabase.KEY_OCCUPANCY}_$tutorId` · `${CacheDatabase.KEY_SUBJECTS}` |
+| **Key Methods** | `put(key: String, value: Any)` (Line 52) · `get(key: String): CacheEntry?` (Line 61) · `clear()` (Line 65) |
+| **Location** | `app/src/main/java/com/calico/tutor/data/cache/InMemoryCache.kt` (Lines 52–70) |
+
+##### Local Relational DB — `CacheDatabase.kt`
+| Field | Content |
+|:---|:---|
+| **Database** | `calico_cache.db` (Version 2) |
+| **Purpose** | L2 persistent cache for Home Page sections. Survives app restarts and serves as fallback when offline or API fails. |
+| **Key Table** | `cache_home` — columns: `id TEXT PRIMARY KEY`, `json_data TEXT`, `timestamp INTEGER`. |
+| **TTL Policy** | `isFresh = now - timestamp < expiryMs` — default 5 minutes, configurable via `UserPreferencesDataStore`. |
+| **Fallback behavior** | If API fails or device is offline, stale `json_data` is served without invalidating the row. |
+| **Key Methods** | `saveCache(key, json)` (Line 71) · `getCache(key): Pair<String?, Long>` (Line 83) |
+| **Location** | `app/src/main/java/com/calico/tutor/data/local/CacheDatabase.kt` (Lines 46–92) |
+
+##### User Preferences — `UserPreferencesDataStore.kt`
+| Field | Content |
+|:---|:---|
+| **Purpose** | Reactive storage for cache configuration. TTL expiry used by both Home Page and Availabilities cache layers. |
+| **Mechanism** | Jetpack DataStore (Flow-based) — reads are non-blocking and observable by the ViewModel. |
+| **Stored Keys** | `cache_expiry_ms` (default: 300 000 ms) · `last_sync_time` · `notifications_enabled` |
+| **Key Methods** | `setCacheExpiryMs(expiryMs: Long)` (Line 58) · `updateLastSyncTime()` (Line 62) |
+| **Location** | `app/src/main/java/com/calico/tutor/data/local/UserPreferencesDataStore.kt` (Lines 32–68) |
+
+---
+
+#### Feature: Availabilities
+**Owner:** Nikol Katherin Rodriguez Ortiz
+
+##### In-Memory Cache — `InMemoryCache.kt`
+| Field | Content |
+|:---|:---|
+| **Purpose** | L1 cache for the availability list. Holds the current loaded state and optimistic writes. Checked before any SQLite or API call. |
+| **Cache Key** | `${CacheDatabase.KEY_AVAILABILITIES}_$tutorId` |
+| **Optimistic writes** | Local mutations (`applyLocalCreate`, `applyLocalUpdate`, `applyLocalDelete`) write directly to the in-memory list with `local-{timestamp}` IDs before any network call. |
+| **Invalidation** | Cleared via `invalidateAndReload()` (Line 612) after every successful mutation or completed sync. |
+| **Key Methods** | `put(key, value)` (Line 52) · `get(key): CacheEntry?` (Line 61) · `clear()` (Line 65) |
+| **Location** | `app/src/main/java/com/calico/tutor/data/cache/InMemoryCache.kt` (Lines 52–70) · `AvailabilityViewModel.kt` → `applyLocalCreate()` (Line 498), `applyLocalUpdate()` (Line 516), `applyLocalDelete()` (Line 532) |
+
+##### Local Relational DB — `CacheDatabase.kt`
+| Field | Content |
+|:---|:---|
+| **Database** | `calico_cache.db` (Version 2) |
+| **Purpose** | Persistent offline mutations queue. Stores every CREATE / UPDATE / DELETE that could not reach the backend. Survives app restarts and process death. |
+| **Key Table** | `pending_availabilities` — columns: `id` (AUTOINCREMENT), `availability_json`, `action_type`, `availability_id`, `created_at`. |
+| **Processing order** | FIFO — rows read `ORDER BY created_at ASC` to preserve operation sequence. |
+| **Temporary IDs** | Offline entries use `local-{timestamp}` as `availability_id`, replaced with real server ID after successful sync. |
+| **Key Methods** | `savePending(json, actionType, availabilityId)` (Line 95) · `getAllPending(): List<PendingItem>` (Line 110) · `deletePending(id: Long)` (Line 132) · `getPendingCount(): Int` (Line 143) |
+| **Location** | `app/src/main/java/com/calico/tutor/data/local/CacheDatabase.kt` (Lines 52–145) |
+
+##### Background Sync Worker — `PendingAvailabilitiesWorker.kt`
+| Field | Content |
+|:---|:---|
+| **Purpose** | Fallback sync mechanism. Processes the entire `pending_availabilities` queue even if the app is in the background or was restarted before sync completed. |
+| **Mechanism** | `CoroutineWorker` scheduled via WorkManager. Reads all pending rows, calls the appropriate API method per `action_type`, deletes each row on success, and logs results via `FileManager`. |
+| **Schedule** | Every 15 minutes · Network requirement: `NetworkType.CONNECTED` · Backoff: LINEAR, 5-minute initial delay. |
+| **Work name** | `"sync_pending_availabilities"` — prevents duplicate workers from running concurrently. |
+| **Key Methods** | `doWork(): Result` (Line 35) · `schedulePeriodicWork(context)` (Line 113) |
+| **Location** | `app/src/main/java/com/calico/tutor/data/worker/PendingAvailabilitiesWorker.kt` (Lines 35–130) |
+
 #### Feature: Course & Application Management
 **Owner:** Daniel Camilo Quimbay Velásquez
 
@@ -659,6 +729,60 @@ This prevents previous-user sensitive data from leaking into a new session.
 | **Key Methods** | `updateLastSyncTime()`, `setNotificationsEnabled()`. |
 | **Location** | `app/src/main/java/com/calico/tutor/data/local/UserPreferencesDataStore.kt` (Lines 32-69) |
 
+#### Feature: Course & Application Management
+**Owner:** Daniel Camilo Quimbay Velásquez
+
+##### Local Relational DB — `DatabaseHelper.kt`
+| Field | Content |
+|:---|:---|
+| **Database** | `app_database.db` (Version 5) |
+| **Purpose** | Primary storage for courses, applications, and tutor profiles. |
+| **Key Tables** | `courses`, `approved_courses`, `applications`, `pending_applications` (Offline Sync Queue). |
+| **Thread Safety** | Implements `SQLiteDatabase` transactions (`beginTransaction()`, `setTransactionSuccessful()`) to ensure atomicity. |
+| **Key Methods** | `saveCourses()`, `saveApplications()`, `savePendingApplication()`. |
+| **Location** | `app/src/main/java/com/calico/tutor/ui/screen/DatabaseHelper.kt` (Lines 10-397) |
+
+##### SharedPreferences — `TokenManager.kt`
+| Field | Content |
+|:---|:---|
+| **Purpose** | Secure storage for authentication tokens and user email. |
+| **Mechanism** | **EncryptedSharedPreferences** using AES-256 GCM (Master Key) and AES-256 SIV (Keys). |
+| **Stored Data** | `KEY_ID_TOKEN`, `KEY_REFRESH_TOKEN`, `KEY_EMAIL`. |
+| **Key Logic** | `isTokenValid()` and `isTokenExpiringSoon()` to manage session longevity. |
+| **Location** | `app/src/main/java/com/calico/tutor/data/datasource/local/TokenManager.kt` (Lines 8-130) |
+
+---
+
+#### Feature: Profile Identity
+**Owner:** Daniel Camilo Quimbay Velásquez
+
+##### Local Relational DB — `DatabaseHelper.kt`
+| Field | Content |
+|:---|:---|
+| **Database** | `app_database.db` (Version 5) |
+| **Purpose** | Persistent caching of the tutor's identity to avoid redundant API calls on startup. |
+| **Key Table** | `tutor_profile` (Stores: `name`, `email`, `subject`, `profile_image_url`). |
+| **Mechanism** | Query results are mapped to the `TutorProfile` data class for immediate UI injection. |
+| **Key Methods** | `saveTutorProfile(tutor)`, `getTutorProfiles()`. |
+| **Location** | `app/src/main/java/com/calico/tutor/ui/screen/DatabaseHelper.kt` (Lines 220-259) |
+
+##### App-Specific Files — `FileManager.kt`
+| Field | Content |
+|:---|:---|
+| **Purpose** | Persistence of internal audit logs for profile updates and backup of session data. |
+| **Mechanism** | Internal File API (`context.filesDir`). |
+| **Cleanup** | `cleanOldBackups()` ensures only the 5 most recent JSON backups are stored. |
+| **Format** | `logs.txt` uses `appendText` to record errors and profile sync success timestamped with `SimpleDateFormat`. |
+| **Location** | `app/src/main/java/com/calico/tutor/data/local/FileManager.kt` (Lines 22-68) |
+
+##### User Preferences — `UserPreferencesDataStore.kt`
+| Field | Content |
+|:---|:---|
+| **Purpose** | Reactive storage for profile-related settings like notifications and sync intervals. |
+| **Stored Keys** | `cache_expiry_ms`, `last_sync_time`, `notifications_enabled`. |
+| **Mechanism** | Jetpack DataStore (Flow-based observability for reactive UI updates). |
+| **Key Methods** | `updateLastSyncTime()`, `setNotificationsEnabled()`. |
+| **Location** | `app/src/main/java/com/calico/tutor/data/local/UserPreferencesDataStore.kt` (Lines 32-69) |
 ---
 
 ## 6. Multithreading Strategies
