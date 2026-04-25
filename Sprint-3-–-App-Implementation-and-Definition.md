@@ -581,42 +581,48 @@ The first implementation was focused on the features: Upcoming Sessions, Your Go
 **Why it was used:** This processing can grow significantly as the number of sessions increases. Running it inside an isolate prevents heavy work on the main thread and helps maintain better UI responsiveness.
 
 ### Strategy 1 — `Future.wait` with `.then()` / `.catchError()`
+**Owner:** Paola Catherine Jimenez Jaque 
+
 | Field | Content |
 |-------|---------|
-| **How it works** | `initState` calls `_controller.markLoading()` then fires `Future.wait([loadCourses, loadSessions, loadPendingSessions], eagerError: false)`. All three I/O waits overlap on the event loop simultaneously. `.then((_) { _controller.markSuccess(); setState(() {}); })` transitions to success state. `.catchError((e) { _controller.markFailure(e.toString()); setState(() {}); })` transitions to failure state and shows a retry button. `eagerError: false` ensures all three futures run to completion even if one fails — partial data (e.g. courses without sessions) is still rendered. |
-| **Why this over alternatives** | A `Stream` would be wrong here — these are one-shot requests, not continuous events. An `Isolate` would be wrong too — network I/O is already non-blocking; spawning a worker isolate for HTTP calls adds overhead with no benefit. `Future.wait` is the exact tool for "fire multiple async operations and wait for all". |
-| **Threading model** | Runs entirely on the **main isolate**. Network I/O is handled by the platform thread underneath — Dart's event loop simply awaits the result without blocking. The UI thread is never frozen because `await` yields control back to the event loop while waiting. |
-| **Error handling** | `eagerError: false` prevents one failing future from cancelling the others. `.catchError()` catches any unhandled exception and calls `markFailure(e.toString())` which triggers a retry button. Individual repository methods wrap their own errors in `AppException` before propagating. |
+| **How it works** | `initState` calls `_controller.markLoading()` then fires `Future.wait([loadCourses, loadSessions, loadPendingSessions], eagerError: false)`. All three I/O waits overlap on the event loop simultaneously. `eagerError: false` ensures all futures run to completion even if one fails — partial data (e.g. courses without sessions) is still rendered. `.then((_) { _controller.markSuccess(); setState(() {}); })` transitions to success state. `.catchError((e) { _controller.markFailure(e.toString()); setState(() {}); })` transitions to failure state and shows a retry button. |
+| **Why this over alternatives** | A `Stream` would be wrong here — there is no continuous event source, just three one-shot HTTP calls. An `Isolate/compute()` would be wrong too — these are I/O-bound operations, not CPU-bound; spawning a worker isolate for network calls adds overhead with no benefit since I/O already releases the thread. `Future.wait` is the correct tool for concurrent I/O. |
+| **Threading model** | Runs entirely on the **main isolate**. Dart's async I/O is non-blocking — while waiting for HTTP responses, the event loop is free to process frames and gestures. No UI jank occurs because the thread is never blocked, only waiting. |
+| **Error handling** | `eagerError: false` prevents one failing future from cancelling the others. `.catchError()` catches any unhandled exception and calls `_controller.markFailure(message)` which surfaces a retry button. Each individual future (`loadCourses`, `loadSessions`) has its own `try/catch` so partial failures degrade gracefully. |
 | **Code location** | `lib/features/home/presentation/screens/home_screen.dart` → `initState` · `lib/features/home/presentation/controllers/home_controller.dart` → `loadData()`, `markLoading()`, `markSuccess()`, `markFailure()` |
 
 ---
 
 ### Strategy 2 — `StreamSubscription` on Connectivity Changes
+**Owner:** Paola Catherine Jimenez Jaque 
+
 
 | Field | Content |
 |-------|---------|
-| **Mechanism** | `Stream<List<ConnectivityResult>>` + `StreamSubscription`, reactive event-driven pattern |
-| **Problem it solves** | Without a Stream, the only alternative is polling (`Timer.periodic`), checking connectivity every N seconds wastes battery and introduces latency. A Stream emits exactly when the network state changes, with zero polling overhead. Forgetting to cancel the subscription causes `setState`-after-dispose crashes because the callback fires on a destroyed widget. |
-| **How it works** | `Connectivity().onConnectivityChanged` emits a new `List<ConnectivityResult>` on every network change. `_connectivitySubscription` stores the subscription as a field. On each emission: if all results are `ConnectivityResult.none` → `_isOffline = true` → `setState` renders the red offline banner. On reconnect: `SyncService.syncPendingSessions()` → `loadPendingSessions()` → `loadSessions()` → `setState` moves synced bookings from *"Pending Sync"* to *"Upcoming Sessions"*. Also triggers `ProfileRepositoryImpl.syncPendingUpdate()` to flush any pending profile edit. `dispose()` always calls `_connectivitySubscription.cancel()`. |
-| **Why this over alternatives** | A `Future` fires once and resolves, it cannot react to repeated network changes over time. An `Isolate` cannot listen to platform events like network changes. A `Stream` is the only correct abstraction for a continuous sequence of events that arrive at unknown intervals. |
-| **Threading model** | Runs on the **main isolate**. Platform network events are delivered via a platform channel and injected into Dart's event loop as stream events. The callback executes on the main thread, `setState` is safe to call directly. |
-| **Error handling** | Stream errors are caught via `.listen(onData, onError: (e) { setState(() => _isOffline = true); })`. If the subscription throws, the app defaults to offline mode rather than crashing. `cancel()` in `dispose()` prevents late callbacks from reaching a destroyed widget. |
-| **Code location** | `lib/features/home/presentation/screens/home_screen.dart` → `_connectivitySubscription`, `_onConnectivityChanged()`, `dispose()` · `lib/features/profile/presentation/screens/profile_screen.dart` → `_connectivitySub`, `syncAndReload()` |
+| **Mechanism** | `StreamSubscription<List<ConnectivityResult>>`, reactive event stream on the main isolate |
+| **Problem it solves** | Without a Stream, the only way to detect connectivity changes would be polling (`Timer.periodic`), wasting battery and CPU. A `Future` cannot model a continuous event source. A `Stream` emits exactly when the network state changes and nothing more. |
+| **How it works** | `Connectivity().onConnectivityChanged` emits a `List<ConnectivityResult>` on every network change. The subscription is stored as `_connectivitySubscription` field. On each emission: if all results are `ConnectivityResult.none` → `_isOffline = true` → `setState` renders the red offline banner. On reconnect: triggers `SyncService.syncPendingSessions` → `loadPendingSessions` → `loadSessions` → `setState` so synced bookings move from *"Pending Sync"* to *"Upcoming Sessions"*. Also triggers `ProfileRepositoryImpl.syncPendingUpdate` to flush pending profile edits. Same pattern used in `profile_screen.dart`, `_connectivitySub` calls `_controller.syncAndReload()` on reconnect. |
+| **Why this over alternatives** | A `Future` is one-shot, it cannot model repeated connectivity events. `compute()` is for CPU-bound work, not event listening. A `Stream` is the only correct abstraction for a continuous, push-based event source like network status. |
+| **Threading model** | Runs on the **main isolate**. The platform sends connectivity events via a platform channel; the stream callback executes on the main thread so `setState` is safe to call directly. |
+| **Error handling** | `_connectivitySubscription` is always cancelled in `dispose()`, forgetting to cancel keeps the callback alive after the widget is destroyed and causes `setState-after-dispose` crashes. Sync failures inside `syncPendingSessions` are swallowed per-row so one bad booking does not block the rest. |
+| **Code location** | `lib/features/home/presentation/screens/home_screen.dart` → `_connectivitySubscription`, `_onConnectivityChanged()` · `lib/features/profile/presentation/screens/profile_screen.dart` → `_connectivitySub` |
 
 ---
 
 ### Strategy 3 — Isolate via `compute()` for Course Filtering
+**Owner:** Paola Catherine Jimenez Jaque 
 
 | Field | Content |
 |-------|---------|
-| **Mechanism** | `compute()`, spawns a real Dart worker Isolate for CPU-bound work |
-| **Problem it solves** | String matching across a full course list is CPU-bound. Running it on the main isolate blocks the event loop, every keystroke in the search bar would freeze the UI for the duration of the filter. `compute()` moves the work to a worker isolate so the main thread stays responsive. |
-| **How it works** | `filterCoursesInIsolate(courses, query)` calls `compute(_filterCourses, FilterParams(courses, query))`. `compute()` spawns a worker Isolate, copies `FilterParams` by value via message passing (no shared memory), runs `_filterCourses` on the worker, and returns the result as a `Future`. Back in `search(query)`, a `_lastSearchQuery` guard discards stale results — if the user typed faster than the isolate returned, only the result matching the most recent query updates the UI, preventing out-of-order renders. |
-| **Why this over alternatives** | A `Future` on the main isolate would still block the event loop during CPU work, `async/await` only helps with I/O, not computation. A `Stream` is wrong because filtering is a single input → single output operation, not a sequence of events. `compute()` is the correct tool specifically for CPU-bound work that must not block the UI thread. |
-| **Threading model** | Runs on a **worker isolate** — a completely separate Dart isolate with its own memory heap. Data is passed by copy, not by reference. `_filterCourses` must be a top-level function (not a method or closure) because worker isolates cannot capture references to instance state. The result is returned to the main isolate as a message. |
-| **Error handling** | `compute()` returns a `Future` — any exception thrown inside `_filterCourses` propagates as a failed Future. `search()` wraps the call in `try/catch` and falls back to the unfiltered list on error, so the user always sees results. Tests require `TestWidgetsFlutterBinding.ensureInitialized()` because `compute()` needs the Flutter engine's isolate infrastructure. |
-| **Code location** | `lib/core/utils/course_filter_isolate.dart` → `filterCoursesInIsolate()`, `_filterCourses()`, `FilterParams` · `lib/features/home/presentation/controllers/home_controller.dart` → `search()` · `test/home_controller_test.dart` |
-```
+| **Mechanism** | `compute()`, spawns a real Dart **worker isolate** off the main thread |
+| **Problem it solves** | Without this, every keystroke in the search bar triggers string matching across the full course list on the main isolate — dropping frames and making the UI feel janky. This is a CPU-bound operation that genuinely benefits from a separate thread. |
+| **How it works** | `filterCoursesInIsolate(courses, query)` calls `compute(_filterCourses, FilterParams(courses, query))`. `compute()` spawns a worker isolate, copies `FilterParams` by value via message passing (no shared memory), runs `_filterCourses` off the main thread, and returns the result as a `Future`. A `_lastSearchQuery` guard in `search(query)` discards stale results — if the user typed faster than the isolate returned, only the result matching the most recent query updates the UI, preventing out-of-order renders. |
+| **Why this over alternatives** | A `Future` runs on the main isolate, it would still block the UI thread during heavy computation. A `Stream` is for continuous events, not one-shot computation. `compute()` is the correct tool for CPU-bound work that must not block the UI thread. |
+| **Threading model** | Runs on a **worker isolate**, a completely separate Dart thread with no shared memory. `FilterParams` must be a plain serializable class (no functions, no Streams, no `BuildContext`). `_filterCourses` must be a top-level function because isolates cannot capture instance state references. |
+| **Error handling** | `compute()` wraps the isolate result in a `Future`, any exception thrown inside `_filterCourses` is propagated as a failed Future and caught in `search()` with a `try/catch`. The `_lastSearchQuery` guard also prevents stale results from overwriting a newer query result. Tests require `TestWidgetsFlutterBinding.ensureInitialized()` because `compute()` needs the Flutter engine's isolate infrastructure even in test environments. |
+| **Code location** | `lib/core/utils/course_filter_isolate.dart` → `filterCoursesInIsolate()`, `_filterCourses()`, `FilterParams` · `lib/features/home/presentation/controllers/home_controller.dart` → `search()` |
+
+---
 
 ### Kotlin
 
