@@ -802,7 +802,7 @@ This prevents previous-user sensitive data from leaking into a new session.
 | **Key Logic** | `isTokenValid()` and `isTokenExpiringSoon()` to manage session longevity. |
 | **Location** | `app/src/main/java/com/calico/tutor/data/datasource/local/TokenManager.kt` (Lines 8-130) |
 
-<img width="35%" alt="LocalStorageCourses" src="https://github.com/user-attachments/assets/f5c73c1f-20ab-4907-8ad3-f7b0a5144198" />
+<img width="50%" alt="LocalStorageCourses" src="https://github.com/user-attachments/assets/f5c73c1f-20ab-4907-8ad3-f7b0a5144198" />
 
 ---
 
@@ -837,7 +837,7 @@ This prevents previous-user sensitive data from leaking into a new session.
 | **Key Methods** | `updateLastSyncTime()`, `setNotificationsEnabled()`. |
 | **Location** | `app/src/main/java/com/calico/tutor/data/local/UserPreferencesDataStore.kt` (Lines 32-69) |
 
-<img width="35%" alt="LocalStorageProfile" src="https://github.com/user-attachments/assets/c0fbdcc7-57e0-4c2d-bd13-1fc4ded28645" />
+<img width="50%" alt="LocalStorageProfile" src="https://github.com/user-attachments/assets/c0fbdcc7-57e0-4c2d-bd13-1fc4ded28645" />
 
 
 ---
@@ -1218,7 +1218,7 @@ A **process-local memory mirror** plus **persisted key-value storage** (not an L
 
 **Why this pattern:** alert settings are **low cardinality** (one active configuration set), **read often** by UI and services, and **must survive restarts** — a full LRU layer would add complexity without benefit. Clearing on logout is handled elsewhere in the coordinator flow (see **§5** privacy notes); this section only covers the **cache-like** read path.
 
-<img width="35%"alt="image" src="https://github.com/user-attachments/assets/f548f78d-84fc-4744-ab94-d1408dbc94cd" />
+<img width="35%" alt="image" src="https://github.com/user-attachments/assets/f548f78d-84fc-4744-ab94-d1408dbc94cd" />
 <img width="35%" alt="image" src="https://github.com/user-attachments/assets/95202c51-5ffe-4ed5-bdb6-465a9da863eb" />
 
 
