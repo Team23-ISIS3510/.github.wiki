@@ -878,44 +878,46 @@ This prevents previous-user sensitive data from leaking into a new session.
 ## 6. Multithreading Strategies
 
 ### Flutter
+
 **Owner:** Maria Lucia Benavides Domínguez
 
-The first implementation was focused on the features: Upcoming Sessions, Your Go To Tutor, Available in the next 4 hours and Movement detection.
+This implementation covers: **Upcoming Sessions**, **Your Go-To Tutor**, **Available in the next 4 hours**, and **Movement detection**.
 
 #### 6.1 Future Strategy (Request-Response Asynchrony)
 
-`Future` was used for specific backend query operations where the app needs to wait for a response without blocking the UI.
-
-**Where it was used:**
-- `StudentTutoringRepositoryImpl.getAvailableTutorsNext4Hours(...)`
-- `StudentTutoringRepositoryImpl.getGoToTutor(...)`
-- `StudentTutoringRepositoryImpl.getUpcomingSessions(...)` (fetch phase)
-
-**Why it was used:** These operations are I/O-bound (network/API calls), not continuous processing. `Future` allows the interface to remain responsive while data is being retrieved.
+| Field                          | Content                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Mechanism**                  | `Future<T>` via `async/await` for one-shot, request-response operations                                                                                                                                                                                                                                                                                    |
+| **Problem it solves**          | Avoids blocking the UI while waiting for **network + storage I/O** (API calls, SQLite/Hive reads/writes)                                                                                                                                                                                                                                                   |
+| **Where it was used**          | `StudentTutoringRepositoryImpl.getAvailableTutorsNext4Hours(...)` · `StudentTutoringRepositoryImpl.getGoToTutor(...)` · `StudentTutoringRepositoryImpl.getUpcomingSessions(...)`                                                                                                                                                                         |
+| **How it works**               | Each method `await`s the remote call, then performs a **best-effort cache write**. If the remote fails, it attempts to **read from cache** and returns that instead. Example patterns: `try { await remote; await cacheWrite; } catch { await cacheRead; rethrow if no cache }`.                                                                    |
+| **Why this over alternatives** | A `Stream` is unnecessary because these are **single responses**, not continuous events. An `Isolate/compute()` is not appropriate for the **I/O-bound** portion—Dart async I/O already yields control back to the event loop while waiting, so spawning a worker isolate would add overhead with little benefit.                                         |
+| **Threading model**            | Runs on the **main isolate**, but remains responsive because the `await` points are non-blocking. The UI thread is not “busy”; it is simply awaiting responses while still rendering frames and processing gestures.                                                                                                                                         |
+| **Error handling**             | Remote failure → fallback to cache when available (`_tutorsCache.read(...)`, `_readGoToTutorCache(...)`, `_readUpcomingSessionsCache(...)`). Cache writes are wrapped in `_safeUpsert(...)` and intentionally **swallowed** on failure to keep the remote-success path from breaking.                                                                   |
+| **Code location**              | `lib/features/home/data/repositories/student_tutoring_repository_impl.dart` → `getAvailableTutorsNext4Hours()`, `getGoToTutor()`, `getUpcomingSessions()`, `_safeUpsert()`, `_readUpcomingSessionsCache()`                                                                                                                                              |
 
 #### 6.2 Stream Strategy (Continuous Reactive Processing)
 
-`Stream` was used for real-time accelerometer monitoring in the alert feature.
-
-**Where it was used:**
-- `MotionAlertService` with `accelerometerEventStream().listen(...)`
-
-**Why it was used:** Sensors generate continuous events, not a single response. `Stream` allows reacting to each event individually and applying detection rules (threshold, time window, cooldown) to trigger alerts.
+| Field                          | Content                                                                                                                                                                                                                                                                                                                                                                        |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Mechanism**                  | `StreamSubscription<AccelerometerEvent>` via `accelerometerEventStream().listen(...)`                                                                                                                                                                                                                                                                                           |
+| **Problem it solves**          | Motion sensors generate a **continuous event source**; the app needs to react to each event, apply rules over time windows, and trigger an action when conditions are met (instead of polling).                                                                                                                                                                                |
+| **How it works**               | For each accelerometer event, compute magnitude \( \sqrt{x^2+y^2+z^2} \). If magnitude ≥ `threshold`, apply a **debounce** (ignore hits within 700ms), keep a rolling list of hit timestamps inside `window` (default 30s), and trigger when hits ≥ `minHitsInWindow` (default 5) while enforcing a `cooldown` (default 1 min). |
+| **Why this over alternatives** | A `Future` is one-shot and cannot represent a continuous sensor feed. An `Isolate/compute()` is unnecessary because each event’s math is lightweight; the key is **reactivity**, not heavy CPU work.                                                                                                                                                                            |
+| **Threading model**            | Runs on the **main isolate** (stream callbacks execute there). The handler is small, so it is safe to update UI-facing `ValueNotifier`s and call the trigger callback without noticeable jank.                                                                                                                                                                                 |
+| **Error handling**             | Lifecycle safety via `stop()`/`dispose()` cancelling the subscription and clearing state. Cooldown + debounce reduce accidental repeated triggers. Trigger callback is awaited so the alert pipeline is serialized per-hit sequence.                                                                                                                                              |
+| **Code location**              | `lib/core/services/motion_alert_service.dart` → `start()`, `stop()`, `dispose()` · `lib/core/services/motion_alert_coordinator.dart` → `_applySettings()`, `_onTriggered()`                                                                                                                                                                                                     |
 
 #### 6.3 Isolate Strategy (Explicit Multithreading in Flutter)
 
-`Isolate` was explicitly implemented to move processing outside the main UI thread.
-
-**Where it was used:**
-- `StudentTutoringRepositoryImpl.getUpcomingSessions(...)`
-- Using `dart:isolate`, `ReceivePort`, `SendPort`, and `Isolate.spawn(...)`
-- Isolate entry function: `_upcomingSessionsIsolateEntry(...)`
-
-**What is processed inside the isolate:**
-- Filtering upcoming sessions
-- Sorting sessions by start date
-
-**Why it was used:** This processing can grow significantly as the number of sessions increases. Running it inside an isolate prevents heavy work on the main thread and helps maintain better UI responsiveness.
+| Field                          | Content                                                                                                                                                                                                                                                                                                                                                                   |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Mechanism**                  | **Not used in this implementation** for these features (no `Isolate.spawn(...)` / `compute()` in the upcoming-sessions pipeline).                                                                                                                                                                                                                                         |
+| **Why it wasn’t necessary**    | In `getUpcomingSessions(...)`, the filtering and sorting are small list operations done after awaiting I/O. For the expected dataset size, this is fast enough on the **main isolate** and keeps the implementation simpler.                                                                                                                                               |
+| **When an Isolate would help** | If the app must process **large lists** (e.g., thousands of sessions) or run expensive computations per item (parsing, heavy transformations) frequently (e.g., every keystroke), then moving that CPU work to a **worker isolate** via `compute()` is appropriate to prevent frame drops.                                                                                 |
+| **Constraints (important)**    | Worker isolates have **no shared memory**; data must be message-passed (serializable), and the isolate entry function must be top-level/static (no captured widget state).                                                                                                                                                                                                |
+| **Suggested next step (if needed)** | If upcoming sessions ever becomes a performance bottleneck, extract “filter + sort upcoming sessions” into a pure function and call it with `compute(...)` (same pattern as the course-search isolate strategy later in this section).                                                                                                                                 |
+| **Code location**              | Current upcoming-sessions logic: `lib/features/home/data/repositories/student_tutoring_repository_impl.dart` → `getUpcomingSessions()`                                                                                                                                                                                   
 
 ### Strategy 1 — `Future.wait` with `.then()` / `.catchError()`
 **Owner:** Paola Catherine Jimenez Jaque 
