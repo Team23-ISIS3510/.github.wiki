@@ -847,19 +847,6 @@ The first implementation was focused on the features: Upcoming Sessions, Your Go
 | **Code location** | `core/cache/InMemoryCache.kt` → `@Synchronized put()`, `get()` |
 
 ---
-
-#### Threading Architecture (Parallel & Context Shift)
-
-```text
-ViewModelScope.launch(Dispatchers.Main)
-│
-├── withContext(Dispatchers.IO) { ... }  ──► [Sequential DB/API Work]
-│
-├── async(Dispatchers.IO) ──► Fetch Metadata ──► await() ──┐
-│                                                           ├──► Update MutableStateFlow
-└── async(Dispatchers.IO) ──► Fetch Bitmap   ──► await() ──┘    (Main Thread)
-
----
 ## 7. Caching Strategies
 
 ### Flutter
