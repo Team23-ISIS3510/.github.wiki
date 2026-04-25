@@ -326,7 +326,7 @@ The BQ is answered with the core metric:
 
 #### Pipeline Diagram
 
-<img width="2239" height="10925" alt="KmiloBQ" src="https://github.com/user-attachments/assets/ba77fefd-88cd-4609-960c-e047cba7b7f7" />
+<img width="100%" alt="KmiloBQ" src="https://github.com/user-attachments/assets/ba77fefd-88cd-4609-960c-e047cba7b7f7" />
 
 ---
 
