@@ -269,11 +269,10 @@ This is a **Type 3 Business Question (Monitoring & Funnel Analysis)** because it
 
 #### Type of BQ
 
-This is a **Type 2 Business Question (Behavioral Drivers & Policy Impact Analysis)** because it:
-- Evaluates the effectiveness of the **deposit-based confirmation policy** in mitigating last-minute attrition.
-- Analyzes user behavior under high-stress temporal constraints (**Exam Weeks**).
-- Determines if the financial friction (the deposit) is sufficient to protect tutor opportunity costs during peak demand.
-- Provides data-driven insights to adjust policy thresholds for future academic cycles.
+This is a **Type \*** Business Question because it encompasses a mix nature of several categories:
+- **Type 1 (Telemetry):** It monitors the stability of the scheduling system and identifies "Short-Notice" events that impact system reliability.
+- **Type 2 (UX Improvement):** By analyzing cancellation behavior during high-stress exam weeks, it helps refine notifications or reminders to support the user's academic context.
+- **Type 4 (Benefits from Data):** It evaluates the effectiveness of the **deposit-based policy** (financial friction) in protecting revenue and tutor availability, allowing the business to optimize profit by reducing lost opportunity costs.
 
 ---
 
@@ -334,8 +333,6 @@ The BQ is answered with two core metrics:
 ### Pipeline Diagram
 
 <img width="688" height="1843" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/bq14_pipeline_cancellation_logic.png" />
-
----
 
 ## 3. All the Features in Each App
 
