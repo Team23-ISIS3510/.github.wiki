@@ -693,7 +693,8 @@ The first implementation was focused on the features: Upcoming Sessions, Your Go
 | **Error handling** | `HomeUiState` is a sealed class with `Loading`, `Success(data)`, and `Error(message)` subclasses. The ViewModel always emits `Loading` first, then transitions to `Success` or `Error`. This prevents the UI from ever rendering incomplete data and provides a clear state machine that the composable switches on exhaustively. |
 | **Code location** | `features/home/presentation/HomeViewModel.kt` → `_uiState`, `uiState` · `features/home/presentation/HomeScreen.kt` → `val state by viewModel.uiState.collectAsState()` |
 
-<img width="25%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Multithreading%20Strategies%20%20home%20page.png" />
+
+<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Multithreading%20Strategies%20%20home%20page.png" />
 
 ---
 
@@ -723,7 +724,7 @@ The first implementation was focused on the features: Upcoming Sessions, Your Go
 | **Error handling** | If an individual API call fails inside the loop, that row is left in `pending_availabilities` and retried on the next `syncPendingActions()` invocation. If the entire sync coroutine is cancelled (user leaves the screen), `syncJob` becomes inactive and the next `NetworkCallback` event starts a fresh sync. No data is ever lost because the queue persists in SQLite across process death. |
 | **Code location** | `features/availability/presentation/AvailabilityViewModel.kt` → `syncJob`, `syncPendingActions()` · `features/availability/data/local/PendingAvailabilityDao.kt` → `getPending()`, `delete()` |
 
-<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Multithreading%20Strategies%20%20availability.png" />
+
 
 
 
@@ -739,6 +740,9 @@ The first implementation was focused on the features: Upcoming Sessions, Your Go
 | **Threading model** | `onAvailable` / `onLost` are called on an **OS binder thread** (not Main, not IO). `viewModelScope.launch` inside the callback posts work to **`Dispatchers.Main`**, where UI state is updated and `syncPendingActions()` is called, which then dispatches queue processing to **`Dispatchers.IO`**. Three threads are involved, each with a clear responsibility. |
 | **Error handling** | If `viewModelScope` has already been cancelled when `onAvailable` fires (screen destroyed), the `launch` is a no-op. The callback is unregistered in `onCleared()`, making this scenario rare. Duplicate sync launches triggered by rapid connectivity events are prevented by the `Job.isActive` guard in Strategy 2. Individual sync failures leave rows in the queue for the next reconnection event. |
 | **Code location** | `features/availability/presentation/AvailabilityViewModel.kt` → `registerNetworkCallback()`, `unregisterNetworkCallback()`, `onCleared()` · `features/availability/presentation/AvailabilityScreen.kt` → offline banner composable |
+
+
+<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Multithreading%20Strategies%20%20availability.png" />
 
 ---
 
