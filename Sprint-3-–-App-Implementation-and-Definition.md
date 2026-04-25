@@ -426,8 +426,6 @@ Design choices
 <img width="100%" alt="image" src="https://github.com/user-attachments/assets/d0f62e77-375c-4672-b104-e149ec2d6b15" />
 <img width="25%" alt="image" src="https://github.com/user-attachments/assets/0e63cc08-81e5-4c27-be5b-1b0afa74a4f3" />
 
-
-
 ---
 
 ### Feature 3 — Offline Session Booking Queue 
@@ -450,7 +448,6 @@ Design choices
 
 
 ### Feature 4 — Upcoming Sessions (Remote-First + SQLite Offline Fallback)
-
 **Owner:** Maria Lucia Benavides Domínguez
 
 | Field                      | Content                                                                                                                                                                                                                                                                                                                                                                            |
@@ -482,7 +479,6 @@ Without internet connection
 ---
 
 ### Feature 5 — Your Go-To Tutor (Per-Course Personalized Offline Cache)
-
 **Owner:** Maria Lucia Benavides Domínguez
 
 | Field                      | Content                                                                                                                                                                                                                                                                                                                                                                 |
@@ -517,7 +513,6 @@ Reconnect to internet:
 ---
 
 ### Feature 6 — Motion Alert (Offline-Safe Settings + Deferred Delivery)
-
 **Owner:** Maria Lucia Benavides Domínguez
 
 | Field                      | Content                                                                                                                                                                                                                                                                                                                                                                                                        |
@@ -608,8 +603,6 @@ Logout flow clearing motion preferences/log for privacy.
 
 ---
 
-### Kotlin
-
 #### Feature 3 — Course Management & Application Queue
 **Owner:** Daniel Camilo Quimbay Velásquez
 
@@ -666,9 +659,8 @@ As shown, the profile image is displayed even without connection if its saved on
 
 ### Flutter
 
-**Owner:** Maria Lucia Benavides Domínguez
-
 #### Local Storage Strategy
+**Owner:** Maria Lucia Benavides Domínguez
 
 The app uses three complementary local-storage strategies in the features of your go to tutor, alert motion and Upcomming sessions. Each one was chosen based on data shape, query needs, and offline behavior.
 
@@ -697,7 +689,7 @@ Because motion-alert data is sensitive (email, location, timestamps), logout cle
 This prevents previous-user sensitive data from leaking into a new session.
 
 ---
-
+#### Local Storage Strategy
 **Owner:** Paola Catherine Jimenez Jaque
 
 | Technology | Feature | Why chosen | Access pattern | Persistence |
@@ -854,11 +846,8 @@ This prevents previous-user sensitive data from leaking into a new session.
 
 ### Flutter
 
+#### Strategy 1 — Future Strategy (Request-Response Asynchrony) - Your Go-To Tutor and Available in the next 4 hours
 **Owner:** Maria Lucia Benavides Domínguez
-
-This implementation covers: **Upcoming Sessions**, **Your Go-To Tutor**, **Available in the next 4 hours**, and **Movement detection**.
-
-#### 6.1 Future Strategy (Request-Response Asynchrony)
 
 | Field                          | Content                                                                                                                                                                                                                                                                                                                                                   |
 | ------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -871,7 +860,8 @@ This implementation covers: **Upcoming Sessions**, **Your Go-To Tutor**, **Avail
 | **Error handling**             | Remote failure → fallback to cache when available (`_tutorsCache.read(...)`, `_readGoToTutorCache(...)`, `_readUpcomingSessionsCache(...)`). Cache writes are wrapped in `_safeUpsert(...)` and intentionally **swallowed** on failure to keep the remote-success path from breaking.                                                                   |
 | **Code location**              | `lib/features/home/data/repositories/student_tutoring_repository_impl.dart` → `getAvailableTutorsNext4Hours()`, `getGoToTutor()`, `getUpcomingSessions()`, `_safeUpsert()`, `_readUpcomingSessionsCache()`                                                                                                                                              |
 
-#### 6.2 Stream Strategy (Continuous Reactive Processing)
+#### Strategy 2 — Stream Strategy (Continuous Reactive Processing) - Movement detection
+**Owner:** Maria Lucia Benavides Domínguez
 
 | Field                          | Content                                                                                                                                                                                                                                                                                                                                                                        |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -883,7 +873,8 @@ This implementation covers: **Upcoming Sessions**, **Your Go-To Tutor**, **Avail
 | **Error handling**             | Lifecycle safety via `stop()`/`dispose()` cancelling the subscription and clearing state. Cooldown + debounce reduce accidental repeated triggers. Trigger callback is awaited so the alert pipeline is serialized per-hit sequence.                                                                                                                                              |
 | **Code location**              | `lib/core/services/motion_alert_service.dart` → `start()`, `stop()`, `dispose()` · `lib/core/services/motion_alert_coordinator.dart` → `_applySettings()`, `_onTriggered()`                                                                                                                                                                                                     |
 
-#### 6.3 Isolate Strategy (Explicit Multithreading in Flutter)
+#### Strategy 3 — Isolate Strategy (Explicit Multithreading in Flutter) - Upcoming Sessions
+**Owner:** Maria Lucia Benavides Domínguez
 
 | Field                          | Content                                                                                                                                                                                                                                                                                                                                                                   |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -894,20 +885,20 @@ This implementation covers: **Upcoming Sessions**, **Your Go-To Tutor**, **Avail
 | **Suggested next step (if needed)** | If upcoming sessions ever becomes a performance bottleneck, extract “filter + sort upcoming sessions” into a pure function and call it with `compute(...)` (same pattern as the course-search isolate strategy later in this section).                                                                                                                                 |
 | **Code location**              | Current upcoming-sessions logic: `lib/features/home/data/repositories/student_tutoring_repository_impl.dart` → `getUpcomingSessions()`                                                                                                                                                                                   
 
-### Strategy 1 — `Future.wait` with `.then()` / `.catchError()`
+### Strategy 4 — `Future.wait` with `.then()` / `.catchError()` - Pending sessions
 **Owner:** Paola Catherine Jimenez Jaque 
 
 | Field | Content |
 |-------|---------|
-| **How it works** | `initState` calls `_controller.markLoading()` then fires `Future.wait([loadCourses, loadSessions, loadPendingSessions], eagerError: false)`. All three I/O waits overlap on the event loop simultaneously. `eagerError: false` ensures all futures run to completion even if one fails — partial data (e.g. courses without sessions) is still rendered. `.then((_) { _controller.markSuccess(); setState(() {}); })` transitions to success state. `.catchError((e) { _controller.markFailure(e.toString()); setState(() {}); })` transitions to failure state and shows a retry button. |
-| **Why this over alternatives** | A `Stream` would be wrong here — there is no continuous event source, just three one-shot HTTP calls. An `Isolate/compute()` would be wrong too — these are I/O-bound operations, not CPU-bound; spawning a worker isolate for network calls adds overhead with no benefit since I/O already releases the thread. `Future.wait` is the correct tool for concurrent I/O. |
+| **How it works** | `initState` calls `_controller.markLoading()` then fires `Future.wait([loadCourses, loadSessions, loadPendingSessions], eagerError: false)`. All three I/O waits overlap on the event loop simultaneously. `eagerError: false` ensures all futures run to completion even if one fails, partial data (e.g. courses without sessions) is still rendered. `.then((_) { _controller.markSuccess(); setState(() {}); })` transitions to success state. `.catchError((e) { _controller.markFailure(e.toString()); setState(() {}); })` transitions to failure state and shows a retry button. |
+| **Why this over alternatives** | A `Stream` would be wrong here, there is no continuous event source, just three one-shot HTTP calls. An `Isolate/compute()` would be wrong too — these are I/O-bound operations, not CPU-bound; spawning a worker isolate for network calls adds overhead with no benefit since I/O already releases the thread. `Future.wait` is the correct tool for concurrent I/O. |
 | **Threading model** | Runs entirely on the **main isolate**. Dart's async I/O is non-blocking — while waiting for HTTP responses, the event loop is free to process frames and gestures. No UI jank occurs because the thread is never blocked, only waiting. |
 | **Error handling** | `eagerError: false` prevents one failing future from cancelling the others. `.catchError()` catches any unhandled exception and calls `_controller.markFailure(message)` which surfaces a retry button. Each individual future (`loadCourses`, `loadSessions`) has its own `try/catch` so partial failures degrade gracefully. |
 | **Code location** | `lib/features/home/presentation/screens/home_screen.dart` → `initState` · `lib/features/home/presentation/controllers/home_controller.dart` → `loadData()`, `markLoading()`, `markSuccess()`, `markFailure()` |
 
 ---
 
-### Strategy 2 — `StreamSubscription` on Connectivity Changes
+### Strategy 5 —`StreamSubscription` on Connectivity Changes - Home page
 **Owner:** Paola Catherine Jimenez Jaque 
 
 
@@ -923,7 +914,7 @@ This implementation covers: **Upcoming Sessions**, **Your Go-To Tutor**, **Avail
 
 ---
 
-### Strategy 3 — Isolate via `compute()` for Course Filtering
+### Strategy 6 — Isolate via `compute()` for Course Filtering - Filtering courses
 **Owner:** Paola Catherine Jimenez Jaque 
 
 | Field | Content |
@@ -955,7 +946,7 @@ This implementation covers: **Upcoming Sessions**, **Your Go-To Tutor**, **Avail
 
 ---
 
-#### Strategy 2 — `MutableStateFlow` as a thread-safe UI state bridge
+#### Strategy 2 —  `MutableStateFlow` as a thread-safe UI state bridge
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
 | Field | Content |
@@ -1078,15 +1069,41 @@ This implementation covers: **Upcoming Sessions**, **Your Go-To Tutor**, **Avail
 ## 7. Caching Strategies
 
 ### Flutter
-**Owner:** Maria Lucia Benavides Domínguez
 
-This section documents the **caching strategies implemented in the Flutter client** for home-related capabilities: **Your go-to tutor**, **Upcoming Sessions**, **next available tutors** (bookable / “available soon” tutor lists), and **motion (emergency) alerts** configuration. Each subsection follows the same structure: feature scope, problem addressed, strategy chosen, technical placement in the codebase, expected impact, and optional placeholders for visual material.
+### Cache 1 — LRU Cache (`lru_cache.dart`)
+**Owner:** Paola Catherine Jimenez Jaque
+
+| Field | Content |
+|-------|---------|
+| **Data structure** | Generic `LRUCache<K, V>` backed by `LinkedHashMap` from `dart:collection` |
+| **Eviction policy** | Least Recently Used — on cache hit, entry is removed and re-inserted at tail (MRU position); when `maxSize` is exceeded, the first key (LRU position) is evicted |
+| **Complexity** | `get`: O(1) · `put`: O(1) · `evict`: O(1) — `LinkedHashMap` maintains insertion order, enabling constant-time head removal |
+| **TTL** | Per-entry expiry via `_CacheEntry` wrapper storing `expiresAt`. Expired entries are treated as cache misses and evicted on access — no background timer needed |
+| **Parameters** | `maxSize: 10` (≈ number of courses in the app) · `ttl: 5 minutes` (tutor availability changes frequently — longer TTL would show stale booked slots) |
+| **Where used** | `AnalyticsRepositoryImpl` — `static LRUCache<String, List<TutorEntity>>` keyed by `courseId`. Tutor lists are reused across widget rebuilds and screen navigation without extra network calls |
+| **Why LRU over alternatives** | FIFO would evict recently used courses. LFU adds frequency counters with no benefit at n=10. LRU evicts the least recently accessed course — the most likely to be irrelevant — with zero extra bookkeeping |
+| **Why `LinkedHashMap`** | Maintains insertion order natively in Dart. Removing and re-inserting a key moves it to the tail in O(1). A plain `HashMap` cannot express access order; a `List` would require O(n) search |
 
 ---
 
-### Feature 1 — Your go-to tutor
+### Cache 2 — ArrayMap (`array_map.dart`)
+**Owner:** Paola Catherine Jimenez Jaque
 
-#### Feature
+| Field | Content |
+|-------|---------|
+| **Data structure** | Generic `ArrayMap<K extends Comparable<K>, V>` backed by two parallel sorted `List`s (keys + values) |
+| **Lookup** | Binary search → O(log n). For n ≤ 10: ≤ 4 comparisons. Comparable to HashMap O(1) but with lower constant due to contiguous memory — no pointer chasing |
+| **Insert** | O(n) due to sorted-array shift. Acceptable because writes are rare relative to reads in both use cases |
+| **Memory advantage** | Zero fixed overhead vs HashMap's minimum 128-byte bucket array. ~160 B for 10 entries vs ~480 B for an equivalent HashMap |
+| **Where used — 1** | `HomeController._sessionCountCache: ArrayMap<String, int>?` — caches session counts per `courseId` to power the *"Recommended for you"* section. Built once per `loadSessions` call, nulled on reload, reused on every `recommendedCourses` getter call |
+| **Where used — 2** | `ProfileRepositoryImpl._inMemoryPatch: ArrayMap<String, String>` — L1 layer for pending offline profile description edits keyed by `userId`. Written alongside SharedPreferences (L2) when offline; checked first during sync to avoid deserialization overhead |
+| **Why ArrayMap over HashMap** | At n ≤ 10, binary search (≤ 4 ops on contiguous memory) outperforms hashing (hash computation + bucket lookup + pointer dereference). Memory footprint is 3× smaller. The sorted invariant also makes the structure self-documenting — iteration order is predictable |
+| **Why ArrayMap over LRUCache** | No eviction needed — `_sessionCountCache` is rebuilt from scratch on every data reload and nulled explicitly; `_inMemoryPatch` holds at most one entry per user. LRU overhead (reordering on access) would add complexity with no benefit |
+
+
+### Cache 3 — Your go-to tutor
+**Owner:** Maria Lucia Benavides Domínguez
+
 
 The UI surfaces a **returning (“go-to”) tutor** for a given student and course, loaded from the analytics API and reused across navigation (e.g. home and course detail).
 
@@ -1133,7 +1150,8 @@ Diagram of how the caching strategy works:
 
 ---
 
-### Feature 2 — Upcoming Sessions (offline-capable list)
+### Cache 4— Upcoming Sessions (offline-capable list)
+**Owner:** Maria Lucia Benavides Domínguez
 
 #### Feature
 
@@ -1175,9 +1193,8 @@ Diagram that shows the caching strategy
 ---
 
 
-### Feature 3 — Motion (emergency) alerts
-
-#### Feature
+### Cache 5 — Motion (emergency) alerts
+**Owner:** Maria Lucia Benavides Domínguez
 
 The **motion alert** flow stores **user-configured alert settings** (email, student name, location, enabled flag) so the monitoring service and UI can read them without re-querying disk on every access, while still **persisting** across app restarts.
 
@@ -1224,7 +1241,7 @@ Diagram that shows the caching strategy
 
 ---
 
-#### 7.1 Home Page
+#### 1. Home Page
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
 
@@ -1257,7 +1274,7 @@ Diagram that shows the caching strategy
 
 ---
 
-#### 7.2 Availabilities
+#### 2. Availabilities
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
 **Cache layers:**
@@ -1289,7 +1306,7 @@ Diagram that shows the caching strategy
 
 ---
 
-#### 7.3 Cache Core & API Utilities
+#### 3. Cache Core & API Utilities
 **Owner:** Daniel Camilo Quimbay Velásquez
 
 **Cache layers:**
@@ -1306,75 +1323,10 @@ Diagram that shows the caching strategy
 | **InMemoryCache** | Generic thread-safe container for high-speed object retrieval | `InMemoryCache.kt` (Lines 29-71) |
 | **ApiResponseCache** | Specialized instances for Courses, Applications, and Approved lists | `ApiResponseCache.kt` (Lines 14-94) |
 | **ServiceLocator** | Singleton registration and initialization for cache instances | `ServiceLocator.kt` (Lines 47-50) |
-
----
-
-#### 7.4 Home Page
-**Owner:** Nikol Katherin Rodriguez Ortiz
-
-**Cache layers:**
-
-| Layer | Implementation | Eviction policy | Max size | Speed |
-|-------|---------------|-----------------|----------|-------|
-| **L1 — In-Memory** | `LinkedHashMap` with access-order enabled | LRU — oldest accessed entry removed first | 20 entries | Nanoseconds — no I/O |
-| **L2 — SQLite** | `cache_home` table (`json_data`, `timestamp`) | TTL-based — `isFresh = now - timestamp < expiryMs` (5 min) | Single row per section | Milliseconds — disk read |
-
-**Read policy:**
-
-| Priority | Source | Condition |
-|----------|--------|-----------|
-| 1st | L1 LinkedHashMap | Key present in memory |
-| 2nd | L2 SQLite | L1 miss → TTL still valid |
-| 3rd | API | L2 miss or TTL expired and online |
-| Fallback | L2 SQLite (stale) | API failure or offline |
-
-**Invalidation policies:**
-
-| Event | L1 action | L2 action |
-|-------|-----------|-----------|
-| Successful API response | Populate / overwrite | Write new `json_data` + `timestamp` |
-| API failure | No change | Serve stale (no invalidation) |
-| Normal read (cache hit) | No invalidation | No invalidation |
-
-<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Home%20Page%20Caching.png" />
-
----
-
-#### 7.5 Availabilities
-**Owner:** Nikol Katherin Rodriguez Ortiz
-
-**Cache layers:**
-
-| Layer | Implementation | Purpose | Speed |
-|-------|---------------|---------|-------|
-| **L1 — Read cache** | `LinkedHashMap` (in-memory) | Holds the currently loaded availability list for instant UI access | Nanoseconds — no I/O |
-| **L1 — Optimistic write cache** | `LinkedHashMap` with `local-{timestamp}` keys | Reflects mutations immediately in the UI before backend confirmation | Nanoseconds — no I/O |
-
-**Optimistic write flow:**
-
-| Step | Action | ID used |
-|------|--------|---------|
-| User mutates offline | Write to L1 + enqueue to SQLite | `local-{timestamp}` (temporary) |
-| Sync completes | Replace entry in L1 | Real server ID replaces `local-{timestamp}` |
-| Sync fails | Entry kept in L1 with temporary ID | `local-{timestamp}` retained until next sync |
-
-**Invalidation policies:**
-
-| Event | L1 action |
-|-------|-----------|
-| Successful mutation (online) | Clear read cache → reload from API |
-| Sync completed | Replace `local-{timestamp}` keys with server IDs |
-| Offline mutation | Optimistic write — no invalidation of existing entries |
-| Connectivity lost | No invalidation — stale L1 continues serving the UI |
-
-<img width="100%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/Availabilities%20Caching.png" />
-
 ---
 
 ## Additional Info
 
 **APK Link:**
-
-Flutter: https://appdistribution.firebase.google.com/testerapps/1:1056254794426:android:a6657b597388a2d7188083/releases/2ga5b08b0s0v8?utm_source=firebase-console
 
 **Ethics video:**
