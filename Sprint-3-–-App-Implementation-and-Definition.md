@@ -113,7 +113,7 @@ The BQ is answered with two outcomes:
 #### Pipeline Diagram
 
 
-<img width="35%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/bq15_pipeline_bronze_silver_gold.png" />
+<img width="45%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/bq15_pipeline_bronze_silver_gold.png" />
 
 ---
 ### BQ8
