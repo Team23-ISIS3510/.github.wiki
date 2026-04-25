@@ -829,6 +829,138 @@ The first implementation was focused on the features: Upcoming Sessions, Your Go
 ## 7. Caching Strategies
 
 ### Flutter
+**Owner:** Maria Lucia Benavides Domínguez
+
+This section documents the **caching strategies implemented in the Flutter client** for home-related capabilities: **Your go-to tutor**, **Upcoming Sessions**, **next available tutors** (bookable / “available soon” tutor lists), and **motion (emergency) alerts** configuration. Each subsection follows the same structure: feature scope, problem addressed, strategy chosen, technical placement in the codebase, expected impact, and optional placeholders for visual material.
+
+---
+
+### Feature 1 — Your go-to tutor
+
+#### Feature
+
+The UI surfaces a **returning (“go-to”) tutor** for a given student and course, loaded from the analytics API and reused across navigation (e.g. home and course detail).
+
+#### Problem identified
+
+Without caching, every screen entry or rebuild risks **repeated HTTP calls** for the same `(studentId, courseId)` pair, increasing latency and battery use. When the network is unavailable, the user should still see the **last successfully fetched** tutor instead of an empty or broken state.
+
+#### Caching strategy implemented
+
+A **two-tier** approach:
+
+1. **L1 — In-memory LRU with TTL** for the remote read (`/analytics/returning-tutor`), so duplicate requests in the same session are served from RAM when still valid.
+2. **L2 — SQLite row** keyed by `(student_id, course_id)` storing the last successful JSON payload, used **only when the remote call fails** (offline or error path).
+
+#### Technical implementation
+
+
+| Layer         | Mechanism                                                                                                              | Parameters / shape                                                                                                                                                                                                                               | Code location                                                                                                                                                                        |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **L1 LRU**    | `LRUCache` backed by insertion-ordered `LinkedHashMap`; least-recently-used eviction when full; entries expire by TTL. | Composite key `(studentId, courseId)`. Capacity and TTL defined in `HomeRemoteMemoryCachePolicy`: **24 entries**, **4 minutes** TTL. Cached value uses a small record type so a valid **“no tutor”** response is not confused with a cache miss. | `lib/core/cache/lru_cache.dart` · `lib/core/cache/home_remote_memory_cache_policy.dart` · `lib/features/home/data/repositories/analytics_repository_impl.dart` (`getReturningTutor`) |
+| **L2 SQLite** | `INSERT … ON CONFLICT REPLACE` (upsert) after a successful API response; `SELECT` on failure.                          | Table `cached_go_to_tutor`; `payload` JSON; `last_updated` epoch ms.                                                                                                                                                                             | `lib/core/storage/app_database.dart` · `lib/features/home/data/repositories/student_tutoring_repository_impl.dart` (`getGoToTutor`)                                                  |
+
+
+**Why LRU + TTL (L1):** bounded memory and time-bound freshness for repeated `(studentId, courseId)` lookups in the same session, without unbounded growth of heap structures.
+
+<img width="726" height="401" alt="image" src="https://github.com/user-attachments/assets/89d3e633-e5e5-45b0-bab0-db4e44ca95d8" />
+<img width="726" height="506" alt="image" src="https://github.com/user-attachments/assets/c016b0bb-c5d4-433f-a4c7-fac6e18f09ca" />
+
+
+App
+<img width="1080" height="1347" alt="image" src="https://github.com/user-attachments/assets/b1ae5dab-ca45-4214-bb7f-7eb6b45b1d7b" />
+
+
+Diagram of how the caching strategy works: 
+<img width="1507" height="771" alt="image" src="https://github.com/user-attachments/assets/b8f90dee-3811-4026-b7d7-e3043e31fafe" />
+
+
+#### Expected impact
+
+- **Performance:** fewer identical network round-trips during a single session.
+- **Responsiveness:** immediate RAM hit when the LRU entry is valid.
+- **User experience:** last known go-to tutor remains available when offline, consistent with the remote-first / local-fallback pattern described in **§5 Local Storage Strategies**.
+
+
+---
+
+### Feature 2 — Upcoming Sessions (offline-capable list)
+
+#### Feature
+
+The UI displays a student's **upcoming tutoring sessions**, derived from the full session list returned by the tutoring sessions API and rendered in chronological order.
+
+#### Problem identified
+
+Without caching, every home reload triggers a full fetch + JSON parse of the student's session list, increasing latency and network usage. When the device is offline (or the API call fails), the user should still see the **last known upcoming sessions** rather than an empty state.
+
+#### Caching strategy implemented
+
+A **two-tier** approach (remote-first with local fallback):
+
+1. **L1 — In-memory LRU with TTL** at the repository that performs the HTTP call (`getStudentSessions(studentId)`) to deduplicate repeated loads during the same app session.
+2. **L2 — SQLite row** keyed by `student_id` storing the **derived upcoming list** (filtered + sorted) as JSON, used **only when the remote call fails** (offline or error path).
+
+#### Technical implementation
+
+| Layer         | Mechanism                                                                                                              | Parameters / shape                                                                                                                                                                                                                                           | Code location                                                                                                                                                                                                 |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **L1 LRU**    | `LRUCache<String, List<SessionEntity>>` with TTL. `getStudentSessions` returns RAM hit when valid; otherwise fetches HTTP, parses JSON, and stores into LRU. | Key: `studentId`. Policy in `HomeRemoteMemoryCachePolicy`: **4 entries**, **90 seconds** TTL (short TTL because sessions can change after book/cancel/reschedule).                                                                                          | `lib/features/home/data/repositories/session_repository_impl.dart` (`getStudentSessions`) · `lib/core/cache/lru_cache.dart` · `lib/core/cache/home_remote_memory_cache_policy.dart`                            |
+| **L2 SQLite** | Upsert on success; `SELECT` on failure. Stores `payload` JSON + `last_updated`.                                        | Table `cache_upcoming_sessions`; key `student_id`; `payload` is the **filtered + sorted upcoming list** (not the raw server list). This keeps the offline view aligned with what the UI actually renders.                                                    | `lib/core/storage/app_database.dart` (`tableUpcomingSessions`) · `lib/features/home/data/repositories/student_tutoring_repository_impl.dart` (`getUpcomingSessions`, `_readUpcomingSessionsCache`, `_safeUpsert`) |
+
+**Why two tiers:** L1 absorbs short bursts (navigation home ↔ detail, pull-to-refresh double taps) with minimal overhead; L2 guarantees a durable offline fallback across app restarts.
+
+#### Expected impact
+
+- **Performance:** fewer redundant HTTP requests and JSON parses during a session (L1).
+- **Offline UX:** upcoming sessions remain visible when network calls fail (L2).
+- **Correctness:** session list is re-derived on each successful refresh (filter “future”, sort by start time) before being persisted, ensuring consistency with the UI.
+
+-- pics
+    
+---
+
+
+### Feature 3 — Motion (emergency) alerts
+
+#### Feature
+
+The **motion alert** flow stores **user-configured alert settings** (email, student name, location, enabled flag) so the monitoring service and UI can read them without re-querying disk on every access, while still **persisting** across app restarts.
+
+#### Problem identified
+
+Reading `SharedPreferences` on every frame or service tick would be inefficient; losing settings on process death would **force re-entry** of sensitive configuration. The app also needs a **consistent in-memory view** for `ValueNotifier`-driven UI updates.
+
+#### Caching strategy implemented
+
+A **process-local memory mirror** plus **persisted key-value storage** (not an LRU eviction policy — settings are a single small object per device, not a large keyed collection):
+
+1. **In-memory field** updated on every successful `load()` / `save()` and exposed through `ValueNotifier` for reactive UI.
+2. **SharedPreferences** as the durable store for the same fields.
+
+#### Technical implementation
+
+
+| Concern           | Mechanism                                           | Stored shape                                         | Code location                                     |
+| ----------------- | --------------------------------------------------- | ---------------------------------------------------- | ------------------------------------------------- |
+| **Hot read path** | Static `_memoryCache` + `changes` (`ValueNotifier`) | `MotionAlertSettings` (immutable record-style class) | `lib/core/services/motion_alert_preferences.dart` |
+| **Persistence**   | `SharedPreferences` string/bool keys                | Scalar keys (`motion_alert_email`, etc.)             | Same file: `load()`, `save()`, `clear()`          |
+
+
+**Why this pattern:** alert settings are **low cardinality** (one active configuration set), **read often** by UI and services, and **must survive restarts** — a full LRU layer would add complexity without benefit. Clearing on logout is handled elsewhere in the coordinator flow (see **§5** privacy notes); this section only covers the **cache-like** read path.
+
+-- code
+
+[Insert screenshot here: Profile or dialog showing motion alert configuration.]
+
+[Insert simple diagram here: UI / service → memory read; `save` → memory + SharedPreferences; logout → `clear`.]
+
+#### Results / expected impact
+
+- **Performance:** avoids redundant async disk reads once settings are loaded.
+- **Responsiveness:** UI listens to `ValueNotifier` for immediate feedback after save.
+- **User experience:** settings survive app restarts; memory stays aligned with disk after `load()` / `save()`.
+
 
 ### Kotlin
 
