@@ -441,17 +441,19 @@ The BQ is answered with the core metric:
 
 ---
 
-#### Feature 3 — Course Management with Offline Fallback
+### Kotlin
+
+#### Feature 3 — Course Management & Application Queue
 **Owner:** Daniel Camilo Quimbay Velásquez
 
 | Field | Content |
 |-------|---------|
-| **Event description** | User opens the "Courses" or "Available Subjects" screen to browse or apply for tutoring rights. |
-| **System response** | **Online:** Fetches fresh data via `Dispatchers.IO`. On success, the local SQLite tables (`courses`, `approved_courses`, `applications`) are cleared and repopulated with the new payload. **Offline:** The `isNetworkAvailable()` check fails, triggering `loadFromCache()`. Data is pulled from SQLite and the UI displays a `Success` state with `isOffline = true`, showing an orange *"Viewing offline data"* banner. **Network Recovery:** `ConnectivityManager.NetworkCallback` detects reconnection and triggers an automatic `refreshData()` to synchronize the UI with the server. |
-| **Possible anti-patterns** | Not showing a clear indicator/banner when data is cached (user confusion) · Performing SQLite operations on the Main thread · Failing to clear the old cache before inserting new API data (duplicate records) · Allowing "Apply" actions while offline without an outgoing queue. |
-| **Caching strategy** | **Mirror Cache:** The local SQLite database acts as a mirror of the last successful API response. There is no TTL; the cache is invalidated and overwritten every time a successful network request is completed. The state management uses a sealed class `CoursesState` to reactively update the UI when the `isOffline` flag toggles. |
-| **Storage type** | **SQLite (Relational)** via `SQLiteOpenHelper`. Chosen for its ability to handle structured, related data across three different tables (available, approved, and pending applications) which requires complex querying and filtering. |
-| **Stored data type** | Structured Relational Data: `id (TEXT)`, `title (TEXT)`, `description (TEXT)`, and `category (TEXT)`. This avoids the overhead of JSON serialization/deserialization for every list item during scroll. |
+| **Event description** | User browses the course catalog and taps "Apply" to become a tutor for a specific subject. |
+| **System response** | **Online:** The app performs a `POST` request to the backend. On success, the UI updates and the local SQLite cache is refreshed. **Offline:** The application is intercepted and stored in the `pending_applications` SQLite table with a `sync_status = 'pending'` flag. The UI performs an **Optimistic Update**, showing the application as "Pending Sync" to the user. **On Reconnect:** The `ConnectivityManager.NetworkCallback` triggers a background synchronization worker that iterates through the SQLite queue, sends the pending POST requests in FIFO order, and updates the local record to `synced = true` upon backend confirmation. |
+| **Possible anti-patterns** | Losing pending applications if the app is closed (solved by using SQLite persistence instead of RAM) · Creating duplicate applications if the sync button is pressed rapidly · Not notifying the user that their application is "waiting for internet" · Blocking the UI while the background sync is running. |
+| **Caching strategy** | **Write-Behind Caching:** Applications are "written" to the local database first. This ensures 0ms latency for the user. The background synchronization logic ensures the local state and server state eventually reach consistency (Eventual Consistency). |
+| **Storage type** | **SQLite (Relational)**. This is required because each pending application needs metadata (Course ID, Timestamp, Sync Status) that must survive a device reboot. |
+| **Stored data type** | **Relational Table:** `course_id (TEXT)`, `application_data (TEXT/JSON)`, `sync_status (BOOLEAN)`, `created_at (INTEGER)`. |
 
 ---
 
