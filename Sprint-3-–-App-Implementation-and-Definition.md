@@ -126,7 +126,7 @@ The BQ is answered with two outcomes:
 
 #### Type of BQ
 
-This is a **Type 2 Business Question (Behavioral Drivers & Retention Analysis)** because it:
+This is a **Type 3 Business Question (Behavioral Drivers & Retention Analysis)** because it:
 - Identifies which student behaviors or product features are associated with stronger engagement
 - Uses internal platform usage and tutoring session data
 - Evaluates how specific binary features influence booking frequency and repeat session rate
