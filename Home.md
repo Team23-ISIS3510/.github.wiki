@@ -32,3 +32,4 @@ Team:
 [Activity SPRINT 3](https://github.com/Team23-ISIS3510/.github/wiki/Sprint-3-%E2%80%93-App-Implementation-and-Definition)
 
 ### Sprint 4
+[Activity SPRINT 4](https://github.com/Team23-ISIS3510/.github/wiki/Sprint-4-%E2%80%93-App-Implementation-and-Definition)
