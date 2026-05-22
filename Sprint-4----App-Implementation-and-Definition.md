@@ -112,7 +112,7 @@ This creates a **network effect**: the more students use Calico, the more valuab
 ---
 
 ### Micro-optimization 1 — Lazy List Rendering (ListView.builder)
-> Implemented by Paola Catherine Jimenez Jaque
+> Implemented by Maria Lucia Benavidez
 
 #### Problem Identified
 The home screen originally used a `Column` inside a `SingleChildScrollView` to render the course and session lists. Flutter's profiler showed that **all course cards were built simultaneously on screen load**, even those not visible in the viewport — causing unnecessary widget instantiation and layout work on every screen entry.
@@ -149,7 +149,7 @@ ListView.builder(
 ---
 
 ### Micro-optimization 2 — Cached Computed Property (recommendedCourses)
-> Implemented by Paola Catherine Jimenez Jaque
+> Implemented by Maria Lucia Benavidez
 
 #### Problem Identified
 The `recommendedCourses` getter in `HomeController` recomputed the ranked course list on **every call** — sorting and filtering the full session history each time the widget tree rebuilt. Flutter's profiler showed this getter was called multiple times per frame during scroll events, causing redundant CPU work on the main isolate.
@@ -204,15 +204,11 @@ void _invalidateCaches() {
 #### Justification
 The `??=` operator implements memoization — the expensive computation runs only when the cache is null. Since `_sessions` only changes when `loadSessions()` completes, the cache is valid for the entire lifecycle of the loaded data. This converts an O(n log n) operation per frame into O(1) after the first call.
 
-#### After profiling result
-- `recommendedCourses` computed exactly once per data load
-- CPU spike during scroll eliminated
-- No measurable frame time contribution from this getter
 
 ---
 
 ### Micro-optimization 3 — Scoped Rebuilds (Avoid Full Hierarchy Redraws)
-> Implemented by Paola Catherine Jimenez Jaque
+> Implemented by Maria Lucia Benavidez
 
 #### Problem Identified
 The home screen used a single `_onUpdate()` listener that called `setState(() {})` at the root `_HomeScreenState` level. Flutter's profiler showed that **every controller notification triggered a full rebuild of the entire home screen** — including the fixed header, search bar, location badge, and emergency alert card — even when only the course list data had changed.
@@ -266,63 +262,122 @@ Flutter's widget reconciliation is efficient, but calling `setState` high in the
 - Frame build time during data load: ~4ms (down from ~14ms)
 - Header, search bar, and badges: 0 unnecessary rebuilds
 
-## Context
-[WRITE HERE]
+### Micro-optimization 4 — const Constructors on Static Widgets
+> Implemented by Paola Catherine Jimenez Jaque
 
-## Performance Problem
-[WRITE HERE]
+#### Problem Identified
+Flutter's profiler showed that static widgets with no dynamic data — such as `_HomeHeader`, section titles, empty state views, and icon widgets — were being **reinstantiated on every rebuild** even though their content never changes. Without `const`, Flutter cannot short-circuit the widget instantiation and must allocate new objects on every frame.
 
-## Profiling Before Optimization
+**Before profiling result:**
+- Static widgets rebuilt on every `notifyListeners()` call
+- Object allocation visible in DevTools Memory tab on each rebuild
+- Widgets like `AppLogo`, `SectionHeader`, `EmptyStateView` created fresh each frame
 
-| Metric | Value |
-|---|---|
-| CPU Usage |  |
-| Memory Usage |  |
-| Render Time |  |
-| Other |  |
-
-### Evidence
-- Screenshot:
-- Video:
-- Profiling Tool Used:
-
----
-
-## Optimization Strategy
-[WRITE HERE]
-
----
-
-## Code Snippet Before
+#### Optimization Implemented
+Added `const` keyword to all widget constructors and their call sites where the widget has no dynamic parameters.
 
 ```dart
-// CODE HERE
+// Before — new object created on every rebuild
+_HomeHeader()
+SectionHeader('Courses')
+EmptyStateView('No courses found')
+Icon(Icons.search, color: AppColors.brown, size: 24)
 
-
----
-
-## Code Snippet After
-
-```dart
-// CODE HERE
+// After — Flutter reuses the same object, zero allocation
+const _HomeHeader()
+const SectionHeader('Courses')
+const EmptyStateView('No courses found')
+const Icon(Icons.search, color: AppColors.brown, size: 24)
 ```
 
----
+#### Justification
+When a widget is marked `const`, Dart canonicalizes it at compile time — the same instance is reused across rebuilds. Flutter's element reconciliation detects that the widget reference is identical and skips the build entirely. This is the lowest-effort, highest-impact optimization available in Flutter — zero runtime cost, zero logic change.
 
-## Profiling After Optimization
-
-| Metric       | Before | After | Improvement |
-| ------------ | ------ | ----- | ----------- |
-| CPU Usage    |        |       |             |
-| Memory Usage |        |       |             |
-| Render Time  |        |       |             |
-| Other        |        |       |             |
 
 ---
 
-## Final Justification
+### Micro-optimization 5 — Debounced Search Input
+> Implemented by Paola Catherine Jimenez Jaque
 
-[WRITE HERE]
+#### Problem Identified
+The tutor search screen triggered a new API call and cache lookup on **every keystroke** in the search text field. Flutter's profiler showed that typing "Cálculo" (7 characters) fired 7 consecutive search calls — 6 of which were immediately discarded when the next character arrived. This caused redundant network requests, unnecessary cache writes, and visible loading flicker on each keystroke.
+
+**Before profiling result:**
+- 1 API call fired per keystroke
+- Typing a 7-character query = 7 network requests
+- Loading spinner flickered on every character typed
+- Cache filled with partial query results that were never used again
+
+#### Optimization Implemented
+Added a `Timer`-based debounce in `TutorSearchController` that delays the search execution by 400ms after the last keystroke. If a new character arrives before the timer fires, the previous timer is cancelled and reset.
+
+```dart
+// Before — fires search on every keystroke
+TextField(
+  onChanged: (query) => _controller.search(query),
+)
+
+// After — debounced, fires only after 400ms of inactivity
+Timer? _debounceTimer;
+
+void _onSearchChanged(String query) {
+  _debounceTimer?.cancel();
+  _debounceTimer = Timer(const Duration(milliseconds: 400), () {
+    _controller.search(query);
+  });
+}
+
+@override
+void dispose() {
+  _debounceTimer?.cancel(); // prevent timer fire after widget disposal
+  super.dispose();
+}
+```
+
+#### Justification
+A 400ms debounce window matches typical human typing speed — most users pause naturally between words or after completing a name. This converts O(n) API calls per query (where n = characters typed) into O(1) — exactly one call per completed search intent. The timer is cancelled in `dispose()` to prevent a call firing after the widget is removed from the tree.
+
+
+---
+
+### Micro-optimization 6 — RepaintBoundary on Heavy Animated Widgets
+> Implemented by Paola Catherine Jimenez Jaque
+
+#### Problem Identified
+The `_ContextAwareBanner` uses `AnimatedContainer` to transition colors based on time of day. Flutter's profiler showed that every time the banner's animation ticked, it **triggered a repaint of the entire home screen** — including the course list and session cards below it — because they shared the same render layer.
+
+**Before profiling result:**
+- Banner animation caused full-screen repaint on every tick
+- Repaint regions visible in DevTools (Highlight Repaints enabled)
+- Course list and session cards repainted unnecessarily during banner transition
+
+#### Optimization Implemented
+Wrapped `_ContextAwareBanner` in a `RepaintBoundary` widget, isolating it into its own render layer so its animation repaints only its own subtree.
+
+```dart
+// Before — banner animation repaints entire screen
+_ContextAwareBanner(
+  title: ContextAwareHelper.getTitle(),
+  message: ContextAwareHelper.getMessage(...),
+  icon: ContextAwareHelper.getIcon(),
+  backgroundColor: ContextAwareHelper.getBackgroundColor(),
+  accentColor: ContextAwareHelper.getAccentColor(),
+),
+
+// After — banner repaint isolated to its own layer
+RepaintBoundary(
+  child: _ContextAwareBanner(
+    title: ContextAwareHelper.getTitle(),
+    message: ContextAwareHelper.getMessage(...),
+    icon: ContextAwareHelper.getIcon(),
+    backgroundColor: ContextAwareHelper.getBackgroundColor(),
+    accentColor: ContextAwareHelper.getAccentColor(),
+  ),
+),
+```
+
+#### Justification
+`RepaintBoundary` promotes its child to a separate compositing layer in Skia/Impeller. When the banner animates, only that layer is repainted and re-composited — the course list and session cards below it are untouched. This is especially impactful for animations that run continuously or frequently, since every saved repaint directly reduces GPU work.
 
 ---
 
