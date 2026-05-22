@@ -112,6 +112,7 @@ This creates a **network effect**: the more students use Calico, the more valuab
 ---
 
 ### Micro-optimization 1 — Lazy List Rendering (ListView.builder)
+> Implemented by Paola Catherine Jimenez Jaque
 
 #### Problem Identified
 The home screen originally used a `Column` inside a `SingleChildScrollView` to render the course and session lists. Flutter's profiler showed that **all course cards were built simultaneously on screen load**, even those not visible in the viewport — causing unnecessary widget instantiation and layout work on every screen entry.
@@ -148,6 +149,7 @@ ListView.builder(
 ---
 
 ### Micro-optimization 2 — Cached Computed Property (recommendedCourses)
+> Implemented by Paola Catherine Jimenez Jaque
 
 #### Problem Identified
 The `recommendedCourses` getter in `HomeController` recomputed the ranked course list on **every call** — sorting and filtering the full session history each time the widget tree rebuilt. Flutter's profiler showed this getter was called multiple times per frame during scroll events, causing redundant CPU work on the main isolate.
@@ -210,6 +212,7 @@ The `??=` operator implements memoization — the expensive computation runs onl
 ---
 
 ### Micro-optimization 3 — Scoped Rebuilds (Avoid Full Hierarchy Redraws)
+> Implemented by Paola Catherine Jimenez Jaque
 
 #### Problem Identified
 The home screen used a single `_onUpdate()` listener that called `setState(() {})` at the root `_HomeScreenState` level. Flutter's profiler showed that **every controller notification triggered a full rebuild of the entire home screen** — including the fixed header, search bar, location badge, and emergency alert card — even when only the course list data had changed.
@@ -408,29 +411,172 @@ Flutter's widget reconciliation is efficient, but calling `setState` high in the
 |            |              |             |        |          |        |
 
 ---
-
-## 3.2 Feature Detail Template
-
-# Feature [ID] – [FEATURE_NAME]
-
-## Description
-
-[WRITE HERE]
+## New Feature: Tutor Search with Filters
+### Feature Description
 
 ---
 
-## Objective
-
-[WRITE HERE]
+### 3.2 Multi-threading
 
 ---
 
-## Implementation Evidence
+### 3.3 Local Storage
 
-### Screenshots
+---
 
-* Add screenshots here
+### Business Value
 
+---
+
+## New Feature: Tutor Search with Filters
+> Implemented by Paola Catherine Jimenez Jaque
+
+### Feature Description
+
+A new dedicated search screen that allows students to search for tutors by course, filter by rating, location (virtual/in-person), and price. The screen is accessible from the home screen and provides a richer discovery experience than the carousel.
+
+---
+
+### 3.4 Caching Strategy
+
+#### What it does
+When a student searches for tutors for a given course, the result is stored in an LRU Cache keyed by the search parameters. If the same search is performed again within 5 minutes, the cached result is returned instantly without a network call. This avoids redundant API calls for repeated or back-navigated searches.
+
+#### Implementation
+
+| Field | Detail |
+|-------|--------|
+| **Cache structure** | `LRUCache<String, List<AvailableTutorModel>>` — reuses the existing LRU implementation from `lib/core/cache/lru_cache.dart` |
+| **Cache key** | Composite key: `"search_${courseId}_${minRating}_${locationType}"` — unique per search parameter combination |
+| **maxSize** | 10 entries — covers the typical number of distinct searches in a session |
+| **TTL** | 5 minutes — tutor availability changes frequently; longer TTL would show stale slots |
+| **Cache hit** | Result returned instantly with no network call. A subtle `'Showing cached results'` label is hidden from the user unless they tap a refresh button |
+| **Cache miss** | API called, result cached, returned to UI |
+| **Invalidation** | Cache cleared after a successful booking so the next search reflects the updated availability |
+
+#### Why LRU over alternatives
+A simple `HashMap` would grow unbounded. A TTL-only cache without LRU would keep rarely used entries while evicting nothing. LRU ensures the most recently used searches stay in memory while old ones are evicted automatically when `maxSize` is reached.
+
+```dart
+// Cache key construction
+String _cacheKey(String courseId, double minRating, String locationType) =>
+  'search_${courseId}_${minRating}_$locationType';
+
+// In TutorSearchRepositoryImpl
+Future<List<AvailableTutorModel>> searchTutors({
+  required String courseId,
+  double minRating = 4.0,
+  String locationType = 'all',
+}) async {
+  final key = _cacheKey(courseId, minRating, locationType);
+
+  // Check cache first
+  final cached = _cache.get(key);
+  if (cached != null) return cached;
+
+  // Cache miss — fetch from API
+  final results = await _apiClient.get(
+    '/analytics/bookable-tutors',
+    query: {
+      'course': courseId,
+      'minRating': minRating.toString(),
+    },
+  );
+
+  final tutors = (results['tutors'] as List)
+    .map((t) => AvailableTutorModel.fromJson(t))
+    .where((t) => locationType == 'all' ||
+      (locationType == 'virtual' && t.location.toLowerCase() == 'virtual') ||
+      (locationType == 'inperson' && t.location.toLowerCase() != 'virtual'))
+    .toList();
+
+  _cache.put(key, tutors);
+  return tutors;
+}
+```
+
+---
+
+### 3.5 Eventual Connectivity Strategy
+
+#### What it does
+When a student opens the tutor search screen without internet, the app serves the last cached search results instead of an error screen. A connectivity banner notifies the user they are offline. When internet returns, the screen automatically refreshes with fresh data.
+
+#### Implementation
+
+| Field | Detail |
+|-------|--------|
+| **Connectivity detection** | `StreamSubscription<List<ConnectivityResult>>` on `Connectivity().onConnectivityChanged` |
+| **Offline behavior** | Serves last cached search result from LRU Cache. Shows orange `'Offline — showing saved results'` banner. Search filters are disabled while offline. |
+| **Online behavior** | Normal API call, result cached, banner hidden |
+| **On reconnect** | `StreamSubscription` detects reconnect → auto-triggers `searchTutors()` with last used parameters → refreshes results silently |
+| **No cache available** | If the student opens the screen offline with no prior search cached, shows `'No internet connection — search unavailable offline'` with a retry button |
+| **Anti-patterns avoided** | No polling · No blocking UI · StreamSubscription cancelled in `dispose()` to prevent memory leaks |
+
+```dart
+// TutorSearchScreen
+late StreamSubscription _connectivitySub;
+bool _isOffline = false;
+Map<String, dynamic>? _lastSearchParams;
+
+@override
+void initState() {
+  super.initState();
+  _connectivitySub = Connectivity()
+    .onConnectivityChanged
+    .listen((results) {
+      final offline = results.every(
+        (r) => r == ConnectivityResult.none);
+      setState(() => _isOffline = offline);
+
+      // Auto-refresh on reconnect with last used params
+      if (!offline && _lastSearchParams != null) {
+        _search(_lastSearchParams!);
+      }
+    });
+}
+
+@override
+void dispose() {
+  _connectivitySub.cancel(); // prevent setState-after-dispose
+  super.dispose();
+}
+
+Future<void> _search(Map<String, dynamic> params) async {
+  _lastSearchParams = params;
+  setState(() => _isLoading = true);
+
+  try {
+    final results = await _repository.searchTutors(
+      courseId: params['courseId'],
+      minRating: params['minRating'],
+      locationType: params['locationType'],
+    );
+    setState(() {
+      _results = results;
+      _isLoading = false;
+    });
+  } catch (_) {
+    // Offline — LRU cache fallback handled in repository
+    setState(() => _isLoading = false);
+  }
+}
+```
+
+#### Behavior by network state
+
+| Online | Offline | On Reconnect |
+|--------|---------|-------------|
+| Normal API call. Result cached in LRU. Results shown. | Last LRU cache entry served. Orange offline banner shown. Filters disabled. | StreamSubscription fires → auto re-search with last params → fresh results loaded silently. |
+
+---
+
+### Business Value
+
+- Students can discover tutors beyond the 4-hour carousel window
+- Repeated searches are served instantly from cache — better UX on slow campus WiFi
+- Offline support ensures students on weak connections can still browse previously loaded results
+- Filter by location enables the location-aware context feature to extend into explicit search
 
 ---
 
