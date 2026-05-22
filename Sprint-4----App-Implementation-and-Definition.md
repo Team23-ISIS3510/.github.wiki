@@ -411,7 +411,7 @@ Flutter's widget reconciliation is efficient, but calling `setState` high in the
 |            |              |             |        |          |        |
 
 ---
-## New Feature: Tutor Search with Filters
+## New Feature: 
 ### Feature Description
 
 ---
