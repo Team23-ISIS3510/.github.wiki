@@ -53,6 +53,7 @@ Calico is a **centralized peer-tutoring marketplace** that replaces informal neg
 | **BQ3** | Which tutors with rating > 4.5 are available in the next 4 hours? | Reduces student search time from hours to seconds |
 | **BQ5** | What % of bookings succeed instantly without manual confirmation? | Measures and improves the core booking engine reliability |
 | **BQ10** | What % of sessions originate from the carousel vs search? | Tells us whether smart recommendations are driving conversions |
+| BQ16 | What is the weekly percentage of tutors who use the history view feature? | Helps measure adoption and engagement of the history analytics feature among tutors |
 
 ---
 
