@@ -110,7 +110,7 @@ This creates a **network effect**: the more students use Calico, the more valuab
 ---
 
 ### Micro-optimization 1 — Lazy List Rendering (ListView.builder)
-> Implemented by Maria Lucia Benavidez
+> Implemented by Maria Lucia Benavides
 
 #### Problem Identified
 The home screen originally used a `Column` inside a `SingleChildScrollView` to render the course and session lists. Flutter's profiler showed that **all course cards were built simultaneously on screen load**, even those not visible in the viewport — causing unnecessary widget instantiation and layout work on every screen entry.
@@ -147,7 +147,7 @@ ListView.builder(
 ---
 
 ### Micro-optimization 2 — Cached Computed Property (recommendedCourses)
-> Implemented by Maria Lucia Benavidez
+> Implemented by Maria Lucia Benavides
 
 #### Problem Identified
 The `recommendedCourses` getter in `HomeController` recomputed the ranked course list on **every call** — sorting and filtering the full session history each time the widget tree rebuilt. Flutter's profiler showed this getter was called multiple times per frame during scroll events, causing redundant CPU work on the main isolate.
@@ -206,7 +206,7 @@ The `??=` operator implements memoization — the expensive computation runs onl
 ---
 
 ### Micro-optimization 3 — Scoped Rebuilds (Avoid Full Hierarchy Redraws)
-> Implemented by Maria Lucia Benavidez
+> Implemented by Maria Lucia Benavides
 
 #### Problem Identified
 The home screen used a single `_onUpdate()` listener that called `setState(() {})` at the root `_HomeScreenState` level. Flutter's profiler showed that **every controller notification triggered a full rebuild of the entire home screen** — including the fixed header, search bar, location badge, and emergency alert card — even when only the course list data had changed.
@@ -259,6 +259,8 @@ Flutter's widget reconciliation is efficient, but calling `setState` high in the
 - Rebuild count per data update: 4 widgets (down from 20)
 - Frame build time during data load: ~4ms (down from ~14ms)
 - Header, search bar, and badges: 0 unnecessary rebuilds
+
+---
 
 ### Micro-optimization 4 — const Constructors on Static Widgets
 > Implemented by Paola Catherine Jimenez Jaque
