@@ -36,12 +36,12 @@ Calico is a **centralized peer-tutoring marketplace** that replaces informal neg
 
 | Feature | Value to Student | Evidence from Data |
 |---------|-----------------|-------------------|
-| **Top Rated & Available Soon** (BQ3) | Find a high-quality tutor available right now — no searching, no waiting | Tutors filtered by rating > 4.5 and availability in the next 4 hours, served in real time |
-| **Instant Slot Booking** (BQ5) | Book a confirmed session in one tap — no 48-hour confirmation void | 7.86% of all bookings confirmed instantly; rate grows as more tutors adopt the platform |
-| **Your Go-To Tutor** | Personalized recommendation based on your own booking history — no decision fatigue | Built from real completed session data per student per course |
-| **Recommended Courses** (BQ10) | See which courses you've needed help with most — platform surfaces what you already know you need | Derived from session frequency per courseId in tutoringSessions collection |
+| **Top Rated & Available Soon** (BQ3) | Find a high-quality tutor available right now, no searching, no waiting | Tutors filtered by rating > 4.5 and availability in the next 4 hours, served in real time |
+| **Instant Slot Booking** (BQ5) | Book a confirmed session in one tap, no 48-hour confirmation void | 7.86% of all bookings confirmed instantly; rate grows as more tutors adopt the platform |
+| **Your Go-To Tutor** | Personalized recommendation based on your own booking history, no decision fatigue | Built from real completed session data per student per course |
+| **Recommended Courses** (BQ10) | See which courses you've needed help with most, platform surfaces what you already know you need | Derived from session frequency per courseId in tutoringSessions collection |
 | **Location-Aware UI** | On campus → highlights in-person tutors nearby. Off campus → highlights virtual tutors | GPS coordinates compared against campus boundary in real time |
-| **Offline Support** | Book sessions, edit profile, and browse tutors even without internet — nothing is lost | SQLite queue syncs pending bookings automatically on reconnect |
+| **Offline Support** | Book sessions, edit profile, and browse tutors even without internet, nothing is lost | SQLite queue syncs pending bookings automatically on reconnect |
 | **Context-Aware Greeting** | App adapts to your time of day and session schedule — feels personal, not generic | 6 distinct messages derived from device clock + session data |
 
 ---
@@ -64,7 +64,7 @@ Calico is a **centralized peer-tutoring marketplace** that replaces informal neg
 | **Premium tutor profiles** | Tutors pay for boosted visibility in the carousel and search results |
 | **Institutional licenses** | Universities pay for platform access for their student body |
 
-The commission model is directly supported by our data pipeline — every session in `tutoringSessions` is a revenue event. BQ10 tells us which UI flow drives the most conversions, allowing us to optimize the highest-revenue funnel.
+The commission model is directly supported by our data pipeline every session in `tutoringSessions` is a revenue event. BQ10 tells us which UI flow drives the most conversions, allowing us to optimize the highest-revenue funnel.
 
 ---
 
