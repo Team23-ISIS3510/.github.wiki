@@ -641,9 +641,22 @@ Future<void> _search(Map<String, dynamic> params) async {
 ## 3.3 Features Summary
 
 | Feature ID | Feature Name | Team Member | Sprint | Category |
-| ---------- | ------------ | ----------- | ------ | -------- |
-|            |              |             |        |          |
-|            |              |             |        |          |
+|:---|:---|:---|:---|:---|
+| F001 | Secure Multi-Provider Auth (Firebase Email/Password + Google Login) | Daniel Camilo Quimbay Velazquez | 1 | Authentication |
+| F002 | Profile Management (Triple-Layer Cache: LRU, Disk, Network) | Daniel Camilo Quimbay Velazquez | 1 | User Profile |
+| F003 | Course Catalog & Application (Offline support with SQLite) | Daniel Camilo Quimbay Velazquez | 3 | Courses |
+| F004 | Availability Management (CRUD de horarios) | Daniel Camilo Quimbay Velazquez | 3 | Availability |
+| F005 | Shake-to-Report Bug (Acelerómetro + intent de correo) | Daniel Camilo Quimbay Velazquez | 4 | Sensor Feature |
+| F006 | Session Overview (Sesiones entrantes y próximas) | Nikol Katherin Rodriguez Ortiz | 2 | Home Page |
+| F007 | Occupancy Analysis (Análisis de carga horaria vs. disponibilidad) | Nikol Katherin Rodriguez Ortiz | 2 | Home Page |
+| F008 | Tutor Recommendations (Filtrado colaborativo por historial de reservas) | Daniel Camilo Quimbay Velazquez | 3 | Home Page |
+| F009 | Stability Dashboard (Telemetría: sesiones sin crash, latencia API) | Daniel Camilo Quimbay Velazquez | 4 | Analytics |
+| F010 | Session History (Últimas 2 y próximas 2 tutorías) | Daniel Camilo Quimbay Velazquez | 4 | External Service |
+| F011 | Google Authentication (Registro e inicio de sesión con Google) | Nikol Katherin Rodriguez Ortiz | 2 | Authentication |
+| F012 | Past Tutoring History (Historial completo de tutorías pasadas) | Nikol Katherin Rodriguez Ortiz | 4 | Tutor History |
+
+
+
 
 ---
 
