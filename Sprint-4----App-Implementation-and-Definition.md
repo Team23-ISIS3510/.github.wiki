@@ -629,35 +629,41 @@ Future<void> _search(Map<String, dynamic> params) async {
 |         |           |             |                 |               |
 
 ---
+### 4.2 Tutor Search Screen
 
-## 4.2 View Template
+#### View Description
 
-# View [ID] – [VIEW_NAME]
-
-## Purpose
-
-[WRITE HERE]
+A dedicated tutor discovery screen accessible from the bottom navigation bar (Search tab). Students can search tutors by name, filter by Price, Location, Course, and Rating, and browse a ranked list of available tutors. An Auto-Assign option is available for students who want the best match selected automatically.
 
 ---
 
-## Navigation Flow
-
-[WRITE HERE]
-
----
-
-## UI Components
+#### UI Components
 
 | Component | Description |
-| --------- | ----------- |
-|           |             |
-|           |             |
+|-----------|-------------|
+| **Search bar** | Text field to search tutors by name in real time |
+| **Filter chips** | Four tappable pills: Price, Location, Course, Rating — each opens a filter selector |
+| **Auto-Assign row** | Quick action that automatically selects the best available tutor based on active filters |
+| **Tutor list** | Vertical scrollable list showing tutor avatar, name, and rating |
+| **Bottom navigation** | Search tab (index 1) highlighted when on this screen |
 
 ---
 
-## Screenshots
+#### Screen Behavior
 
-* Add screenshots here
+| State | Behavior |
+|-------|---------|
+| **Default** | Shows all available tutors sorted by rating DESC |
+| **Searching** | Filters list in real time by tutor name using `compute()` (Isolate) |
+| **Filter applied** | List updates to show only tutors matching the selected filter combination |
+| **Auto-Assign tapped** | Selects the top-rated tutor with the earliest available slot|
+| **Offline** | Orange banner shown. Last cached results served. Filters and search disabled. |
+| **No results** | Empty state with message and suggestion to clear filters |
+| **Tutor tapped** | Opens `BookingBottomSheet` with tutor, studentId, and courseId |
+
+---
+
+<img width="30%" alt="image" src="https://github.com/user-attachments/assets/902ef37a-e29f-457e-95ee-c08e0a00eb25" />
 
 ---
 
@@ -716,31 +722,100 @@ Future<void> _search(Map<String, dynamic> params) async {
 
 ---
 
-## 5.2 Business Question Template
+### 5.2 BQ9 – Tutor Profile Optimization Usage
+**Question:** How often do tutors use profile optimization tools, and which elements are most frequently updated?
+> Implemented by Paola Catherine Jimenez Jaque
 
-# BQ [ID]
+#### Type of BQ
+This is a **Type 3 Business Question (Monitoring & Retention)** because it:
+- Tracks tutor engagement with the platform over time
+- Identifies which profile fields tutors consider most important
+- Helps the platform understand which optimization tools drive tutor retention
 
-## Question
+#### How the Question is Answered
 
-[WRITE HERE]
+**Core Logic**
+- Every time a tutor updates their profile via `PATCH /users/:id`, the updated fields are logged to a `profile_updates` collection in Firestore
+- Each document stores which fields were changed, the tutorId, and a timestamp
+- The analytics endpoint aggregates these logs to count update frequency per field
 
----
+**Processing Steps**
 
-## Data Pipeline
+| Step | Layer | Description |
+|------|-------|-------------|
+| 1. Event capture | Bronze | Every `PATCH /users/:id` request logs the updated field names to `profile_updates` collection |
+| 2. Aggregation | Silver | `GET /analytics/profile-update-stats` queries `profile_updates`, groups by field name, counts occurrences |
+| 3. Ranking | Silver | Fields sorted by update frequency DESC |
+| 4. Visualization | Gold | Dashboard bar chart showing update count per field |
 
+#### Derived Metrics
 
----
+| Metric | Formula |
+|--------|---------|
+| **Updates per field** | COUNT(profile_updates where field = X) |
+| **Most updated field** | field with MAX(count) |
+| **Total profile updates** | COUNT(all profile_updates documents) |
+| **Active tutors** | COUNT(DISTINCT tutorId in profile_updates) |
 
+#### Pipeline Architecture
 
-## Visualization
+| Layer | Contents |
+|-------|----------|
+| **Bronze** | `profile_updates` collection — raw log documents with `tutorId`, `fields[]`, `timestamp` |
+| **Silver** | Group by field name → COUNT per field → sort DESC |
+| **Gold** | AGGREGATE → SHAPE → WRAP → SERVE `GET /analytics/profile-update-stats` → Dashboard bar chart |
 
-| Visualization Type | Purpose |
-| ------------------ | ------- |
-|                    |         |
+#### Architectural Location
 
----
+```
+analytics → profileUpdateStats (BQ9)
+users → user.service → updateUser() → logs to profile_updates
+```
 
+#### Data Logged per Update
 
+```typescript
+// Logged on every PATCH /users/:id
+await db.collection('profile_updates').add({
+  tutorId: userId,
+  fields: Object.keys(updateDto), // e.g. ['bio', 'hourlyRate']
+  timestamp: new Date(),
+});
+```
+
+#### Visualization Justification
+- Included in the existing dashboard alongside other system metrics
+- Bar chart clearly shows which fields tutors update most — actionable for product decisions
+- Connects directly to the backend via `GET /analytics/profile-update-stats` — realtime, no files
+
+#### Business Value
+- Identifies which profile features tutors value most
+- Informs which optimization tools to improve or promote
+- Tracks tutor engagement with the platform over time
+- Higher profile update frequency correlates with more active tutors
+
+#### Rationale
+The pipeline follows a **Bronze → Silver → Gold architecture**:
+
+- **Bronze Layer**
+  - Raw collection: `profile_updates`
+  - Each document logged at the moment of a PATCH request
+  - No hardcoded data — every log is a real tutor action
+
+- **Silver Layer**
+  - Firestore query groups documents by field name
+  - In-memory aggregation counts occurrences per field
+  - Sorts by frequency DESC
+
+- **Gold Layer**
+  - **AGGREGATE**: COUNT per field + DISTINCT tutor count
+  - **SHAPE**: ranked array of `{ field, count }` objects
+  - **WRAP**: API response with metadata
+  - **SERVE**: `GET /analytics/profile-update-stats` → Dashboard
+
+#### Analytics Pipeline Diagram
+
+<img width="35%" alt="image" src="https://github.com/user-attachments/assets/93d03cc4-62f5-43ae-9069-af52a48d4083" />
 
 # Kotlin Version
 
