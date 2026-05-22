@@ -91,9 +91,9 @@ This creates a **network effect**: the more students use Calico, the more valuab
 
 # 2. Micro-Optimization Strategies
 
-# Flutter 
+# 2.1 Flutter 
 
-## 2.1 Optimization Overview
+## 2.1.1 Optimization Overview
 
 | Optimization ID | Feature | Objective | Status | Owner
 |---|---|---|---|---|
@@ -102,7 +102,7 @@ This creates a **network effect**: the more students use Calico, the more valuab
 
 ---
 
-## 2.2 Optimization Details
+## 2.1.2 Optimization Details
 
 ## Micro-optimization Strategies
 
@@ -382,9 +382,9 @@ RepaintBoundary(
 
 ---
 
-# Kotlin Version
+# 2.2 Kotlin Version
 
-## 2.3 Optimization Overview
+## 2.2.1 Optimization Overview
 
 | Optimization ID | Feature | Objective | Status |
 | --------------- | ------- | --------- | ------ |
@@ -393,7 +393,7 @@ RepaintBoundary(
 
 ---
 
-## 2.4 Optimization Details
+## 2.2.2 Optimization Details
 
 # Optimization [ID]
 
