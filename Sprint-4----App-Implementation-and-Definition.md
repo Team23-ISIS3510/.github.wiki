@@ -60,11 +60,9 @@ Calico is a **centralized peer-tutoring marketplace** that replaces informal neg
 
 | Stream | Description |
 |--------|-------------|
-| **Commission per session** | Platform takes a % of each tutoring session fee — aligns revenue with usage |
-| **Premium tutor profiles** | Tutors pay for boosted visibility in the carousel and search results |
-| **Institutional licenses** | Universities pay for platform access for their student body |
-
-The commission model is directly supported by our data pipeline every session in `tutoringSessions` is a revenue event. BQ10 tells us which UI flow drives the most conversions, allowing us to optimize the highest-revenue funnel.
+|  |  |
+| |  |
+|  |  |
 
 ---
 
