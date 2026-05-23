@@ -421,6 +421,7 @@ RepaintBoundary(
 `RepaintBoundary` promotes its child to a separate compositing layer in Skia/Impeller. When the banner animates, only that layer is repainted and re-composited — the course list and session cards below it are untouched. This is especially impactful for animations that run continuously or frequently, since every saved repaint directly reduces GPU work.
 
 ---
+## 2.2 Kotlin Version
 
 ### 2.2.1 Optimization Overview
 
