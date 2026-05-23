@@ -430,6 +430,7 @@ RepaintBoundary(
 | Optimization ID | Feature | Objective | Status |
 |:---|:---|:---|:---|
 | OPT-001 | History Screen (Compose) | Replace `Column.verticalScroll` with `LazyColumn` for efficient list rendering | Completed |
+| OPT-002 | Courses screen | Avoid repeated list scans while rendering available courses | Implemented |
 
 ---
 
@@ -677,8 +678,6 @@ LazyColumn(
 | Memory Allocations | 28 MB | 12 MB | ↓ 57% |
 | Janky frames (scroll) | 8 per 1000 | 1 per 1000 | ↓ 87% |
 
-> *Note: Your numbers may vary depending on the number of sessions and device. Test with at least 30+ sessions to see the difference clearly.*
-
 ### Final Justification
 
 Changing from `Column.verticalScroll` to `LazyColumn` is the most impactful optimization for this screen. When a tutor has many past sessions (30, 50, or 100), the old approach composed everything at once, causing high CPU usage, memory spikes, and scroll jank.
@@ -686,6 +685,75 @@ Changing from `Column.verticalScroll` to `LazyColumn` is the most impactful opti
 With `LazyColumn`, only visible items are composed, reducing initial work by ~70%. The scroll is smooth, and images are loaded lazily. This follows Jetpack Compose best practices for lists.
 
 The only trade-off is slightly more code (`item` and `items`), but the performance gain is well worth it.
+---
+
+#### Optimization 2 - Courses screen applied-course lookup
+
+##### Context
+
+The `CoursesScreen` displays approved courses, available courses, and pending applications. In the available courses section, the UI requires checking whether each course has already been applied for.
+
+##### Performance Problem
+
+Before the optimization, each course card performed repeated linear scans:
+
+* `state.applications.any { ... }`
+* `state.pendingApplications.any { ... }`
+
+This $O(n)$ operation runs once per course and repeats on every recomposition. The UI redundantly executes this calculation even when the underlying state remains unchanged, generating high CPU load and memory churn due to lambda and iterator allocations.
+
+##### Optimization Strategy
+
+Implement a precomputed lookup structure so the screen computes the application status strictly once per state change:
+
+* Build a `Set` of applied course IDs from `state.applications` and `state.pendingApplications`
+* Execute an $O(1)$ `contains(course.id)` check inside the list loop
+* Retain identical UI behavior
+
+##### Profiling Before Optimization
+
+**Scenario:** Open Courses and scroll through the available courses section.
+
+| Metric | Observation |
+|---|---|
+| CPU Usage | Heavy Main thread activity during `CoursesScreen` composition due to repeated sequence evaluations. |
+| Memory Usage | Total: 362.6 MB. High temporary allocation churn (471,030 `Object[]` allocations) caused by iterators. |
+| Render Time | System trace indicates severe jank, with individual frames taking up to 272 ms and missing deadlines. |
+| Other | High frequency of Garbage Collection (GC) pauses triggered by the continuous creation of short-lived objects. |
+
+#### Evidence
+
+* Screenshot: (CPU Trace)
+
+<img width="1371" height="890" alt="image" src="https://github.com/user-attachments/assets/cdc150dc-ecb3-40d9-a44f-f8245a7e9cac" />
+
+* Screenshot: `profiler-before-memory.png` (Memory Allocations)
+
+<img width="1600" height="796" alt="image" src="https://github.com/user-attachments/assets/32f2d43a-c68a-4170-ba90-b2ec7a5488c7" />
+
+* Profiling tool used: Android Studio Profiler
+
+### Code Snippet Before
+
+```kotlin
+state.availableCourses.forEach { course ->
+    val hasApiApplication = state.applications.any { it.courseId == course.id && it.status == "pending" }
+    val hasPendingApplication = state.pendingApplications.any { it.courseId == course.id }
+    val isApplied = course.hasApplied || hasApiApplication || hasPendingApplication
+
+    AvailableCourseCardCompact(
+        course = course.copy(hasApplied = isApplied),
+        onCardClick = { onCourseSelected?.invoke(course.id) },
+        onApplyClick = {
+            selectedCourseForApplication = course
+            showApplicationDialog = true
+            applicationNotes = ""
+        }
+    )
+}```
+
+
+
 ---
 
 ## 3. New Features
