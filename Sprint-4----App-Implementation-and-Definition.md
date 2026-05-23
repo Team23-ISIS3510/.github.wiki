@@ -1878,3 +1878,7 @@ Same BQs, two perspectives — the table makes it obvious which sprint a BQ was 
 
 ---
 
+Flutter release link: https://appdistribution.firebase.google.com/testerapps/1:1056254794426:android:a6657b597388a2d7188083/releases/409m7hc6dv61g?utm_source=firebase-console
+
+Ethics video: https://youtu.be/jd3T2Fvip90
+
