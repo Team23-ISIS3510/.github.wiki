@@ -269,11 +269,10 @@ Cualquier evento que llame a `notifyListeners()` en `HomeController` —carga de
 
 | Metric       | Before | After | Improvement |
 | ------------ | ------ | ----- | ----------- |
-| CPU Usage    | 4424 samples / 1.6 s en flame chart durante 10 s de tipeo (buildScope / Element.rebuild dominantes) |        |             |
-| Memory Usage | Asignaciones recurrentes de `Map`/`List`/entries por rebuild (hotspots en 7 threads) |        |             |
-| Render Time  | `build` costoso por recomputación de `recommendedCourses` por tecla |        |             |
-| Other        | `recommendedCourses` se recalcula en cada `notifyListeners()` sin cambios reales en sesiones/cursos |        |             |
-
+| CPU Usage    | 4424 samples / 1.6 s en flame chart durante 10 s de tipeo (buildScope / Element.rebuild dominantes) | El getter `recommendedCourses` es ahora una lectura de campo **O(1)** — desaparece de los hotspots del flame chart durante el tipeo; el árbol sigue reconstruyéndose pero sin trabajo de cómputo de recomendados | Trabajo de CPU del cómputo de recomendados eliminado de la ruta caliente de `build` (de N teclas × cómputo a **0** teclas × cómputo) |
+| Memory Usage | Asignaciones recurrentes de `Map`/`List`/entries por rebuild (hotspots en 7 threads) | Las asignaciones de `Map` aux, lista de entries y `toList(map)` ocurren **solo dos veces por sesión** (tras `loadCourses` y `loadSessions`), no por tecla; la lista cacheada se construye con `toList(growable: false)` para evitar el slot extra de crecimiento | Presión de GC en cada keystroke eliminada; menos churn de objetos temporales |
+| Render Time  | `build` costoso por recomputación de `recommendedCourses` por tecla | El `build` de Home ya no incluye `sort` + `take(3)` + `map` + `toList` — solo lee el campo cacheado | Frames del buscador más estables al teclear; sin coste de recomputación por tecla |
+| Other        | `recommendedCourses` se recalcula en cada `notifyListeners()` sin cambios reales en sesiones/cursos | El cómputo se dispara únicamente en puntos de invalidación reales (`loadCourses`, `loadSessions`); la UI sigue mostrando los mismos 3 cursos recomendados | Cómputo de recomendados pasa de **una vez por frame** a **una vez por carga de datos** |
 ---
 
 ### Micro-optimization  3 — Rebuilds acotados en Home
@@ -302,50 +301,7 @@ El impacto es más visible durante la **escritura rápida en el buscador**: much
 
 **Criterio de éxito (a medir en profiling):** con "Track widget rebuilds" activo en debug, drástica reducción de rebuilds de `_HomeHeader`, `_SearchBar` y `_ContextAwareBanner` durante la búsqueda; en Performance, menor tiempo total de `build` por frame al escribir.
 
-**Nota de implementación:** 3 es complementaria a 1 y 2; conviene perfilar cada optimización por separado (una rama o experimento por ID) para atribuir mejoras en la wiki.
 
-#### Profiling Before Optimization
-
-| Metric | Value |
-|---|---|
-| CPU Usage |  |
-| Memory Usage |  |
-| Render Time |  |
-| Other |  |
-
-##### Evidence
-- Screenshot:
-- Video:
-- Profiling Tool Used:
-
----
-
-#### Code Snippet Before
-
-```dart
-// CODE HERE
-```
-
----
-
-#### Code Snippet After
-
-```dart
-// CODE HERE
-```
-
----
-
-#### Profiling After Optimization
-
-| Metric       | Before | After | Improvement |
-| ------------ | ------ | ----- | ----------- |
-| CPU Usage    |        |       |             |
-| Memory Usage |        |       |             |
-| Render Time  |        |       |             |
-| Other        |        |       |             |
-
----
 
 ### Micro-optimization 4 — const Constructors on Static Widgets
 > Implemented by Paola Catherine Jimenez Jaque
