@@ -1318,7 +1318,7 @@ Because BQ6 is computed from a cached source list, the answer is available in ev
 - Ordering favorites by recency turns the strip itself into a visual answer: leftmost = most active course, rightmost = stale or never-booked.
 - The 7-day nudge threshold matches typical academic weekly cadence, encouraging consistent practice without spamming users who just had a session.
 
-<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/97849219-e51e-42a3-9d53-720ad4a0d8e5" />
+<img width="100%" height="100%" alt="image" src="https://github.com/user-attachments/assets/97849219-e51e-42a3-9d53-720ad4a0d8e5" />
 
 #### Business Value
 - **Personalized re-engagement**: students see at a glance which favorite course they've neglected, lowering the discovery cost of "what should I book next?".
@@ -1347,36 +1347,8 @@ BQ6 deliberately avoids a backend pipeline because the question is **per-student
 
 #### Analytics Pipeline Diagram
 
-```
-┌─────────────────────────┐      ┌──────────────────────────────┐
-│ /tutoring-sessions/     │      │ SharedPreferences            │
-│   student/{studentId}   │      │   favorite_course_ids        │
-└───────────┬─────────────┘      └─────────────┬────────────────┘
-            │                                  │
-            ▼                                  ▼
-┌─────────────────────────┐      ┌──────────────────────────────┐
-│ SessionRepositoryImpl   │      │ FavoriteCoursesRepository    │
-│   (LRU, per studentId)  │      │   (in-memory Set + persist)  │
-└───────────┬─────────────┘      └─────────────┬────────────────┘
-            │  List<SessionEntity>             │  Set<String>
-            └────────────────┬─────────────────┘
-                             ▼
-            ┌────────────────────────────────────┐
-            │ CourseSessionRecency                │
-            │   .daysSinceLastSessionByCourse()   │
-            │     • exclude cancelled/no_show     │
-            │     • group by courseId             │
-            │     • max(startDateTime)            │
-            │     • now − latest in whole days    │
-            └────────────────┬───────────────────┘
-                             ▼  Map<courseId, int>
-            ┌────────────────────────────────────┐
-            │ CoursesScreen — Favorites strip     │
-            │   • sort by daysSince ASC           │
-            │   • label "N days ago"              │
-            │   • nudge if daysSince ≥ 7          │
-            └────────────────────────────────────┘
-```
+<img width="100%" height="100%" alt="image" src="https://github.com/user-attachments/assets/737d1b8b-87b1-4d0e-b859-3c24670f2756" />
+
 
 ---
 
