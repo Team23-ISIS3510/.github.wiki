@@ -1651,7 +1651,156 @@ The pipeline follows a **Bronze → Silver → Gold architecture**:
 <img width="35%" alt="image" src="https://github.com/user-attachments/assets/93d03cc4-62f5-43ae-9069-af52a48d4083" />
 
 
-### 5.2 BQ16 - Use of history by tutor
+### 5.3 BQ11 -- Peak Tutoring Session Hours for Local Commerce
+
+**Question:** During which specific hours of the week do we observe the highest volume of active tutoring sessions, and how can this aggregated schedule be packaged for local commerce (e.g., Rappi, cafes) to run targeted promotions during peak student activity?
+> Implemented by Daniel Camilo Quimbay Velasquez
+
+#### Type of BQ
+
+This is a **Type 4 Business Question (Benefits from data / Monetizing aggregated usage trends with third parties)** because it:
+
+- Aggregates existing operational data (session timestamps) into an anonymized, derivative dataset with standalone commercial value.
+- Targets an external stakeholder (local commerce) rather than an internal product decision, making the data itself the product.
+- Requires no personal identifiable information -- only time-bucket counts -- so it is safe to package and license to third parties.
+- Opens a new revenue stream: the platform can sell weekly "heatmap reports" or API access to businesses near campuses.
+
+#### How the Question is Answered
+
+BQ11 is computed entirely server-side via a single Firestore collection scan over `tutoring_sessions`. No new write path, no client changes, and no external dependency. The result is served through a dedicated REST endpoint and embedded in the existing analytics dashboard.
+
+**Core Logic**
+
+The service method `getPeakSessionHours()` in `AnalyticsService`:
+
+1. Reads all documents from the `tutoring_sessions` Firestore collection.
+2. Filters out sessions whose status is `cancelled`, `declined`, or `rejected` -- only completed, confirmed, or in-progress sessions count as "active."
+3. Extracts the session timestamp from `scheduledStart` (falling back to `scheduledDateTime`, then `startDateTime`) using the `safeToDate()` helper that handles Firestore Timestamp, `Date`, string, and number formats.
+4. Negatively converts each timestamp to UTC `dayOfWeek` (0 = Sunday, 6 = Saturday) and `hourOfDay` (0 -- 23).
+5. Counts sessions per `(dayOfWeek, hourOfDay)` bucket into an in-memory `Map<string, number>`.
+6. Builds two views:
+   - **topHours**: sorted descending by count (ties broken by day then hour), limited to N (default 5).
+   - **heatmap**: a full 7 &times; 24 grid with zero-fill for empty buckets, ready for Chart.js or similar heatmap renderers.
+7. Returns the result wrapped with `timezone: 'UTC'` and `totalSessions`.
+
+The controller at `GET /analytics/peak-session-hours` validates the optional `limit` query parameter (must be a positive integer), delegates to the service, and wraps the response in `{ success: true, ... }`.
+
+**Processing Steps**
+
+| Step | Layer | Description |
+|------|-------|-------------|
+| 1. Read | Data | `db.collection('tutoring_sessions').get()` -- full scan via Admin Firestore SDK (no index required). |
+| 2. Filter | Service | Discards documents where `status` in `{cancelled, declined, rejected}`. |
+| 3. Extract | Service | Resolves best-available timestamp field (`scheduledStart` &gt; `scheduledDateTime` &gt; `startDateTime`). |
+| 4. Bucket | Service | Groups by UTC `dayOfWeek` &times; `hourOfDay`, increments in-memory counter. |
+| 5. Rank | Service | Sorts bucket entries by `count DESC, dayOfWeek ASC, hourOfDay ASC`; slices top N. |
+| 6. Pad heatmap | Service | Generates complete 7x24 grid with zero counts for empty buckets. |
+| 7. Serve | Controller | Wraps result in `{ success, timezone, totalSessions, topHours, heatmap }`. |
+| 8. Visualize | Dashboard | Embedded in `GET /analytics/dashboard` as "Peak Campus Study Hours (BQ11)" section with a ranked table. |
+
+#### Derived Metrics
+
+| Metric | Formula |
+|--------|---------|
+| **`totalSessions`** | `COUNT(sessions WHERE status NOT IN {cancelled, declined, rejected})` |
+| **`count(day, hour)`** | `COUNT(sessions WHERE dayOfWeek = day AND hourOfDay = hour AND status not excluded)` |
+| **Top N time blocks** | `topHours = ARRAY_SORT(counts BY count DESC, day ASC, hour ASC)[:limit]` |
+| **Heatmap density** | `heatmap[day][hour] = count(day, hour) ?? 0` over the full 7&times;24 grid |
+
+#### Pipeline Architecture
+
+| Layer | Contents |
+|-------|----------|
+| **Source** | Firestore collection `tutoring_sessions` (already populated by the booking flow -- no new data source needed). |
+| **L1 -- Raw scan** | `db.collection('tutoring_sessions').get()` -- full read; no indexes, no filters at the database level. |
+| **L2 -- In-memory aggregation** | `Map<string, number>` keyed by `"${dayOfWeek}-${hourOfDay}"`; single pass O(n). |
+| **L3 -- Response shape** | Two projections: `topHours` (ranked slice) and `heatmap` (dense 7x24 matrix). |
+| **Gold -- API** | `GET /analytics/peak-session-hours?limit=5` |
+| **Gold -- Dashboard** | `GET /analytics/dashboard` HTML section with ranked table. |
+
+#### Architectural Location
+
+```
+src/modules/analytics/
+├── analytics.service.ts          ← getPeakSessionHours() (lines 1039-1117)
+├── analytics.controller.ts       ← GET /analytics/peak-session-hours (lines 461-507)
+│                                  ← GET /analytics/dashboard (lines 585-883, BQ11 section)
+└── analytics.module.ts           ← routes registered under 'analytics' prefix
+```
+
+#### Data Flow
+
+```
+tutoring_sessions (Firestore)
+        |
+  db.collection('tutoring_sessions').get()
+        |
+  filter status ∉ {cancelled, declined, rejected}
+        |
+  safeToDate(timestamp) → getUTCDay() + getUTCHours()
+        |
+  Map<"day-hour", count>  ← in-memory aggregation
+        |
+  +-- topHours  (sort DESC count, slice limit)
+  +-- heatmap   (7×24 zero-padded grid)
+        |
+  GET /analytics/peak-session-hours  ← JSON response
+  GET /analytics/dashboard           ← HTML table in dashboard
+```
+
+#### Visualization Justification
+
+- The ranked table (dashboard) makes the answer to "which hours are peak?" immediately scannable: #1, #2, #3 with day label, hour label, and session count.
+- The full 7 &times; 24 heatmap array is designed for a Chart.js matrix plugin or a third-party heatmap widget, which could be rendered on a dashboard page or exported as a CSV for commerce partners.
+- UTC timestamps ensure the answer is portable across time zones; a downstream commerce partner can apply their own campus-local offset.
+
+#### Business Value
+
+- **New revenue stream**: The weekly heatmap can be licensed to local businesses (Rappi, campus cafes, food trucks) that want to align marketing spend with student foot traffic. A cafe near campus, for example, could push "20 % off iced coffee" notifications during the Tuesday 10:00 slot when 18+ tutoring sessions are actively running.
+- **Zero marginal cost**: The data already exists in Firestore as a byproduct of the booking system; the aggregation is a single collection scan with no new infrastructure, no partner integration on the read path, and no ETL pipeline.
+- **Privacy-safe**: Only aggregate counts are exposed -- no student IDs, no course details, no tutor identities. The product is statistical, not personal.
+- **Defensible moat**: Competitors without a booking platform cannot produce this dataset. It strengthens the platform's value proposition to the university ecosystem beyond just tutoring.
+
+#### Rationale
+
+- **Why a full Firestore scan instead of a pre-aggregated collection?**
+  At current scale (hundreds to low thousands of sessions), scanning the entire collection on every request is fast enough (sub-200 ms) and avoids any write-side complexity. A pre-aggregated `session_hourly_counts` collection can be introduced as a Bronze &rarr; Silver pipeline when the collection grows past tens of thousands of documents.
+
+- **Why UTC and not local time?**
+  UTC is the neutral interchange format. The platform may expand to multiple campuses in different time zones; storing and serving in UTC allows each consumer (dashboard, commerce partner) to apply their own offset. The `heatmap` consumer can convert by shifting rows.
+
+- **Why exclude cancelled / declined / rejected?**
+  Only active sessions represent real student presence on campus. A cancelled session does not generate foot traffic, so counting it would inflate the commercial signal and mislead partners who pay for promotion slots.
+
+- **Why an optional `limit` parameter?**
+  The default top 5 is useful for a quick dashboard glance, but a commerce partner negotiating a weekly promotion might want the top 10 or all 168 buckets to decide which hours to target. The heatmap is always complete regardless of `limit`.
+
+- **Why the full 7x24 heatmap alongside topHours?**
+  `topHours` answers "which are the peaks" (the question's first half), while `heatmap` enables the second half ("package for local commerce"). A partner can run their own clustering or overlay their delivery-cost model on the full grid without needing a second API call.
+
+#### Analytics Pipeline Diagram
+
+```
+Bronze                        Silver                        Gold
+─────────────────────────────────────────────────────────────────────
+tutoring_sessions         in-memory aggregation          GET /analytics/peak-session-hours
+(Firestore collection)          |                              |
+  |                              +-- group by (day, hour)      +-- { success, timezone,
+  |                              +-- count per bucket               totalSessions,
+  |                              +-- sort DESC                      topHours[{day,hour,count}],
+  |                              +-- slice N                        heatmap[168] }
+  |                              |
+  |                              +-- 7×24 zero-pad
+  |                              |
+  v                              v                              v
+[Raw booking events]      [Ranked time blocks           [JSON API + Dashboard
+                          + dense heatmap]               HTML table]
+```
+
+
+
+
+### 5.4 BQ16 - Use of history by tutor
 
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
