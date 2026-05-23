@@ -1197,15 +1197,15 @@ Future<void> _search(Map<String, dynamic> params) async {
 | Feature ID | Feature Name | Team Member | Sprint | Category |
 |:---|:---|:---|:---|:---|
 | F001 | Secure Multi-Provider Auth (Firebase Email/Password) | Daniel Camilo Quimbay Velazquez | 2 | Authentication |
-| F002 | Profile Management (Triple-Layer Cache: LRU, Disk, Network) | Daniel Camilo Quimbay Velazquez | 3 | User Profile |
-| F003 | Course Catalog & Application (Offline support with SQLite) | Daniel Camilo Quimbay Velazquez | 3 | Courses |
-| F004 | Availability Management (CRUD for time slots) | Nikol Katherin Rodriguez Ortiz | 3 | Availability |
 | F005 | Shake-to-Report Bug (Accelerometer + email intent) | Daniel Camilo Quimbay Velazquez | 2 | Sensor Feature |
 | F006 | Session Overview (Incoming and upcoming sessions) | Nikol Katherin Rodriguez Ortiz | 2 | Home Page |
 | F007 | Occupancy Analysis (Workload vs. available slots analysis) | Nikol Katherin Rodriguez Ortiz | 2 | Home Page |
 | F008 | Tutor Recommendations (Collaborative filtering based on booking history) | Nikol Katherin Rodriguez Ortiz | 2 | Home Page |
 | F009 | Stability Dashboard (Telemetry: crash-free sessions, API latency) | Daniel Camilo Quimbay Velazquez | 2 | Analytics |
 | F011 | Google Authentication (Sign-up and login with Google) | Nikol Katherin Rodriguez Ortiz | 2 | Authentication |
+| F002 | Profile Management (Triple-Layer Cache: LRU, Disk, Network) | Daniel Camilo Quimbay Velazquez | 3 | User Profile |
+| F003 | Course Catalog & Application (Offline support with SQLite) | Daniel Camilo Quimbay Velazquez | 3 | Courses |
+| F004 | Availability Management (CRUD for time slots) | Nikol Katherin Rodriguez Ortiz | 3 | Availability |
 | F012 | Past Tutoring History (Complete history of past tutoring sessions) | Nikol Katherin Rodriguez Ortiz | 4 | Tutor History |
 | F013 | Course Details and Notes (Course notes, recent sessions and toggle favorite) | Daniel Camilo Quimbay Velazquez | 4 | Courses |
 
@@ -2144,19 +2144,19 @@ This section answers the six points required for the project-level wiki, with **
 ### 6.1.2 Kotlin
 
 | Feature | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 |
-|---------|:--------:|:--------:|:--------:|:--------:|
-| F001 — Secure Multi-Provider Auth (Email + Google) | ✅ | | | |
-| F002 — Profile Management (triple-layer cache) | ✅ | | | |
-| F006 — Session Overview (Home page) | | ✅ | | |
-| F007 — Occupancy Analysis (workload vs slots) | | ✅ | | |
-| F011 — Google Authentication on Kotlin client | | ✅ | | |
-| F003 — Course Catalog & Application (offline w/ SQLite) | | | ✅ | |
-| F004 — Availability Management (CRUD time slots) | | | ✅ | |
-| F008 — Tutor Recommendations (collaborative filtering) | | | ✅ | |
-| F005 — Shake-to-Report Bug | | | | ✅ |
-| F009 — Stability Dashboard (telemetry) | | | | ✅ |
-| F010 — Session History (last 2 + next 2) | | | | ✅ |
-| F012 — Past Tutoring History view with offline cache | | | | ✅ |
+|---|:---:|:---:|:---:|:---:|
+| F001 — Secure Multi-Provider Auth (Firebase Email/Password) | | ✅ | | |
+| F005 — Shake-to-Report Bug (Accelerometer + email intent) | | ✅ | | |
+| F006 — Session Overview (Incoming and upcoming sessions) | | ✅ | | |
+| F007 — Occupancy Analysis (Workload vs slots) | | ✅ | | |
+| F008 — Tutor Recommendations (Collaborative filtering) | | ✅ | | |
+| F009 — Stability Dashboard (Telemetry) | | ✅ | | |
+| F011 — Google Authentication (Sign-up and login with Google) | | ✅ | | |
+| F002 — Profile Management (Triple-Layer Cache) | | | ✅ | |
+| F003 — Course Catalog & Application (Offline w/ SQLite) | | | ✅ | |
+| F004 — Availability Management (CRUD for time slots) | | | ✅ | |
+| F012 — Past Tutoring History (Complete history) | | | | ✅ |
+| F013 — Course Details and Notes (Course notes, recent sessions) | | | | ✅ |
 
 ---
 
