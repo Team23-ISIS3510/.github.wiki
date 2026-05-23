@@ -1202,6 +1202,7 @@ The interface was designed with real mobile devices in mind, prioritizing readab
 | **BQ3** | For a given student, which tutors with rating >4.5 and availability within the next 4 hours should be recommended? | Type 2 | Maria Lucia Benavides Domínguez | 4 |
 | **BQ4** | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? | Type 2 | Nikol Katherin Rodriguez Ortiz | 2 |
 | **BQ5** | What percentage of booking attempts for the earliest available slot succeed instantly without manual confirmation? | Type 2 | Paola Catherine Jimenez Jaque | 4 |
+| **BQ6** | For a given student, how many days have passed since their last tutoring session in each of their favorite courses? | Type 2 | Maria Lucia Benavides Domínguez | 4 |
 | **BQ8** | Which student-side features correlate most strongly with higher booking frequency and repeat session rates over time? | Type 3 | Maria Lucia Benavides Domínguez | 4 |
 | **BQ9** | How often do tutors use profile optimization tools, and which elements are most frequently updated? | Type 3 | Paola Catherine Jimenez Jaque | 4 |
 | **BQ10** | What percentage of booked sessions originate from the "Combined availability" view versus the standard search results with specific availability? | Type 3 | Paola Catherine Jimenez Jaque | 4 |
@@ -1209,6 +1210,211 @@ The interface was designed with real mobile devices in mind, prioritizing readab
 | **BQ15** | Does the average homepage load time exceed the performance threshold of 2 seconds, and in what percentage of sessions is this target not met? | Type 1 | Nikol Katherin Rodriguez Ortiz | 3 |
 | **BQ16** | What is the weekly percentage of tutors who use the history view feature? | Type 3 | Nikol Katherin Rodriguez Ortiz | 4 |
 
+
+---
+
+### 5.2 BQ6 – Days Since Last Session per Favorite Course
+**Question:** For a given student, how many days have passed since their last tutoring session in each of their favorite courses?
+> Implemented by Maria Lucia Benavides Domínguez
+
+#### Type of BQ
+This is a **Type 2 Business Question (Personalization / Real-time decision support)** because it:
+- Produces a per-student, per-course signal that drives an immediate UI decision (which favorite is shown first, and which one should be nudged for re-booking).
+- Operates over the student's own historical session data, not aggregated cohort metrics.
+- Is computed on every screen entry so the answer is always anchored to the current calendar day — a stale "5 days ago" rendered as "5 days ago" tomorrow would be wrong.
+
+#### How the Question is Answered
+
+Unlike BQ9 (which runs as a Bronze → Silver → Gold pipeline on the backend), **BQ6 is computed entirely client-side on the Flutter device**. The backend already exposes the full session history endpoint, so the only new logic lives in a pure-domain Dart service. This keeps the network surface unchanged and lets the answer be served instantly from cache even when offline.
+
+**Core Logic**
+
+For each `(studentId, courseId)` pair where the student has hearted the course, the device:
+1. Loads the student's full session list via `SessionRepositoryImpl.getStudentSessions(studentId)` — already a cached call (LRU, per-student).
+2. Filters out sessions that don't qualify as "completed past sessions" (future starts, missing dates, or cancelled / rejected / declined / no-show statuses).
+3. For each remaining session, groups by `courseId` and keeps the **latest** `startDateTime` per course.
+4. Subtracts that latest day from the current calendar day (date-only, no hours) and returns the integer number of whole days.
+
+The favorites strip in the Courses screen uses this map to:
+- **Sort** the favorites — smallest "days since" first → most recently studied course on the left.
+- **Label** each favorite ("Last session today" / "yesterday" / "N days ago" / "No sessions yet").
+- **Nudge** courses where the gap reaches `nudgeThresholdDays = 7` ("Time to book again" or "Book your first session" for never-booked courses).
+
+**Processing Steps**
+
+| Step | Layer | Description |
+|------|-------|-------------|
+| 1. Read | Data | `SessionRepositoryImpl.getStudentSessions(studentId)` returns the LRU-cached `List<SessionEntity>` (or fetches `GET /tutoring-sessions/student/:studentId` once on cache miss). |
+| 2. Read favorites | Data | `FavoriteCoursesRepository.ids` returns the in-memory `Set<String>` of favorite `courseId`s (mirror of `SharedPreferences` `favorite_course_ids`). |
+| 3. Filter past sessions | Domain | `CourseSessionRecency._countsAsPastSession` keeps only sessions whose status is not in `{cancelled, rejected, declined, no_show}` and whose `startDateTime` is on or before `now`. |
+| 4. Group + reduce | Domain | `CourseSessionRecency.daysSinceLastSessionByCourse` walks the filtered list once, keeping the latest `_dateOnly(startDateTime)` per `courseId` in a `Map<String, DateTime>`. |
+| 5. Convert to days | Domain | For every entry, `now.difference(latestDay).inDays` → `Map<String, int>`. Using date-only differences avoids "23 hours ≠ 1 day" off-by-one bugs. |
+| 6. Sort favorites | Presentation | `_CoursesScreenState._sortedFavoriteCourses` orders favorites by ascending "days since"; never-booked favorites fall through to alphabetical-by-name. |
+| 7. Render | UI | Favorite chips show the recency label; the screen highlights courses past the nudge threshold with a "Time to book again" hint. |
+
+#### Derived Metrics
+
+| Metric | Formula |
+|--------|---------|
+| **`daysSince(courseId)`** | `floor(now_date − max(session.startDate where session.courseId = courseId AND session.status ∉ excluded AND session.startDate ≤ now))` in calendar days |
+| **`shouldNudge(courseId)`** | `daysSince(courseId) is null OR daysSince(courseId) ≥ nudgeThresholdDays` (default `7`) |
+| **Favorite ordering key** | `daysSince(courseId) ?? +∞`, ties broken by `course.name` ASC |
+| **Per-favorite label** | `0 → "today"`, `1 → "yesterday"`, `N → "N days ago"`, `null → "No sessions yet"` |
+
+#### Pipeline Architecture (client-side)
+
+| Layer | Contents |
+|-------|----------|
+| **Source** | Backend endpoint `GET /tutoring-sessions/student/:studentId` (already used by Home — **no new backend route needed**). |
+| **L1 — Sessions cache** | `SessionRepositoryImpl._sessionsCache` — static `LRUCache<String, List<SessionEntity>>` keyed by `studentId`, TTL from `HomeRemoteMemoryCachePolicy`. Survives screen rebuilds and is shared with Home. |
+| **L1 — Favorites cache** | `FavoriteCoursesRepository._ids` — in-memory `Set<String>`, mirrored to `SharedPreferences` (`favorite_course_ids`). Read is O(1); writes are best-effort persisted. |
+| **Domain** | `CourseSessionRecency.daysSinceLastSessionByCourse(sessions, {reference})` — pure function, dependency-free, easily unit-testable with an injected `reference` `DateTime`. |
+| **Presentation** | `CoursesScreen._sortedFavoriteCourses` (ordering) + favorite chip widget (label + nudge). Rebuild driven by `FavoriteCoursesRepository.changes` (`ValueNotifier<Set<String>>`) and connectivity stream. |
+
+#### Architectural Location
+
+```
+features/home/
+├── data/repositories/
+│   ├── session_repository_impl.dart        ← L1 LRU per student
+│   └── favorite_courses_repository.dart    ← in-memory Set + SharedPreferences
+├── domain/services/
+│   └── course_session_recency.dart         ← BQ6 pure logic (this file)
+└── presentation/screens/
+    └── courses_screen.dart                 ← consumes both, renders Favorites strip
+```
+
+#### Code Reference
+
+The full BQ6 computation lives in a single pure Dart file with no Flutter dependencies, which is what allows it to run identically on device, in tests, and in any future analytics export:
+
+```dart
+// features/home/domain/services/course_session_recency.dart
+static Map<String, int> daysSinceLastSessionByCourse(
+  Iterable<SessionEntity> sessions, {
+  DateTime? reference,
+}) {
+  final now = _dateOnly(reference ?? DateTime.now());
+  final latestByCourse = <String, DateTime>{};
+
+  for (final session in sessions) {
+    final courseId = session.courseId;
+    final start = session.startDateTime;
+    if (courseId == null ||
+        courseId.isEmpty ||
+        start == null ||
+        !_countsAsPastSession(session, reference: reference)) {
+      continue;
+    }
+    final sessionDay = _dateOnly(start);
+    if (sessionDay.isAfter(now)) continue;
+
+    final current = latestByCourse[courseId];
+    if (current == null || sessionDay.isAfter(current)) {
+      latestByCourse[courseId] = sessionDay;
+    }
+  }
+
+  return {
+    for (final entry in latestByCourse.entries)
+      entry.key: now.difference(entry.value).inDays,
+  };
+}
+```
+
+And the call site in the Courses screen:
+
+```dart
+// features/home/presentation/screens/courses_screen.dart
+final results = await Future.wait([
+  _repo.getCourses(),
+  _sessionRepo.getStudentSessions(studentId),
+]);
+final courses = results[0] as List<CourseEntity>;
+final sessions = results[1] as List<SessionEntity>;
+
+setState(() {
+  _allCourses = courses;
+  _daysSinceLastSession =
+      CourseSessionRecency.daysSinceLastSessionByCourse(sessions);
+  // …
+});
+```
+
+#### Eventual-connectivity Behavior
+
+Because BQ6 is computed from a cached source list, the answer is available in every connectivity state:
+
+| State | Answer behavior |
+|-------|-----------------|
+| **Online, warm cache** | Reads L1 → computes synchronously → renders in the same frame. Zero network call. |
+| **Online, cold cache** | `Future.wait` fetches courses + sessions in parallel; on resolve, computation runs and Favorites strip re-orders. |
+| **Offline, warm cache** | Last-known session list is reused → recency values reflect the device clock, so "days since" is still trustworthy even with no network. |
+| **Offline, no cache** | Favorites strip falls back to alphabetical order; nudge defaults to "Book your first session" for unknown recency. |
+| **Reconnect** | `Connectivity().onConnectivityChanged` triggers a silent `_loadData(silent: true)` if the previous load was a cache fallback, refreshing recency without UI flicker. |
+
+#### Visualization Justification
+- Recency surfaces directly on each favorite chip ("Last session 3 days ago"), so the answer to BQ6 is visible at a glance — no extra screen or modal needed.
+- Ordering favorites by recency turns the strip itself into a visual answer: leftmost = most active course, rightmost = stale or never-booked.
+- The 7-day nudge threshold matches typical academic weekly cadence, encouraging consistent practice without spamming users who just had a session.
+
+#### Business Value
+- **Personalized re-engagement**: students see at a glance which favorite course they've neglected, lowering the discovery cost of "what should I book next?".
+- **Drives repeat bookings**: the nudge nudges users toward additional sessions in courses they care about, directly feeding [[bq5-instant-booking-rate]] and the platform's commission revenue.
+- **Zero new backend cost**: reuses the existing `/tutoring-sessions/student/:studentId` endpoint and the device-local SharedPreferences, so the feature ships with no schema change, no new pipeline, and no additional cloud spend.
+- **Offline-first by design**: leveraging the L1 LRU sessions cache means the answer is available even on weak campus Wi-Fi or in classrooms with no signal — a frequent reality for the target audience.
+
+#### Rationale
+
+BQ6 deliberately avoids a backend pipeline because the question is **per-student, low-volume, and cheap to recompute**:
+
+- **Why client-side, not Bronze → Silver → Gold?**
+  The input data (`sessions[]`) is already fetched for Home; reusing the LRU cache means BQ6 costs one `Map` walk over a list typically smaller than 50 items. Pushing this to the backend would add latency without changing the answer.
+
+- **Why a pure domain service?**
+  `CourseSessionRecency` has no Flutter, no I/O, no `DateTime.now()` capture beyond the optional `reference` parameter. That makes it trivially unit-testable and reusable from any future surface (widget tests, an analytics export job, a Kotlin twin) without bringing in transitive dependencies.
+
+- **Why exclude cancelled / rejected / declined / no_show?**
+  A cancelled booking doesn't represent practice — counting it would mislead the recency signal and the nudge ("Time to book again" wouldn't trigger when it should).
+
+- **Why date-only (`_dateOnly`) instead of hour-precise math?**
+  "Last session 1 day ago" should match human intuition: a session at 11pm yesterday and one at 1am today both feel like "yesterday" and "today" respectively. Comparing dates eliminates the 23-hour ≠ 1-day off-by-one.
+
+- **Why a `nudgeThresholdDays` constant?**
+  Centralising the threshold keeps the UI label and the recommendation logic in sync. Tuning the nudge is one constant change away from a product experiment.
+
+#### Analytics Pipeline Diagram
+
+```
+┌─────────────────────────┐      ┌──────────────────────────────┐
+│ /tutoring-sessions/     │      │ SharedPreferences            │
+│   student/{studentId}   │      │   favorite_course_ids        │
+└───────────┬─────────────┘      └─────────────┬────────────────┘
+            │                                  │
+            ▼                                  ▼
+┌─────────────────────────┐      ┌──────────────────────────────┐
+│ SessionRepositoryImpl   │      │ FavoriteCoursesRepository    │
+│   (LRU, per studentId)  │      │   (in-memory Set + persist)  │
+└───────────┬─────────────┘      └─────────────┬────────────────┘
+            │  List<SessionEntity>             │  Set<String>
+            └────────────────┬─────────────────┘
+                             ▼
+            ┌────────────────────────────────────┐
+            │ CourseSessionRecency                │
+            │   .daysSinceLastSessionByCourse()   │
+            │     • exclude cancelled/no_show     │
+            │     • group by courseId             │
+            │     • max(startDateTime)            │
+            │     • now − latest in whole days    │
+            └────────────────┬───────────────────┘
+                             ▼  Map<courseId, int>
+            ┌────────────────────────────────────┐
+            │ CoursesScreen — Favorites strip     │
+            │   • sort by daysSince ASC           │
+            │   • label "N days ago"              │
+            │   • nudge if daysSince ≥ 7          │
+            └────────────────────────────────────┘
+```
 
 ---
 
