@@ -427,14 +427,13 @@ RepaintBoundary(
 
 | Optimization ID | Feature | Objective | Status |
 |:---|:---|:---|:---|
-| OPT-002 | History Screen (Compose) | Replace `Column.verticalScroll` with `LazyColumn` for efficient list rendering | Completed |
+| OPT-001 | History Screen (Compose) | Replace `Column.verticalScroll` with `LazyColumn` for efficient list rendering | Completed |
 
 ---
 
 ### 2.2.2 Optimization Details
 
-#### Optimization OPT-002
-
+#### Optimization OPT-001
 
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
@@ -471,8 +470,6 @@ Problems:
 - Images of students that are not even visible are loaded too early.
 
 ### Profiling Before Optimization
-
-Place your CPU profiler screenshot here:
 
 | Metric | Value |
 |:---|:---|
@@ -670,7 +667,6 @@ LazyColumn(
 ```
 
 ### Profiling After Optimization
-
 
 | Metric | Before | After | Improvement |
 |:---|:---|:---|:---|
