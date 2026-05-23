@@ -167,24 +167,17 @@ When loading Home, the framework immediately builds all `CourseCard` and `Sessio
 
 #### Code Snippet Before
 
-<img width="100%" height="100%" alt="Screenshot 2026-05-22 211717" src="https://github.com/user-attachments/assets/2ed1dc88-8617-4d20-8a87-658e8fd85e51" />
-<img width="100%" height="100%" alt="Screenshot 2026-05-22 211656" src="https://github.com/user-attachments/assets/ce614f15-b799-4b3b-bf9d-a04669e85962" />
-<img width="100%" height="100%" alt="Screenshot 2026-05-22 211609" src="https://github.com/user-attachments/assets/cc3fa6e0-61b7-4399-971c-18a66867a246" />
-<img width="100%" height="100%" alt="Screenshot 2026-05-22 211513" src="https://github.com/user-attachments/assets/d4641999-997b-476e-a16b-1cf35af2f261" />
-<img width="100%" height="100%" alt="Screenshot 2026-05-22 211413" src="https://github.com/user-attachments/assets/f941729a-66cb-4f27-b238-74653bd197ca" />
+```dart
+// CODE HERE
+```
 
 ---
 
 #### Code Snippet After
 
-
-<img width="100%" height="100%" alt="Screenshot 2026-05-22 212234" src="https://github.com/user-attachments/assets/97ee46ab-70f3-4339-91f3-c79bfbb0a719" />
-<img width="100%" height="100%" alt="Screenshot 2026-05-22 212153" src="https://github.com/user-attachments/assets/15bd8dcc-596c-473c-b236-5efbdb87e212" />
-<img width="100%" height="100%" alt="Screenshot 2026-05-22 212111" src="https://github.com/user-attachments/assets/28ea1ce3-b595-47e2-86b0-c51d67105c39" />
-<img width="100%" height="100%" alt="Screenshot 2026-05-22 212044" src="https://github.com/user-attachments/assets/fd72eb1b-4ccf-4c72-a155-1f7f7c1a70c3" />
-<img width="100%" height="100%" alt="Screenshot 2026-05-22 212006" src="https://github.com/user-attachments/assets/5e9381cb-070f-42c1-af48-ffa8b47333c4" />
-<img width="100%" height="100%" alt="Screenshot 2026-05-22 211945" src="https://github.com/user-attachments/assets/3e4d6282-cbe6-4317-af2a-840d083922fe" />
-
+```dart
+// CODE HERE
+```
 
 ---
 
@@ -223,48 +216,6 @@ Cualquier evento que llame a `notifyListeners()` en `HomeController` —carga de
 **Comportamiento esperado:** la UI sigue mostrando los mismos tres cursos recomendados, pero el costo de ordenamiento y asignaciones desaparece de la ruta de rebuild frecuente (p. ej. al escribir en el buscador).
 
 **Criterio de éxito (a medir en profiling):** menos muestras de CPU en `recommendedCourses`, `List.sort` y creación de `Map` durante búsqueda o rebuilds repetidos; frames más estables al teclear en el campo de búsqueda.
-
-#### Profiling Before Optimization
-
-| Metric | Value |
-|---|---|
-| CPU Usage |  |
-| Memory Usage |  |
-| Render Time |  |
-| Other |  |
-
-##### Evidence
-- Screenshot:
-- Video:
-- Profiling Tool Used:
-
----
-
-#### Code Snippet Before
-
-```dart
-// CODE HERE
-```
-
----
-
-#### Code Snippet After
-
-```dart
-// CODE HERE
-```
-
----
-
-#### Profiling After Optimization
-
-| Metric       | Before | After | Improvement |
-| ------------ | ------ | ----- | ----------- |
-| CPU Usage    |        |       |             |
-| Memory Usage |        |       |             |
-| Render Time  |        |       |             |
-| Other        |        |       |             |
-
 
 ### Micro-optimization  3 — Rebuilds acotados en Home
 
