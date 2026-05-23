@@ -1108,11 +1108,9 @@ A dedicated course discovery screen accessible from the bottom navigation bar (C
 
 ---
 
-#### Screen Mockup
+#### Screen 
+<img width="100%" height="100%" alt="image" src="https://github.com/user-attachments/assets/5e573bfa-134d-425d-a940-293164472d85" />
 
-*(Place your screenshot here)*
-
-![Course Search Screen](path/to/course_search_screen.png)
 
 ---
 
