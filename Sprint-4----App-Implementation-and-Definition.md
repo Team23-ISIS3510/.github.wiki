@@ -891,9 +891,9 @@ A dedicated tutor discovery screen accessible from the bottom navigation bar (Se
 
 ---
 
-# 4.1 Kotlin Version
+# 4.2 Kotlin Version
 
-## 4.1.1 Views Summary
+## 4.2.1 Views Summary
 
 | View ID | View Name | Team Member | Related Feature |
 |:---|:---|:---|:---|
@@ -905,7 +905,7 @@ A dedicated tutor discovery screen accessible from the bottom navigation bar (Se
 
 ---
 
-## 4.1.2 History Screen
+## 4.2.2 History Screen
 
 **View Description**
 
@@ -969,14 +969,21 @@ The interface was designed with real mobile devices in mind, prioritizing readab
 
 # 5. Business Questions (BQ)
 
-# 5.1 Flutter Version
-
 ## 5.1 BQ Summary
 
-| BQ ID | Business Question | Team Member | Type        |
-| ----- | ----------------- | ----------- | ----------- |
-|       |                   |             |             |
-|       |                   |             |             |
+| ID | Business Question | Type | Owner |
+|:---|:---|:---|:---|
+| **BQ1** | How stable and performant is the application during peak academic periods (crash rate, API latency, and failed booking/payment events)? | Type 1 — Technical telemetry to ensure system reliability during high-demand weeks. | Daniel Camilo Quimbay Velásquez |
+| **BQ3** | For a given student, which tutors with rating >4.5 and availability within the next 4 hours should be recommended? | Type 2 — Real-time query of availability and ratings shown directly to students | Maria Lucia Benavides Domínguez |
+| **BQ4** | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? | Type 2 — Combines real-time search logs with availability data to balance supply and demand | Nikol Katherin Rodriguez Ortiz |
+| **BQ5** | What percentage of booking attempts for the earliest available slot succeed instantly without manual confirmation? | Type 2 — Measures the success rate of the "Earliest Available" flow | Paola Catherine Jimenez Jaque |
+| **BQ8** | Which student-side features correlate most strongly with higher booking frequency and repeat session rates over time? | Type 3 | Maria Lucia Benavides Domínguez |
+| **BQ9** | How often do tutors use profile optimization tools, and which elements are most frequently updated? | Type 3 | Paola Catherine Jimenez Jaque |
+| **BQ10** | What percentage of booked sessions originate from the "Combined availability" view versus the standard search results with specific availability? | Type 3 | Paola Catherine Jimenez Jaque |
+| **BQ14** | What is the cancellation rate of confirmed tutoring sessions within 12 hours of start time under the current deposit-based confirmation policy during exam weeks? | Type 5 | Daniel Camilo Quimbay Velásquez |
+| **BQ15** | Does the average homepage load time exceed the performance threshold of 2 seconds, and in what percentage of sessions is this target not met? | Type 1 | Nikol Katherin Rodriguez Ortiz |
+| **BQ16** | What is the weekly percentage of tutors who use the history view feature? | Type 3 | Nikol Katherin Rodriguez Ortiz |
+
 
 ---
 
