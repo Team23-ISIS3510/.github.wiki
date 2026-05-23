@@ -435,6 +435,9 @@ RepaintBoundary(
 
 #### Optimization OPT-002
 
+
+**Owner:** Nikol Katherin Rodriguez Ortiz
+
 ### Context
 
 The History screen in the Kotlin app uses Jetpack Compose. It shows a list of past tutoring sessions. Each session is a `HistorySessionCard` that contains a `Card`, several `Row` elements, `Text`, `Icon`, `Spacer`, `HorizontalDivider`, and sometimes `AsyncImage` for the student avatar.
@@ -471,16 +474,6 @@ Problems:
 
 Place your CPU profiler screenshot here:
 
-```text
-images/history_cpu_before.png
-```
-
-Place your memory profiler screenshot here:
-
-```text
-images/history_memory_before.png
-```
-
 | Metric | Value |
 |:---|:---|
 | CPU Usage (opening screen) | 45% peak |
@@ -489,8 +482,6 @@ images/history_memory_before.png
 | Janky frames (scroll) | 8 per 1000 |
 
 ### Optimization Strategy
-
-Replace `Column + verticalScroll` with `LazyColumn` and use `items()` with a `key`. This way, only visible items are composed. As the user scrolls, new items are created lazily.
 
 Steps:
 
@@ -680,17 +671,6 @@ LazyColumn(
 
 ### Profiling After Optimization
 
-Place your CPU profiler after screenshot here:
-
-```text
-images/history_cpu_after.png
-```
-
-Place your memory profiler after screenshot here:
-
-```text
-images/history_memory_after.png
-```
 
 | Metric | Before | After | Improvement |
 |:---|:---|:---|:---|
@@ -708,40 +688,6 @@ Changing from `Column.verticalScroll` to `LazyColumn` is the most impactful opti
 With `LazyColumn`, only visible items are composed, reducing initial work by ~70%. The scroll is smooth, and images are loaded lazily. This follows Jetpack Compose best practices for lists.
 
 The only trade-off is slightly more code (`item` and `items`), but the performance gain is well worth it.
-
----
-
-## Where to Place Your Android Studio Profiler Screenshots
-
-Create a folder named `images` inside your wiki page (or in the repository wiki assets).
-
-Save your screenshots with clear names, for example:
-
-- `history_cpu_before.png`
-- `history_cpu_after.png`
-- `history_memory_before.png`
-- `history_memory_after.png`
-
-In the markdown, use relative paths like:
-
-```markdown
-![CPU Before](images/history_cpu_before.png)
-```
-
-If you are using GitHub Wiki, you can upload images directly to the wiki and use the URL that GitHub provides.
-
----
-
-## How to Capture the Metrics in Android Studio Profiler
-
-1. Run your app on a physical device or emulator.
-2. Open **View → Tool Windows → Profiler**.
-3. Select your app process.
-4. Click CPU timeline and start recording.
-5. Navigate to `HistoryScreen` and scroll up and down.
-6. Stop recording and analyze the CPU chart (look for peaks).
-7. For memory, go to Memory profiler, force garbage collection, then open `HistoryScreen` and watch allocations.
-8. Take screenshots of the graphs.
 ---
 
 # 3. New Features
