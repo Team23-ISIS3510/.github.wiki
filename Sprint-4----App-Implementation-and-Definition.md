@@ -91,10 +91,14 @@ This creates a **network effect**: the more students use Calico, the more valuab
 
 #### 2.1.1 Optimization Overview
 
-| Optimization ID | Feature | Objective | Status | Owner
+| Optimization ID | Feature | Objective | Status | Owner |
 |---|---|---|---|---|
-|  |  |  |  |  |
-|  |  |  |  |  |
+| OPT-FL-001 | Home — course and session listing | Replace eager list materialization with `ListView.builder` / `SliverList.builder` so only viewport items are built when Home opens. | Completed | Maria Lucia Benavides Domínguez |
+| OPT-FL-002 | Home — "Recommended for you" section | Cache the computed recommended-courses list so the `recommendedCourses` getter is O(1) and `sort + take(3) + map + toList` never runs inside `build()`. | Completed | Maria Lucia Benavides Domínguez |
+| OPT-FL-003 | Home — scoped rebuilds | Wrap only the course/session subtree in a `ListenableBuilder` so `notifyListeners()` does not rebuild the header, search bar, or context banner. | Planned | Maria Lucia Benavides Domínguez |
+| OPT-FL-004 | `const` constructors on static widgets | Mark every parameter-less / parameter-stable widget (`_HomeHeader`, `SectionHeader`, `EmptyStateView`, static `Icon`s, etc.) `const` so Flutter canonicalizes them at compile time and skips rebuilds. | Completed | Paola Catherine Jimenez Jaque |
+| OPT-FL-005 | Tutor search input | 400 ms `Timer`-based debounce on the search field so one API call fires per completed query intent instead of one per keystroke. | Completed | Paola Catherine Jimenez Jaque |
+| OPT-FL-006 | Context-aware banner animation | Wrap `_ContextAwareBanner` in a `RepaintBoundary` so its `AnimatedContainer` ticks repaint only its own layer, not the full course list and session cards below it. | Completed | Paola Catherine Jimenez Jaque |
 
 ---
 
@@ -115,8 +119,6 @@ This creates a **network effect**: the more students use Calico, the more valuab
 | 3 | Home — state and search | Limit rebuilds to the subtree that actually changes when the `HomeController` notifies updates (e.g. when filtering courses) | Planned | Maria Lucia Benavides Domínguez |
 
 **Planned validation tools:** Flutter DevTools (Performance, CPU Profiler, rebuild tracking in debug mode) and Android Studio Profiler (memory and CPU in `--profile` mode), using repeatable scenarios: opening Home, prolonged scrolling, and fast typing in the course search bar.
-
-**Step-by-step guide (scenarios, screenshots, metrics):** [`wiki_flutter_profiling_guide.md`](wiki_flutter_profiling_guide.md)
 
 ---
 
@@ -692,10 +694,26 @@ The only trade-off is slightly more code (`item` and `items`), but the performan
 
 ### 3.1.1 Features Summary
 
-| Feature ID | Feature Name | Team Member | Sprint | Category | Owner |
-| ---------- | ------------ | ----------- | ------ | -------- | ----- |
-| FF001 | Courses Catalog Browser with Favorites & Offline Mode | Maria Lucia Benavides Domínguez | 4 | Courses · Local storage · Multi-threading | Maria Lucia Benavides Domínguez |
-| FF002 | Tutor Search with Filters | Paola Catherine Jimenez Jaque | 4 | Tutor discovery · Caching | Paola Catherine Jimenez Jaque |
+Cross-sprint list of every feature shipped in the Flutter app, in the same shape as Kotlin's `3.2.1`. The Sprint column states the sprint in which the feature was first delivered (subsequent sprints may have added refinements).
+
+| Feature ID | Feature Name | Team Member | Sprint | Category |
+| ---------- | ------------ | ----------- | ------ | -------- |
+| FF001 | Email / Password Authentication (Firebase) | Team | 2 | Authentication |
+| FF002 | Google Sign-In | Team | 2 | Authentication |
+| FF003 | Home dashboard — courses + sessions overview | Team | 2 | Home |
+| FF004 | Profile management with triple-layer cache (LRU + disk + network) | Team | 2 | User Profile |
+| FF005 | Course detail screen with tutor list | Team | 3 | Courses |
+| FF006 | "Top Rated & Available Soon" tutor carousel | Maria Lucia Benavides Domínguez | 3 | Tutor discovery |
+| FF007 | Your Go-To Tutor recommendation | Team | 3 | Personalization |
+| FF008 | Instant slot booking (one-tap confirmation) | Paola Catherine Jimenez Jaque | 3 | Booking |
+| FF009 | Offline pending-sessions queue + auto-sync on reconnect | Team | 3 | Eventual connectivity |
+| FF010 | Location-aware UI (on-campus vs virtual banner) | Team | 3 | Personalization |
+| FF011 | Context-aware greeting (time + sessions) | Team | 3 | Personalization |
+| FF012 | Recommended courses (booking-history based) | Maria Lucia Benavides Domínguez | 4 | Personalization |
+| FF013 | Motion alert — shake-to-emergency email | Team | 4 | Sensor feature |
+| FF014 | Alert history screen | Team | 4 | Sensor feature |
+| FF015 | Tutor Search with Filters (price · rating · location · course) | Paola Catherine Jimenez Jaque | 4 | Tutor discovery |
+| FF016 | Courses Catalog Browser with Favorites & Offline Mode | Maria Lucia Benavides Domínguez | 4 | Courses · Local storage · Multi-threading |
 
 ---
 ## New Feature: Courses Catalog Browser with Favorites & Offline Mode
@@ -1400,11 +1418,11 @@ The interface was designed with real mobile devices in mind, prioritizing readab
 | ID | Business Question | Type | Owner | Sprint |
 |:---|:---|:---|:---|:---|
 | **BQ1** | How stable and performant is the application during peak academic periods (crash rate, API latency, and failed booking/payment events)? | Type 1  | Daniel Camilo Quimbay Velásquez | 4 |
-| **BQ3** | For a given student, which tutors with rating >4.5 and availability within the next 4 hours should be recommended? | Type 2 | Maria Lucia Benavides Domínguez | 4 |
+| **BQ3** | For a given student, which tutors with rating >4.5 and availability within the next 4 hours should be recommended? | Type 2 | Maria Lucia Benavides Domínguez | 2 |
 | **BQ4** | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? | Type 2 | Nikol Katherin Rodriguez Ortiz | 2 |
 | **BQ5** | What percentage of booking attempts for the earliest available slot succeed instantly without manual confirmation? | Type 2 | Paola Catherine Jimenez Jaque | 4 |
 | **BQ6** | For a given student, how many days have passed since their last tutoring session in each of their favorite courses? | Type 2 | Maria Lucia Benavides Domínguez | 4 |
-| **BQ8** | Which student-side features correlate most strongly with higher booking frequency and repeat session rates over time? | Type 3 | Maria Lucia Benavides Domínguez | 4 |
+| **BQ8** | Which student-side features correlate most strongly with higher booking frequency and repeat session rates over time? | Type 3 | Maria Lucia Benavides Domínguez | 3 |
 | **BQ9** | How often do tutors use profile optimization tools, and which elements are most frequently updated? | Type 3 | Paola Catherine Jimenez Jaque | 4 |
 | **BQ10** | What percentage of booked sessions originate from the "Combined availability" view versus the standard search results with specific availability? | Type 3 | Paola Catherine Jimenez Jaque | 4 |
 | **BQ14** | What is the cancellation rate of confirmed tutoring sessions within 12 hours of start time under the current deposit-based confirmation policy during exam weeks? | Type 5 | Daniel Camilo Quimbay Velásquez | 4 |
@@ -1699,6 +1717,164 @@ Complementary outputs include the daily event distribution and the top tutors by
 <img width="45%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/sprint%204/bq16.png" />
 
 
+
+---
+
+# 6. Sprint Deliverables — Consolidated Summary
+
+This section answers the six points required for the project-level wiki, with **side-by-side Flutter / Kotlin tables** so each strategy can be compared between platforms.
+
+---
+
+## 6.1 Features delivered (cross-sprint)
+
+### 6.1.1 Flutter
+
+| Feature | Sprint 2 | Sprint 3 | Sprint 4 |
+|---------|:--------:|:--------:|:--------:|
+| Email / Password Authentication (Firebase) | ✅ | | |
+| Google Sign-In | ✅ | | |
+| Home dashboard (courses + sessions overview) | ✅ | | |
+| Profile management with triple-layer cache (LRU + disk + network) | ✅ | | |
+| Course detail screen with tutor list | | ✅ | |
+| "Top Rated & Available Soon" tutor carousel | | ✅ | |
+| Your Go-To Tutor recommendation | | ✅ | |
+| Instant slot booking (one-tap confirmation) | | ✅ | |
+| Offline pending-sessions queue + auto-sync on reconnect | | ✅ | |
+| Location-aware UI (on-campus vs virtual banner) | | ✅ | |
+| Context-aware greeting (time + sessions) | | ✅ | |
+| Recommended courses (booking-history based) | | | ✅ |
+| Motion alert — shake-to-emergency email | | | ✅ |
+| Alert history screen | | | ✅ |
+| Tutor Search with Filters (price · rating · location · course) | | | ✅ |
+| Courses Catalog Browser with Favorites & Offline Mode | | | ✅ |
+
+### 6.1.2 Kotlin
+
+| Feature | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 |
+|---------|:--------:|:--------:|:--------:|:--------:|
+| F001 — Secure Multi-Provider Auth (Email + Google) | ✅ | | | |
+| F002 — Profile Management (triple-layer cache) | ✅ | | | |
+| F006 — Session Overview (Home page) | | ✅ | | |
+| F007 — Occupancy Analysis (workload vs slots) | | ✅ | | |
+| F011 — Google Authentication on Kotlin client | | ✅ | | |
+| F003 — Course Catalog & Application (offline w/ SQLite) | | | ✅ | |
+| F004 — Availability Management (CRUD time slots) | | | ✅ | |
+| F008 — Tutor Recommendations (collaborative filtering) | | | ✅ | |
+| F005 — Shake-to-Report Bug | | | | ✅ |
+| F009 — Stability Dashboard (telemetry) | | | | ✅ |
+| F010 — Session History (last 2 + next 2) | | | | ✅ |
+| F012 — Past Tutoring History view with offline cache | | | | ✅ |
+
+---
+
+## 6.2 Business Questions covered (cross-sprint)
+
+Same BQs, two perspectives — the table makes it obvious which sprint a BQ was introduced in and which platform implements it.
+
+| BQ | Question | Type | Sprint | Owner | Flutter | Kotlin |
+|----|----------|:----:|:------:|-------|:-------:|:------:|
+| BQ1 | Stability + performance during peak periods (crash rate, latency, failed bookings) | 1 | 4 | Daniel Camilo Quimbay | | ✅ |
+| BQ3 | Tutors with rating > 4.5 available in the next 4 hours | 2 | 4 | Maria Lucia Benavides | ✅ | |
+| BQ4 | Hourly student search volume per subject vs availability | 2 | 2 | Nikol Katherine Rodriguez | | ✅ |
+| BQ5 | % of bookings confirmed instantly without manual confirmation | 2 | 4 | Paola Catherine Jimenez | ✅ | |
+| **BQ6** | Days since last session per favorite course | **2** | **4** | **Maria Lucia Benavides** | **✅** | |
+| BQ8 | Student-side features correlated with higher booking frequency | 3 | 4 | Maria Lucia Benavides | ✅ | |
+| BQ9 | Tutor profile-optimization usage (which fields updated, how often) | 3 | 4 | Paola Catherine Jimenez | ✅ | |
+| BQ10 | % of bookings originating from carousel vs search | 3 | 4 | Paola Catherine Jimenez | ✅ | |
+| BQ14 | Cancellation rate within 12 h under the deposit policy (exam weeks) | 5 | 4 | Daniel Camilo Quimbay | | ✅ |
+| BQ15 | Does Home load exceed the 2 s performance threshold? | 1 | 3 | Nikol Katherine Rodriguez | | ✅ |
+| BQ16 | Weekly % of tutors using the history view feature | 3 | 4 | Nikol Katherine Rodriguez | | ✅ |
+
+---
+
+## 6.3 Eventual connectivity strategies
+
+### 6.3.1 Flutter
+
+| Strategy | Where used | Sprint | How it works |
+|----------|------------|:------:|-------------|
+| `Connectivity().onConnectivityChanged` stream — banner + auto-refresh on reconnect | Home, Courses, Tutor Search | 3 (Home), 4 (rest) | Listener updates `_isOffline`; on reconnect, triggers a silent re-fetch if the last data shown came from a cache fallback. Subscriptions cancelled in `dispose()`. |
+| `SyncService.syncPendingSessions` triggered on reconnect + on `AppLifecycleState.resumed` | Offline booking queue | 3 | Bookings created without internet are appended to a SQLite queue; on reconnect they are POSTed in order and the in-memory LRU is invalidated so the new sessions are re-fetched fresh. |
+| Best-effort `ProfileRepositoryImpl.syncPendingUpdate` on reconnect | Profile screen | 3 | Profile edits queued offline are pushed once network returns. |
+| Remote-first → SQLite L2 fallback (no-banner) for catalog + history | Courses screen | 4 | If the API throws on a cold start, the repository transparently serves the last SQLite snapshot so the screen never shows an error when cached data exists. |
+| Stale-while-revalidate carousel | Course detail (Top Rated & Available Soon) | 3 | Hive snapshot served immediately; remote refresh runs in parallel and replaces the snapshot on success. |
+
+### 6.3.2 Kotlin
+
+| Strategy | Where used | Sprint | How it works |
+|----------|------------|:------:|-------------|
+| Coroutine-based `Dispatchers.IO` cascade (L1 → L2 → API) | History view | 4 | Sequential cascade inside a single `viewModelScope.launch`; serves cached payload immediately if the API fails. |
+| `MutableStateFlow` `Loading → Success(isFromCache) → Error` state machine | History view | 4 | UI binds to the flow; an orange "Showing saved data" badge is shown when `isFromCache = true`. |
+| Persistent SQLite cache survives restarts | Course catalog, history, sessions | 3 (catalog), 4 (history) | App reopens on a cold network with the last good payload. |
+| `SwipeRefreshLayout` invalidates L1 + L2 to force fresh fetch | History view | 4 | User-driven hard refresh. |
+
+---
+
+## 6.4 Local storage strategies
+
+### 6.4.1 Flutter
+
+| Technology | Data | Sprint | Why chosen |
+|------------|------|:------:|-----------|
+| In-memory `LRUCache<K,V>` with TTL | Course catalog (1 row), per-student sessions, profile reads, available tutors, returning tutor | 3 (sessions, tutors), 4 (catalog) | Sub-millisecond reads on warm navigation; bounded memory; TTL prevents intra-session staleness. Static so the cache outlives widget rebuilds. |
+| **SQLite (`sqflite`) — `AppDatabaseService` singleton** | `cache_upcoming_sessions`, `cached_go_to_tutor`, `cache_courses_catalog` (new in S4), `cache_student_sessions_full` (new in S4) | 3 (sessions, tutor), **4 (catalog + full sessions)** | Survives restarts; payload stored as JSON `TEXT` with `last_updated INTEGER`. Schema versioned (`_dbVersion = 3`) with migration branches. |
+| Hive box (`AvailableTutorsHiveCache`) | Top Rated & Available Soon carousel — one JSON blob per `courseId` | 3 | Hive is faster than SQLite for single-key blob reads in the hot carousel path. |
+| `SharedPreferences` | Favorite course IDs (`favorite_course_ids`), motion alert settings, profile prefs | 3 (profile), 4 (favorites) | Tiny scalar payloads, read-many-write-rarely, no relational queries needed. |
+| Drift (SQLite ORM) | `pending_sessions` queue for offline-created bookings | 3 | Typed queries for the structured queue that survives the round-trip from offline to confirmed. |
+
+### 6.4.2 Kotlin
+
+| Technology | Data | Sprint | Why chosen |
+|------------|------|:------:|-----------|
+| `InMemoryCache` (LRU `LinkedHashMap`, `@Synchronized`) | Per-student / per-tutor session lists, resolved user profiles | 3 | O(1) read/put/evict; access-ordered LRU keeps recently visited tutors hot. |
+| **SQLite (`CacheDatabase`)** — `cache_home`, `cache_history` | Home payload, full enriched history (sessions + stats + uniqueCourses) | 3 (home), 4 (history) | Persistent JSON blob per key, primary-key lookup, survives restarts. `INSERT OR REPLACE` upsert. |
+| `SharedPreferences` | `history_filter_course`, `history_filter_start_date`, `history_filter_end_date` | 4 | Persists active filter selections across restarts; cleared on logout for privacy. |
+
+---
+
+## 6.5 Multi-threading strategies
+
+### 6.5.1 Flutter
+
+| Strategy | Where used | Sprint | How it works |
+|----------|------------|:------:|-------------|
+| `compute()` isolate — `prepareCoursesViewInIsolate` | Courses screen — BQ6 recency + favorites sort | 4 | Spawns a background isolate; only primitives cross the boundary; sequence number discards stale results. |
+| `compute()` isolate — `filterCoursesInIsolate` | Home + Courses search bar | 3 (Home), 4 (Courses) | Case-insensitive `where` over the full catalog runs off the UI thread. |
+| `Timer`-based debounce (300 ms for catalog search, 400 ms for tutor search) | Courses screen, Tutor Search screen | 4 | Cancels pending timer on each keystroke; converts O(n) keystroke spawns into O(1) per word. |
+| `Future.wait` for parallel I/O | Home (`loadCourses` + `loadSessions` + `loadPendingSessions`), Courses (`getCourses` + `getStudentSessions`) | 3, 4 | Two independent HTTP calls travel in parallel; the screen waits on the slower one. |
+| `AppLifecycleState.resumed` hook for foreground sync | Home | 3 | Detects app returning to foreground and triggers a reconnect sync that the connectivity stream can miss. |
+
+### 6.5.2 Kotlin
+
+| Strategy | Where used | Sprint | How it works |
+|----------|------------|:------:|-------------|
+| `viewModelScope.launch { withContext(Dispatchers.IO) { … } }` cascade | History view (L1 → L2 → API) | 4 | All cache reads, the network call, and in-memory filtering run on the IO dispatcher; control returns to `Dispatchers.Main` for `_uiState.value = Success(...)`. |
+| `MutableStateFlow` as a thread-safe UI bridge | History view ViewModel | 4 | Coroutine-native, replays the last value to new subscribers (survives rotation). |
+| Structured cancellation via `viewModelScope` | All ViewModels | 2+ | Coroutines bound to the ViewModel are cancelled when the user navigates away, preventing late `setState`-equivalents. |
+
+---
+
+## 6.6 Caching strategies
+
+### 6.6.1 Flutter
+
+| Layer | Implementation | Sprint | Eviction / TTL |
+|-------|---------------|:------:|----------------|
+| L1 — in-memory LRU | `LRUCache<String, V>` (generic), one static instance per repository | 3 (existing), 4 (extended to catalog + full sessions) | `maxSize` + per-entry TTL (10 min catalog, tuned in `HomeRemoteMemoryCachePolicy` for sessions) |
+| L2 — persistent SQLite | `AppDatabaseService` — single JSON-payload row per key with `last_updated INTEGER` | 3 (existing), **4 (catalog + sessions)** | No TTL; overwritten on every successful fetch; cleared on logout via `clearAll()` |
+| L3 — Hive blob | `AvailableTutorsHiveCache` — per-`courseId` JSON blob | 3 | Stale-while-revalidate: served immediately, refreshed in parallel |
+| Tutor search LRU per parameter combo | `TutorSearchRepositoryImpl` — keyed by `search_${courseId}_${minRating}_${locationType}` | 4 | `maxSize=10`, `ttl=5 min`; invalidated after a booking |
+| Read order | L1 hit → return; L1 miss → API call → on success write both L1 + L2; on failure → L2 read → promote to L1 → return | 4 | Pull-to-refresh drops L1 only (L2 stays as the safety net) |
+
+### 6.6.2 Kotlin
+
+| Layer | Implementation | Sprint | Eviction / TTL |
+|-------|---------------|:------:|----------------|
+| L1 — in-memory LRU | `InMemoryCache` (access-ordered `LinkedHashMap`, `maxSize=20`, `@Synchronized`) | 3 | LRU eviction at `maxSize`; per-user-profile TTL via `userPrefs.cacheExpiryMs`; no TTL for session lists (resolved via stale-while-revalidate) |
+| L2 — persistent SQLite | `CacheDatabase` — `cache_home`, `cache_history` tables (`id PK, json_data TEXT, timestamp INTEGER`) | 3 (home), 4 (history) | Implicit via timestamp; `INSERT OR REPLACE` upsert; cleared on logout |
+| Read order | L1 → L2 → API; stale-while-revalidate updates L1+L2 in the background on every successful API call | 3, 4 | Cache invalidated when a session is created or cancelled |
+| Filter cache | Active filters held in `SharedPreferences` — applied in-memory over L1 data, never re-fetched | 4 | Persists across restarts; cleared on logout |
 
 ---
 
