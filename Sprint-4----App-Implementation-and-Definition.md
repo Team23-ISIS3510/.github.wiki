@@ -1014,8 +1014,8 @@ This prevents previous-user session data from leaking into a new session.
 
 | View ID | View Name | Team Member | Related Feature | Owner         |
 | ------- | --------- | ----------- | --------------- |---------------|
-|         |           |             |                 |               |
-|         |           |             |                 |               |
+| FV001   | Tutor Search Screen | Paola Catherine Jimenez Jaque | Tutor Search with Filters | Paola Catherine Jimenez Jaque |
+| FV002   | Course Search Screen | Maria Lucia Benavides Domínguez | Course catalogue browsing & Favorites | Maria Lucia Benavides Domínguez |
 
 ---
 ### 4.1.2 Tutor Search Screen
@@ -1053,6 +1053,66 @@ A dedicated tutor discovery screen accessible from the bottom navigation bar (Se
 ---
 
 <img width="30%" alt="image" src="https://github.com/user-attachments/assets/902ef37a-e29f-457e-95ee-c08e0a00eb25" />
+
+---
+
+### 4.1.3 Course Search Screen
+
+#### View Description
+
+A dedicated course discovery screen accessible from the bottom navigation bar (Courses tab). Students can browse the full catalogue of courses, search by name or code, mark courses as favorites for quick access, and tap any course to open its detail view (the same `CourseDetailScreen` shown from Home). The Favorites strip at the top is ordered by session recency — the course the student has had the most recent session in appears first — turning the screen into a personalized academic hub. The Home screen is intentionally trimmed to "4 of your most recent courses" so the full catalogue lives here.
+
+---
+
+#### UI Components
+
+| Component | Description |
+|-----------|-------------|
+| **Header (logo)** | Top bar reusing `AppLogo` to keep the same identity as Home |
+| **Offline banner** | Red strip shown only when the device is offline ("Offline — showing cached data") |
+| **Search bar** | Text field to filter courses by name or code in real time; runs through `filterCoursesInIsolate` (background Isolate) so typing never blocks the UI thread |
+| **Favorites strip** | Horizontal scrollable list of `_FavoriteCourseChip` cards for every course the student has hearted; sorted by session recency (`CourseSessionRecency.daysSinceLastSessionByCourse`) so the most recently studied favorite appears first |
+| **All Courses list** | Vertical scrollable list of `CourseCard` rows with a tappable heart icon on the right (`_CourseRowWithFavorite`) to add/remove from favorites instantly |
+| **Pull-to-refresh** | `RefreshIndicator` that invalidates the LRU course cache and the per-student sessions cache to force a fresh fetch |
+| **Bottom navigation** | Courses tab (index 1) highlighted when on this screen; reuses the shared `AppBottomNav` so Home / Courses / Profile stay consistent across the app |
+
+---
+
+#### Screen Behavior
+
+| State | Behavior |
+|-------|---------|
+| **Default (warm cache)** | Renders instantly from the shared `CourseRepositoryImpl` LRU cache (maxSize=1, 10-min TTL). Zero network calls on a Home → Courses navigation. |
+| **Default (cold start, online)** | Shows a centered `CircularProgressIndicator`. Once the courses + student sessions are fetched in parallel via `Future.wait`, the screen reveals Favorites + All Courses. |
+| **Searching** | Filters the visible list in real time by name or code using `compute()` (Isolate). Stale isolate results from earlier keystrokes are discarded by comparing the resolved query against `_lastSearchQuery`. |
+| **Favorite toggled** | `FavoriteCoursesRepository.toggle()` updates the in-memory `Set<String>` instantly, persists to `SharedPreferences` best-effort, and notifies its `ValueNotifier<Set<String>>` so the heart icon and Favorites strip rebuild without a network round-trip. |
+| **Cold start offline (warm cache)** | LRU cache returns the previous snapshot → catalogue renders instantly with the red "Offline" banner on top. |
+| **Cold start offline (no cache)** | Friendly empty state with a `wifi_off` icon, the message "Offline. Connect to load the course catalog." and a Retry button. |
+| **On reconnect** | `Connectivity().onConnectivityChanged` stream → if the last data shown came from cache fallback (`_servedFromCacheFallback`), silently re-fetches in the background so the user is never stuck on stale data. |
+| **No results (search)** | Empty state with the message "No courses match your search." |
+| **No results (catalog)** | Empty state with the message "No courses available." |
+| **Course tapped** | Opens `CourseDetailScreen` (same view used from Home). On return, silently re-loads data so any new session is reflected in Favorites recency ordering. |
+| **Dispose** | `Connectivity` subscription, `TextEditingController`, and `FavoriteCoursesRepository.changes` listener are all released to prevent memory leaks and setState-after-dispose. |
+
+---
+
+#### Eventual-connectivity Strategy
+
+| Layer | Behavior |
+|-------|---------|
+| **L1 — LRU cache (`CourseRepositoryImpl._courseCache`)** | Static, `maxSize=1`, `ttl=10 min`. Survives widget rebuilds and is shared with Home, so Home → Courses → back is a zero-network cycle. |
+| **L2 — Sessions cache (`SessionRepositoryImpl`)** | Per-student LRU used to compute "days since last session" for favorite ordering — no extra round-trip needed when offline. |
+| **Connectivity detection** | `Connectivity().onConnectivityChanged` subscription updates `_isOffline` and triggers a silent refresh on reconnect when prior data was a cache fallback. |
+| **Pull-to-refresh** | `CourseRepositoryImpl.invalidate()` + `SessionRepositoryImpl.invalidate(studentId)` then `_loadData()` — the only path that forces a network fetch. |
+| **Persistence — favorites** | `SharedPreferences` `favorite_course_ids` (`List<String>`); writes are best-effort so transient plugin failures don't lose the in-memory toggle. |
+
+---
+
+#### Screen Mockup
+
+*(Place your screenshot here)*
+
+![Course Search Screen](path/to/course_search_screen.png)
 
 ---
 
