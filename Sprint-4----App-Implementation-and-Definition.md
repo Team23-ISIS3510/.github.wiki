@@ -750,7 +750,8 @@ state.availableCourses.forEach { course ->
             applicationNotes = ""
         }
     )
-}```
+}
+```
 
 
 
