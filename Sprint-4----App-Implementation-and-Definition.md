@@ -116,7 +116,7 @@ This creates a **network effect**: the more students use Calico, the more valuab
 
 **Planned validation tools:** Flutter DevTools (Performance, CPU Profiler, rebuild tracking in debug mode) and Android Studio Profiler (memory and CPU in `--profile` mode), using repeatable scenarios: opening Home, prolonged scrolling, and fast typing in the course search bar.
 
-**Guía paso a paso (escenarios, capturas, métricas):** [`wiki_flutter_profiling_guide.md`](wiki_flutter_profiling_guide.md)
+**Step-by-step guide (scenarios, screenshots, metrics):** [`wiki_flutter_profiling_guide.md`](wiki_flutter_profiling_guide.md)
 
 ---
 
@@ -207,46 +207,46 @@ When loading Home, the framework immediately builds all `CourseCard` and `Sessio
 
 
 
-### Optimization 2 — Caché de cursos recomendados
+### Optimization 2 — Recommended Courses Cache
 
 #### Context
 
-La sección **"Recommended for you"** deriva del historial de sesiones del estudiante: se cuentan sesiones por `courseId`, se ordenan y se toman los tres cursos más frecuentes. El controlador ya usa `ArrayMap` para los conteos por curso (adecuado para colecciones pequeñas y lecturas frecuentes, alineado con la micro-optimización de **estructuras de datos ligeras**). Sin embargo, el getter que expone `recommendedCourses` sigue ejecutando en cada acceso operaciones adicionales: construcción de un `Map` auxiliar, copia de entradas a lista, ordenamiento y mapeo a entidades.
+The **"Recommended for you"** section is derived from the student's session history: sessions are counted by `courseId`, sorted, and the three most frequent courses are taken. The controller already uses `ArrayMap` for per-course counts (suitable for small collections and frequent reads, aligned with the **lightweight data structures** micro-optimization). However, the getter that exposes `recommendedCourses` still performs additional operations on every access: building an auxiliary `Map`, copying entries to a list, sorting, and mapping to entities.
 
-En `HomeScreen`, ese getter se invoca desde `build` cada vez que la pantalla se reconstruye.
+In `HomeScreen`, that getter is invoked from `build` every time the screen is rebuilt.
 
 #### Performance Problem
 
-Cualquier evento que llame a `notifyListeners()` en `HomeController` —carga de datos, fin de búsqueda con isolate, sincronización offline, cambio de pestaña, etc.— provoca un nuevo `build` de Home y, con él, **una recomputación completa de recomendados aunque las sesiones y los cursos no hayan cambiado**. Se crean listas y mapas temporarios en una ruta caliente (el método `build` del árbol de widgets), lo que incrementa trabajo de CPU y presión sobre el recolector de basura sin beneficio para el usuario.
+Any event that calls `notifyListeners()` on `HomeController` — data loading, isolate-based search completion, offline sync, tab change, etc. — triggers a new Home `build` and, with it, **a full recomputation of recommended courses even when sessions and courses have not changed**. Temporary lists and maps are created in a hot path (the widget tree's `build` method), which increases CPU work and pressure on the garbage collector with no benefit to the user.
 
 #### Optimization Strategy
 
-**Diseño propuesto:** separar el **cálculo** de la **exposición** de recomendados:
+**Proposed design:** separate the **computation** from the **exposure** of recommended courses:
 
-- Introducir un campo privado en `HomeController`, por ejemplo `_recommendedCourses`, materializado como `List<CourseEntity>` (idealmente inmutable o copia defensiva al exponer).
-- Recalcular esa lista solo en puntos de invalidación explícitos: tras `loadSessions`, `loadCourses`, o cuando cambie la composición de `_sessions` / `_allCourses` de forma que afecte el ranking. Al invalidar `_sessionCountCache`, recalcular también `_recommendedCourses` en el mismo flujo.
-- El getter público `recommendedCourses` devolverá la lista cacheada sin ordenar ni mapear en cada lectura.
-- Mantener `ArrayMap` para los conteos; el sort y el `take(3)` ocurren una vez por invalidación, no una vez por frame.
+- Introduce a private field in `HomeController`, for example `_recommendedCourses`, materialized as `List<CourseEntity>` (ideally immutable or a defensive copy when exposed).
+- Recompute that list only at explicit invalidation points: after `loadSessions`, `loadCourses`, or when the composition of `_sessions` / `_allCourses` changes in a way that affects the ranking. When invalidating `_sessionCountCache`, also recompute `_recommendedCourses` in the same flow.
+- The public `recommendedCourses` getter will return the cached list without sorting or mapping on every read.
+- Keep `ArrayMap` for the counts; the sort and `take(3)` happen once per invalidation, not once per frame.
 
-**Comportamiento esperado:** la UI sigue mostrando los mismos tres cursos recomendados, pero el costo de ordenamiento y asignaciones desaparece de la ruta de rebuild frecuente (p. ej. al escribir en el buscador).
+**Expected behavior:** the UI still shows the same three recommended courses, but the cost of sorting and allocations disappears from the frequent rebuild path (e.g. when typing in the search bar).
 
-**Criterio de éxito (a medir en profiling):** menos muestras de CPU en `recommendedCourses`, `List.sort` y creación de `Map` durante búsqueda o rebuilds repetidos; frames más estables al teclear en el campo de búsqueda.
+**Success criteria (to be measured through profiling):** fewer CPU samples in `recommendedCourses`, `List.sort`, and `Map` creation during search or repeated rebuilds; more stable frames when typing in the search field.
 
 #### Profiling Before Optimization
 
-> Escenario: enfocar el buscador del Home y **escribir/borrar de forma continua durante ~10 s**, forzando rebuilds repetidos del árbol de widgets.
+> Scenario: focus the Home search bar and **type/delete continuously for ~10 s**, forcing repeated rebuilds of the widget tree.
 
 | Metric | Value |
 |---|---|
-| CPU Usage | Flame chart dominado por la cadena `drawFrame` → `WidgetsBinding.drawFrame` → `BuildOwner.buildScope` → `Element.rebuild` con trabajo recurrente en `PipelineOwner.flushLayout` y `Element.update`: **4424 muestras / 1.6 s** a 2754 Hz (sampling depth 130) |
-| Memory Usage | Hotspots de asignaciones temporales (`Map`, `List`, `Map.entries`) visibles en la vista "Find CPU Hotspots (Callback Sample)" de Android Studio (7 threads activos) — presión sobre el GC en cada tecla |
-| Render Time | Coste de `build` elevado en cada keystroke: el getter `recommendedCourses` ejecuta `Map` aux + `sort` + `take(3)` + `map → toList` por cada rebuild |
-| Other | `recommendedCourses` se recomputa una vez por `notifyListeners()` aunque `_sessions` y `_allCourses` no hayan cambiado durante la sesión de búsqueda |
+| CPU Usage | Flame chart dominated by the `drawFrame` → `WidgetsBinding.drawFrame` → `BuildOwner.buildScope` → `Element.rebuild` chain with recurring work in `PipelineOwner.flushLayout` and `Element.update`: **4424 samples / 1.6 s** at 2754 Hz (sampling depth 130) |
+| Memory Usage | Temporary allocation hotspots (`Map`, `List`, `Map.entries`) visible in Android Studio's "Find CPU Hotspots (Callback Sample)" view (7 active threads) — GC pressure on every keystroke |
+| Render Time | High `build` cost on every keystroke: the `recommendedCourses` getter executes aux `Map` + `sort` + `take(3)` + `map → toList` on every rebuild |
+| Other | `recommendedCourses` is recomputed once per `notifyListeners()` even when `_sessions` and `_allCourses` have not changed during the search session |
 
 ##### Evidence
-- Screenshot: `microptimizations_2_before/Screenshot 2026-05-22 210845.png` (Android Studio Profiler — Find CPU Hotspots / Callback Sample), `Screenshot 2026-05-22 210945.png` (Flutter DevTools CPU Flame Chart — 4424 samples en 1.6 s)
+- Screenshot: `microptimizations_2_before/Screenshot 2026-05-22 210845.png` (Android Studio Profiler — Find CPU Hotspots / Callback Sample), `Screenshot 2026-05-22 210945.png` (Flutter DevTools CPU Flame Chart — 4424 samples in 1.6 s)
 - Video: —
-- Profiling Tool Used: Flutter DevTools (CPU Profiler) y Android Studio Profiler (CPU Hotspots / Callback Sample) durante un test de tipeo/borrado continuo de ~10 s en el buscador de Home
+- Profiling Tool Used: Flutter DevTools (CPU Profiler) and Android Studio Profiler (CPU Hotspots / Callback Sample) during a continuous ~10 s typing/deleting test on the Home search bar
 
 ---
 
@@ -269,37 +269,37 @@ Cualquier evento que llame a `notifyListeners()` en `HomeController` —carga de
 
 | Metric       | Before | After | Improvement |
 | ------------ | ------ | ----- | ----------- |
-| CPU Usage    | 4424 samples / 1.6 s en flame chart durante 10 s de tipeo (buildScope / Element.rebuild dominantes) | El getter `recommendedCourses` es ahora una lectura de campo **O(1)** — desaparece de los hotspots del flame chart durante el tipeo; el árbol sigue reconstruyéndose pero sin trabajo de cómputo de recomendados | Trabajo de CPU del cómputo de recomendados eliminado de la ruta caliente de `build` (de N teclas × cómputo a **0** teclas × cómputo) |
-| Memory Usage | Asignaciones recurrentes de `Map`/`List`/entries por rebuild (hotspots en 7 threads) | Las asignaciones de `Map` aux, lista de entries y `toList(map)` ocurren **solo dos veces por sesión** (tras `loadCourses` y `loadSessions`), no por tecla; la lista cacheada se construye con `toList(growable: false)` para evitar el slot extra de crecimiento | Presión de GC en cada keystroke eliminada; menos churn de objetos temporales |
-| Render Time  | `build` costoso por recomputación de `recommendedCourses` por tecla | El `build` de Home ya no incluye `sort` + `take(3)` + `map` + `toList` — solo lee el campo cacheado | Frames del buscador más estables al teclear; sin coste de recomputación por tecla |
-| Other        | `recommendedCourses` se recalcula en cada `notifyListeners()` sin cambios reales en sesiones/cursos | El cómputo se dispara únicamente en puntos de invalidación reales (`loadCourses`, `loadSessions`); la UI sigue mostrando los mismos 3 cursos recomendados | Cómputo de recomendados pasa de **una vez por frame** a **una vez por carga de datos** |
+| CPU Usage    | 4424 samples / 1.6 s in flame chart during 10 s of typing (buildScope / Element.rebuild dominant) | The `recommendedCourses` getter is now an **O(1)** field read — it disappears from the flame chart hotspots during typing; the tree keeps rebuilding but with no recommended-courses computation work | CPU work for computing recommendations eliminated from the hot `build` path (from N keystrokes × computation to **0** keystrokes × computation) |
+| Memory Usage | Recurring `Map`/`List`/entries allocations per rebuild (hotspots across 7 threads) | The aux `Map`, entries list, and `toList(map)` allocations happen **only twice per session** (after `loadCourses` and `loadSessions`), not per keystroke; the cached list is built with `toList(growable: false)` to avoid the extra growth slot | GC pressure on every keystroke eliminated; less temporary-object churn |
+| Render Time  | Expensive `build` due to recomputing `recommendedCourses` per keystroke | The Home `build` no longer includes `sort` + `take(3)` + `map` + `toList` — it just reads the cached field | More stable search-bar frames while typing; no recomputation cost per keystroke |
+| Other        | `recommendedCourses` is recomputed on every `notifyListeners()` even without real changes to sessions/courses | The computation is triggered only at real invalidation points (`loadCourses`, `loadSessions`); the UI keeps showing the same 3 recommended courses | Recommendations computation goes from **once per frame** to **once per data load** |
 ---
 
-### Micro-optimization  3 — Rebuilds acotados en Home
+### Micro-optimization  3 — Scoped Rebuilds in Home
 
 #### Context
 
-`HomeScreen` es un `StatefulWidget` que registra un listener global sobre `HomeController`. Ante cada `notifyListeners()`, el callback `_onUpdate` ejecuta `setState(() {})` sobre **toda** la pantalla. El header (logo, badge de campus), la barra de búsqueda, el banner contextual y el cuerpo scrollable comparten el mismo ciclo de reconstrucción.
+`HomeScreen` is a `StatefulWidget` that registers a global listener on `HomeController`. On every `notifyListeners()`, the `_onUpdate` callback runs `setState(() {})` over the **entire** screen. The header (logo, campus badge), the search bar, the contextual banner, and the scrollable body all share the same rebuild cycle.
 
-La búsqueda de cursos ya delega el filtrado pesado a un isolate (`filterCoursesInIsolate`), pero al resolver el `Future` el controlador actualiza `_filteredCourses` y notifica de nuevo, disparando un rebuild completo.
+Course search already delegates the heavy filtering to an isolate (`filterCoursesInIsolate`), but when the `Future` resolves the controller updates `_filteredCourses` and notifies again, triggering a full rebuild.
 
 #### Performance Problem
 
-Partes de la UI que no dependen del resultado de la búsqueda —cabecera, `TextField`, banner de contexto, indicadores de offline que no cambiaron— se reconstruyen igual que la lista de cursos. En Flutter, cada `setState` en el estado raíz de la pantalla invalida un subárbol grande. Esto es análogo a **repintar o rebindar toda la jerarquía** cuando solo cambió un subconjunto de datos (principio de no repetir trabajo caro en toda la UI, comparable a evitar `findViewById` / redibujado completo en Android).
+UI parts that don't depend on the search result — header, `TextField`, contextual banner, unchanged offline indicators — are rebuilt just like the course list. In Flutter, every `setState` on the screen's root state invalidates a large subtree. This is analogous to **repainting or rebinding the entire hierarchy** when only a subset of the data changed (the principle of not repeating expensive work across the whole UI, comparable to avoiding `findViewById` / full redraws on Android).
 
-El impacto es más visible durante la **escritura rápida en el buscador**: muchas notificaciones seguidas multiplican trabajo de layout y `build` en widgets estáticos.
+The impact is most visible during **fast typing in the search bar**: many consecutive notifications multiply layout and `build` work on static widgets.
 
 #### Optimization Strategy
 
-**Diseño propuesto:** acotar el alcance del `Listenable` sin cambiar la arquitectura `ChangeNotifier` + repositorios:
+**Proposed design:** scope the `Listenable` reach without changing the `ChangeNotifier` + repositories architecture:
 
-- Extraer el bloque scrollable (recomendados + listas de cursos/sesiones) a un widget hijo que escuche al `HomeController` mediante `ListenableBuilder` (o `AnimatedBuilder`) **solo alrededor de esa sección**.
-- Dejar en el `State` de `HomeScreen` únicamente el estado local que no vive en el controlador: pestaña seleccionada, flags de offline/sync, resultado de campus, etc. Esos campos seguirán usando `setState` local sin forzar rebuild de la lista.
-- Opcionalmente, dividir en sub-widgets con `const` donde los parámetros no cambien (p. ej. `_HomeHeader`, `_SearchBar`) para que Flutter pueda saltar rebuilds si el padre se reconstruye pero las referencias son estables — combinado con 3, el padre del header no debería reconstruirse en cada tecla de búsqueda.
+- Extract the scrollable block (recommended + course/session lists) into a child widget that listens to `HomeController` through `ListenableBuilder` (or `AnimatedBuilder`) **only around that section**.
+- Keep in the `HomeScreen` `State` only the local state that does not live in the controller: selected tab, offline/sync flags, campus result, etc. Those fields will continue using local `setState` without forcing a list rebuild.
+- Optionally, split into sub-widgets with `const` where parameters do not change (e.g. `_HomeHeader`, `_SearchBar`) so Flutter can skip rebuilds when the parent rebuilds but references stay stable — combined with 3, the header's parent should not rebuild on every search keystroke.
 
-**Comportamiento esperado:** al filtrar cursos, solo se reconstruye el subtree que consume `courses`, `sessions` y `recommendedCourses`; header y buscador permanecen estables salvo que cambien sus props explícitas.
+**Expected behavior:** when filtering courses, only the subtree consuming `courses`, `sessions`, and `recommendedCourses` is rebuilt; header and search bar remain stable unless their explicit props change.
 
-**Criterio de éxito (a medir en profiling):** con "Track widget rebuilds" activo en debug, drástica reducción de rebuilds de `_HomeHeader`, `_SearchBar` y `_ContextAwareBanner` durante la búsqueda; en Performance, menor tiempo total de `build` por frame al escribir.
+**Success criteria (to be measured through profiling):** with "Track widget rebuilds" enabled in debug, drastic reduction of `_HomeHeader`, `_SearchBar`, and `_ContextAwareBanner` rebuilds during search; in Performance, lower total `build` time per frame while typing.
 
 
 
