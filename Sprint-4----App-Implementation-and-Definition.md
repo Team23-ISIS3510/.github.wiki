@@ -1574,9 +1574,7 @@ The interface was designed with real mobile devices in mind, prioritizing readab
 
 **Screen Mockup**
 
-*(Place your screenshot here)*
-
-![History Screen](path/to/history_screen.png)
+<img width="610" height="1356" alt="image" src="https://github.com/user-attachments/assets/13317a20-0ac3-4ca8-9f32-348c4cd3185e" />
 
 ---
 
@@ -1651,9 +1649,7 @@ The screen follows offline-first behavior: cached course details and cached rece
 
 **Screen Mockup**
 
-*(Place your screenshot here)*
-
-![Course Details Screen](path/to/course_details_screen.png)
+<img width="610" height="1356" alt="image" src="https://github.com/user-attachments/assets/3d4b5bce-5e6c-4c45-9463-a13b7426516f" />
 
 ---
 
