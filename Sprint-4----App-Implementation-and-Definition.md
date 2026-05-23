@@ -148,15 +148,14 @@ When loading Home, the framework immediately builds all `CourseCard` and `Sessio
 
 | Metric | Value |
 |---|---|
-| CPU Usage |  |
-| Memory Usage |  |
-| Render Time |  |
-| Other |  |
+| CPU Usage | High activity in the rendering pipeline during scroll: `drawFrame` → `PipelineOwner.flushLayout` / `flushPaint` dominate the flame chart (4172 samples in 1.7 s at 1973 Hz, sampling depth 126) |
+| Memory Usage | Total 365.5 MB on device (Java 21.8 MB, Native 165 MB, Graphics 25.8 MB, Others 110.8 MB); 306,677 live allocations recorded during the Home scroll session, with `Matrix4` reaching 397 instances (13.3 KB) due to per-card transforms built up-front |
+| Render Time | Raster jank detected on frame 1998: **Raster phase 76.6 ms** vs. UI phases Build 0.6 ms / Layout 0.5 ms / Paint 0.2 ms — frame ~77.9 ms, well above the 16 ms budget for 60 FPS |
+| Other | "Raster Jank Detected" warning on Impeller engine during fast scroll; visible spikes around frames 1996–1999 while the rest of the timeline stays near 0 ms |
 
 ##### Evidence
-- Screenshot:
-- Video:
-- Profiling Tool Used:
+- Screenshot: `microptimization_1_pics/Screenshot 2026-05-22 204308.png` (Android Studio Memory Profiler), `Screenshot 2026-05-22 204516.png` (Flutter DevTools Memory — Matrix4 / Vector4 allocations), `Screenshot 2026-05-22 204610.png` (CPU Profiler flame chart — rendering pipeline), `Screenshot 2026-05-22 204811.png` (Flutter Frames — Raster Jank on frame 1998)
+- Profiling Tool Used: Flutter DevTools (Performance, Memory, CPU Profiler) and Android Studio Profiler (Java/Kotlin Allocations) on a scroll test over the Home screen
 
 ---
 
@@ -180,10 +179,10 @@ When loading Home, the framework immediately builds all `CourseCard` and `Sessio
 
 | Metric       | Before | After | Improvement |
 | ------------ | ------ | ----- | ----------- |
-| CPU Usage    |        |       |             |
-| Memory Usage |        |       |             |
-| Render Time  |        |       |             |
-| Other        |        |       |             |
+| CPU Usage    | drawFrame / flushLayout / flushPaint dominate flame chart (4172 samples / 1.7 s) |       |             |
+| Memory Usage | 365.5 MB total · 306,677 allocations · Matrix4 = 397 instances |       |             |
+| Render Time  | Raster 76.6 ms on frame 1998 (UI Build 0.6 / Layout 0.5 / Paint 0.2 ms) |       |             |
+| Other        | Raster Jank Detected during scroll (Impeller) |       |             |
 
 
 
