@@ -167,17 +167,23 @@ When loading Home, the framework immediately builds all `CourseCard` and `Sessio
 
 #### Code Snippet Before
 
-```dart
-// CODE HERE
-```
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 211717" src="https://github.com/user-attachments/assets/89a71e49-4daa-4dec-81a9-0bf33eb49f35" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 211656" src="https://github.com/user-attachments/assets/5a44c964-c972-4e55-b71d-1a05cc1ecbaf" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 211609" src="https://github.com/user-attachments/assets/2c868b70-9447-48f0-b85a-6dfa177b6d73" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 211513" src="https://github.com/user-attachments/assets/5b35b299-508b-4179-b2b2-4e5f814ce46e" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 211413" src="https://github.com/user-attachments/assets/b0fa2146-3a8e-4294-9bf5-5d6abb150765" />
+
 
 ---
 
 #### Code Snippet After
 
-```dart
-// CODE HERE
-```
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 212044" src="https://github.com/user-attachments/assets/56f2bec5-9eb1-47cc-b2ef-2f07842e0f70" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 212006" src="https://github.com/user-attachments/assets/3ef0fb7c-35ef-432d-95be-1b5f2a92df29" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 211945" src="https://github.com/user-attachments/assets/735bbc49-e5c5-4d02-8e2c-4370842c94a7" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 212111" src="https://github.com/user-attachments/assets/1c74a91b-e11c-4b2e-a1ee-45412d8eeff4" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 212234" src="https://github.com/user-attachments/assets/6aa5cacc-9b20-4a42-b813-ebd8e614afe0" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 212153" src="https://github.com/user-attachments/assets/698b93e6-2076-4cc9-83bf-3d84799fed0c" />
 
 ---
 
@@ -191,8 +197,12 @@ When loading Home, the framework immediately builds all `CourseCard` and `Sessio
 | Other        | Raster Jank Detected during scroll (Impeller) | No "Raster Jank Detected" warning during the scroll session | Jank eliminated on the scroll path |
 
 ##### Evidence
-- Screenshot: `microptimization_1_pics_despues/image.png` (Android Studio Memory Profiler — after), `image copy.png` (Flutter Frames — 60 FPS, no sustained jank), `image copy 2.png` (CPU Profiler flame chart — 478 samples), `image copy 3.png` (Flutter DevTools Memory — Matrix4 = 29 instances)
-- Video: —
+- Screenshot: 
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 213545" src="https://github.com/user-attachments/assets/42afc25b-f76c-42e2-a545-bb75751471d2" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 213527" src="https://github.com/user-attachments/assets/5453ff95-1971-45a5-b0ef-592340864fce" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 213509" src="https://github.com/user-attachments/assets/64e6c667-c6c3-494d-8249-661fa3b4150f" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 213431" src="https://github.com/user-attachments/assets/1268d902-3908-46a3-bbb3-b73145306217" />
+
 - Profiling Tool Used: Flutter DevTools (Performance, Memory, CPU Profiler) and Android Studio Profiler (Java/Kotlin Allocations) — same Home scroll scenario as the *Before* run
 
 
