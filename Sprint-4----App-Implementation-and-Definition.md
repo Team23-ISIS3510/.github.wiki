@@ -110,156 +110,222 @@ This creates a **network effect**: the more students use Calico, the more valuab
 
 ---
 
-### Micro-optimization 1 — Lazy List Rendering (ListView.builder)
-> Implemented by Maria Lucia Benavides
+## 2.1 Optimization Overview
 
-#### Problem Identified
-The home screen originally used a `Column` inside a `SingleChildScrollView` to render the course and session lists. Flutter's profiler showed that **all course cards were built simultaneously on screen load**, even those not visible in the viewport — causing unnecessary widget instantiation and layout work on every screen entry.
+| Optimization ID | Feature | Objective | Status | Owner |
+|---|---|---|---|---|
+| 1 | Home — course and session listing | Render only visible items (lazy lists) instead of building the entire list when opening the screen | Planned | Maria Lucia Benavides Domínguez |
+| 2 | Home — "Recommended for you" section | Avoid recalculating and reassigning the recommended courses list on every widget rebuild | Planned | Maria Lucia Benavides Domínguez |
+| 3 | Home — state and search | Limit rebuilds to the subtree that actually changes when the `HomeController` notifies updates (e.g. when filtering courses) | Planned | Maria Lucia Benavides Domínguez |
 
-**Before profiling result:**
-- All N course widgets built on `initState` regardless of viewport
-- Frame build time: ~18ms on large course lists
-- Memory: all card widgets allocated upfront
+**Planned validation tools:** Flutter DevTools (Performance, CPU Profiler, rebuild tracking in debug mode) and Android Studio Profiler (memory and CPU in `--profile` mode), using repeatable scenarios: opening Home, prolonged scrolling, and fast typing in the course search bar.
 
-#### Optimization Implemented
-Replaced the `Column + map()` pattern with `ListView.builder`, which only instantiates widgets as they scroll into view (lazy rendering).
-
-```dart
-// Before — builds all cards at once
-Column(
-  children: _controller.courses.map((c) => CourseCard(course: c)).toList(),
-)
-
-// After — builds only visible cards
-ListView.builder(
-  itemCount: _controller.courses.length,
-  itemBuilder: (context, i) => CourseCard(course: _controller.courses[i]),
-)
-```
-
-#### Justification
-`ListView.builder` uses a `SliverChildBuilderDelegate` internally — it calls `itemBuilder` only for indices currently visible in the viewport, plus a small cache extent. For a course list of 20+ items, only 5-7 are visible at once, meaning 70%+ of widgets are never built until needed.
-
-#### After profiling result
-- Only visible cards built on load
-- Frame build time: ~6ms (67% reduction)
-- Memory: proportional to visible items, not total count
+**Guía paso a paso (escenarios, capturas, métricas):** [`wiki_flutter_profiling_guide.md`](wiki_flutter_profiling_guide.md)
 
 ---
 
-### Micro-optimization 2 — Cached Computed Property (recommendedCourses)
-> Implemented by Maria Lucia Benavides
+## 2.2 Optimization Details
 
-#### Problem Identified
-The `recommendedCourses` getter in `HomeController` recomputed the ranked course list on **every call** — sorting and filtering the full session history each time the widget tree rebuilt. Flutter's profiler showed this getter was called multiple times per frame during scroll events, causing redundant CPU work on the main isolate.
+### Optimization 1 — Lazy Lists in Home
 
-**Before profiling result:**
-- `recommendedCourses` recomputed on every `build()` call
-- Sort + filter executed 8-12 times per scroll gesture
-- CPU spike visible in profiler timeline during list scroll
+#### Context
 
-#### Optimization Implemented
-Added a nullable cache field `_recommendedCoursesCache` that stores the computed result. The cache is populated once after `loadSessions()` and nulled on reload, so the sort runs exactly once per data load instead of once per build.
+The main screen (`HomeScreen`) contains courses, pending sessions, confirmed sessions, and a horizontal recommended carousel. It is the entry point after login and the most frequently scrolled view. In the current design, the scrollable body is built as a `ListView` whose children are expanded using the spread operator over collections (`..._controller.courses.map(...)`, and similarly for sessions). That pattern is acceptable for very small lists, but it scales poorly: Flutter must instantiate one widget per item even if it is not inside the viewport.
 
-```dart
-// Before — recomputes on every getter call
-List<CourseModel> get recommendedCourses {
-  final counts = <String, int>{};
-  for (final s in _sessions) {
-    counts[s.courseId] = (counts[s.courseId] ?? 0) + 1;
-  }
-  final sorted = counts.entries.toList()
-    ..sort((a, b) => b.value.compareTo(a.value));
-  return sorted.take(3)
-    .map((e) => _courses.firstWhere((c) => c.id == e.key))
-    .toList();
-}
+#### Performance Problem
 
-// After — computed once, cached until reload
-List<CourseModel>? _recommendedCoursesCache;
+When loading Home, the framework immediately builds all `CourseCard` and `SessionCard` widgets from the complete lists. This implies more work on the UI thread during the first frame after loading, higher memory pressure (more elements in the widget tree), and a greater chance of jank while scrolling, since the initial cost already consumed part of the frame budget. The problem becomes worse if the backend or demo seed returns many courses or sessions. In terms of micro-optimization concepts, this is equivalent to **creating unnecessary objects in a frequently executed path** (similar to allocating objects inside a loop or a drawing method executed on every frame).
 
-List<CourseModel> get recommendedCourses {
-  return _recommendedCoursesCache ??= _computeRecommended();
-}
+#### Optimization Strategy
 
-List<CourseModel> _computeRecommended() {
-  final counts = <String, int>{};
-  for (final s in _sessions) {
-    counts[s.courseId] = (counts[s.courseId] ?? 0) + 1;
-  }
-  final sorted = counts.entries.toList()
-    ..sort((a, b) => b.value.compareTo(a.value));
-  return sorted.take(3)
-    .map((e) => _courses.firstWhere((c) => c.id == e.key))
-    .toList();
-}
+**Proposed design:** replace eager materialization with on-demand building:
 
-// Invalidate on reload
-void _invalidateCaches() {
-  _recommendedCoursesCache = null;
-}
-```
+- Use `ListView.builder`, `ListView.separated`, or a `CustomScrollView` with `SliverList` / `SliverChildBuilderDelegate` for the course, pending session, and confirmed session sections.
+- Keep section headers (`SectionHeader`, offline banners, etc.) as slivers or fixed widgets outside builders whenever they do not depend on the list index.
+- Preserve the horizontal recommended carousel with `ListView.separated` (which is already lazy per item); only standardize the pattern across the rest of the vertical scroll.
 
-#### Justification
-The `??=` operator implements memoization — the expensive computation runs only when the cache is null. Since `_sessions` only changes when `loadSessions()` completes, the cache is valid for the entire lifecycle of the loaded data. This converts an O(n log n) operation per frame into O(1) after the first call.
+**Expected behavior:** when opening Home, only visible items plus a small scroll buffer are built; while scrolling, widgets are created and disposed in a bounded way. Business logic (`HomeController`, repositories, navigation to `CourseDetailScreen`) remains unchanged; only the list presentation layer is modified.
 
+**Success criteria (to be measured through profiling):** lower memory peak when entering Home, reduced `build` time on the first frame with large lists, and a lower percentage of frames exceeding the 16 ms budget during fast scrolling.
+
+#### Profiling Before Optimization
+
+| Metric | Value |
+|---|---|
+| CPU Usage |  |
+| Memory Usage |  |
+| Render Time |  |
+| Other |  |
+
+##### Evidence
+- Screenshot:
+- Video:
+- Profiling Tool Used:
 
 ---
 
-### Micro-optimization 3 — Scoped Rebuilds (Avoid Full Hierarchy Redraws)
-> Implemented by Maria Lucia Benavides
-
-#### Problem Identified
-The home screen used a single `_onUpdate()` listener that called `setState(() {})` at the root `_HomeScreenState` level. Flutter's profiler showed that **every controller notification triggered a full rebuild of the entire home screen** — including the fixed header, search bar, location badge, and emergency alert card — even when only the course list data had changed.
-
-**Before profiling result:**
-- Full widget tree rebuilt on every `notifyListeners()` call
-- Rebuild count: 15-20 widgets per data update
-- Wasted builds: header, search bar, badges rebuilt with identical data
-
-#### Optimization Implemented
-Extracted the data-dependent sections into separate `StatefulWidget` subclasses that listen to the controller independently. The fixed UI elements (header, search bar, location badge) are now stateless and never rebuild unless their inputs change.
+#### Code Snippet Before
 
 ```dart
-// Before — entire screen rebuilds on any change
-class _HomeScreenState extends State<HomeScreen> {
-  void _onUpdate() => setState(() {}); // rebuilds everything
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      body: Column(
-        children: [
-          _HomeHeader(),       // rebuilt unnecessarily
-          _SearchBar(...),     // rebuilt unnecessarily
-          _LocationBadge(...), // rebuilt unnecessarily
-          _buildBody(),        // the only part that needed to change
-        ],
-      ),
-    );
-  }
-}
-
-// After — only data-dependent sections rebuild
-class _CourseListSection extends StatefulWidget {
-  final HomeController controller;
-  // Listens only to controller changes relevant to courses
-  @override
-  void initState() {
-    widget.controller.addListener(_onUpdate);
-  }
-  void _onUpdate() => setState(() {});
-  // Only this widget rebuilds on data change
-}
+// CODE HERE
 ```
 
-#### Justification
-Flutter's widget reconciliation is efficient, but calling `setState` high in the tree still marks the entire subtree as dirty, forcing the framework to diff and potentially re-layout all descendants. By pushing `setState` down to the smallest widget that actually needs to change, we reduce the dirty subtree from ~20 widgets to ~4. `_HomeHeader`, `_SearchBar`, and `_LocationBadge` are now `StatelessWidget` — they are never marked dirty unless their constructor parameters change.
+---
 
-#### After profiling result
-- Rebuild count per data update: 4 widgets (down from 20)
-- Frame build time during data load: ~4ms (down from ~14ms)
-- Header, search bar, and badges: 0 unnecessary rebuilds
+#### Code Snippet After
+
+```dart
+// CODE HERE
+```
+
+---
+
+#### Profiling After Optimization
+
+| Metric       | Before | After | Improvement |
+| ------------ | ------ | ----- | ----------- |
+| CPU Usage    |        |       |             |
+| Memory Usage |        |       |             |
+| Render Time  |        |       |             |
+| Other        |        |       |             |
+
+
+
+### Optimization 2 — Caché de cursos recomendados
+
+#### Context
+
+La sección **"Recommended for you"** deriva del historial de sesiones del estudiante: se cuentan sesiones por `courseId`, se ordenan y se toman los tres cursos más frecuentes. El controlador ya usa `ArrayMap` para los conteos por curso (adecuado para colecciones pequeñas y lecturas frecuentes, alineado con la micro-optimización de **estructuras de datos ligeras**). Sin embargo, el getter que expone `recommendedCourses` sigue ejecutando en cada acceso operaciones adicionales: construcción de un `Map` auxiliar, copia de entradas a lista, ordenamiento y mapeo a entidades.
+
+En `HomeScreen`, ese getter se invoca desde `build` cada vez que la pantalla se reconstruye.
+
+#### Performance Problem
+
+Cualquier evento que llame a `notifyListeners()` en `HomeController` —carga de datos, fin de búsqueda con isolate, sincronización offline, cambio de pestaña, etc.— provoca un nuevo `build` de Home y, con él, **una recomputación completa de recomendados aunque las sesiones y los cursos no hayan cambiado**. Se crean listas y mapas temporarios en una ruta caliente (el método `build` del árbol de widgets), lo que incrementa trabajo de CPU y presión sobre el recolector de basura sin beneficio para el usuario.
+
+#### Optimization Strategy
+
+**Diseño propuesto:** separar el **cálculo** de la **exposición** de recomendados:
+
+- Introducir un campo privado en `HomeController`, por ejemplo `_recommendedCourses`, materializado como `List<CourseEntity>` (idealmente inmutable o copia defensiva al exponer).
+- Recalcular esa lista solo en puntos de invalidación explícitos: tras `loadSessions`, `loadCourses`, o cuando cambie la composición de `_sessions` / `_allCourses` de forma que afecte el ranking. Al invalidar `_sessionCountCache`, recalcular también `_recommendedCourses` en el mismo flujo.
+- El getter público `recommendedCourses` devolverá la lista cacheada sin ordenar ni mapear en cada lectura.
+- Mantener `ArrayMap` para los conteos; el sort y el `take(3)` ocurren una vez por invalidación, no una vez por frame.
+
+**Comportamiento esperado:** la UI sigue mostrando los mismos tres cursos recomendados, pero el costo de ordenamiento y asignaciones desaparece de la ruta de rebuild frecuente (p. ej. al escribir en el buscador).
+
+**Criterio de éxito (a medir en profiling):** menos muestras de CPU en `recommendedCourses`, `List.sort` y creación de `Map` durante búsqueda o rebuilds repetidos; frames más estables al teclear en el campo de búsqueda.
+
+#### Profiling Before Optimization
+
+| Metric | Value |
+|---|---|
+| CPU Usage |  |
+| Memory Usage |  |
+| Render Time |  |
+| Other |  |
+
+##### Evidence
+- Screenshot:
+- Video:
+- Profiling Tool Used:
+
+---
+
+#### Code Snippet Before
+
+```dart
+// CODE HERE
+```
+
+---
+
+#### Code Snippet After
+
+```dart
+// CODE HERE
+```
+
+---
+
+#### Profiling After Optimization
+
+| Metric       | Before | After | Improvement |
+| ------------ | ------ | ----- | ----------- |
+| CPU Usage    |        |       |             |
+| Memory Usage |        |       |             |
+| Render Time  |        |       |             |
+| Other        |        |       |             |
+
+
+### Micro-optimization  3 — Rebuilds acotados en Home
+
+#### Context
+
+`HomeScreen` es un `StatefulWidget` que registra un listener global sobre `HomeController`. Ante cada `notifyListeners()`, el callback `_onUpdate` ejecuta `setState(() {})` sobre **toda** la pantalla. El header (logo, badge de campus), la barra de búsqueda, el banner contextual y el cuerpo scrollable comparten el mismo ciclo de reconstrucción.
+
+La búsqueda de cursos ya delega el filtrado pesado a un isolate (`filterCoursesInIsolate`), pero al resolver el `Future` el controlador actualiza `_filteredCourses` y notifica de nuevo, disparando un rebuild completo.
+
+#### Performance Problem
+
+Partes de la UI que no dependen del resultado de la búsqueda —cabecera, `TextField`, banner de contexto, indicadores de offline que no cambiaron— se reconstruyen igual que la lista de cursos. En Flutter, cada `setState` en el estado raíz de la pantalla invalida un subárbol grande. Esto es análogo a **repintar o rebindar toda la jerarquía** cuando solo cambió un subconjunto de datos (principio de no repetir trabajo caro en toda la UI, comparable a evitar `findViewById` / redibujado completo en Android).
+
+El impacto es más visible durante la **escritura rápida en el buscador**: muchas notificaciones seguidas multiplican trabajo de layout y `build` en widgets estáticos.
+
+#### Optimization Strategy
+
+**Diseño propuesto:** acotar el alcance del `Listenable` sin cambiar la arquitectura `ChangeNotifier` + repositorios:
+
+- Extraer el bloque scrollable (recomendados + listas de cursos/sesiones) a un widget hijo que escuche al `HomeController` mediante `ListenableBuilder` (o `AnimatedBuilder`) **solo alrededor de esa sección**.
+- Dejar en el `State` de `HomeScreen` únicamente el estado local que no vive en el controlador: pestaña seleccionada, flags de offline/sync, resultado de campus, etc. Esos campos seguirán usando `setState` local sin forzar rebuild de la lista.
+- Opcionalmente, dividir en sub-widgets con `const` donde los parámetros no cambien (p. ej. `_HomeHeader`, `_SearchBar`) para que Flutter pueda saltar rebuilds si el padre se reconstruye pero las referencias son estables — combinado con 3, el padre del header no debería reconstruirse en cada tecla de búsqueda.
+
+**Comportamiento esperado:** al filtrar cursos, solo se reconstruye el subtree que consume `courses`, `sessions` y `recommendedCourses`; header y buscador permanecen estables salvo que cambien sus props explícitas.
+
+**Criterio de éxito (a medir en profiling):** con "Track widget rebuilds" activo en debug, drástica reducción de rebuilds de `_HomeHeader`, `_SearchBar` y `_ContextAwareBanner` durante la búsqueda; en Performance, menor tiempo total de `build` por frame al escribir.
+
+**Nota de implementación:** 3 es complementaria a 1 y 2; conviene perfilar cada optimización por separado (una rama o experimento por ID) para atribuir mejoras en la wiki.
+
+#### Profiling Before Optimization
+
+| Metric | Value |
+|---|---|
+| CPU Usage |  |
+| Memory Usage |  |
+| Render Time |  |
+| Other |  |
+
+##### Evidence
+- Screenshot:
+- Video:
+- Profiling Tool Used:
+
+---
+
+#### Code Snippet Before
+
+```dart
+// CODE HERE
+```
+
+---
+
+#### Code Snippet After
+
+```dart
+// CODE HERE
+```
+
+---
+
+#### Profiling After Optimization
+
+| Metric       | Before | After | Improvement |
+| ------------ | ------ | ----- | ----------- |
+| CPU Usage    |        |       |             |
+| Memory Usage |        |       |             |
+| Render Time  |        |       |             |
+| Other        |        |       |             |
 
 ---
 

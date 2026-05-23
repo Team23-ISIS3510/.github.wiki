@@ -13,6 +13,7 @@
 | Repository | Link |
 |---|---|
 | 🐦 Flutter App | [calico-mobile-flutter](https://github.com/Team23-ISIS3510/calico-mobile-flutter) |
+
 | 🤖 Kotlin App | [calico-mobile-kotlin](https://github.com/Team23-ISIS3510/calico-mobile-kotlin) |
 | ⚙️ Backend | [backend](https://github.com/Team23-ISIS3510/backend) |
 | 📊 Analytics Pipelines | [backend/analytics](https://github.com/Team23-ISIS3510/backend/tree/dev/src/modules/analytics) |
