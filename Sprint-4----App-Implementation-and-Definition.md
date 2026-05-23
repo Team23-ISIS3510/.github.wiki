@@ -753,6 +753,57 @@ state.availableCourses.forEach { course ->
 }
 ```
 
+### Code Snippet After
+
+```kotlin
+val appliedCourseIds = remember(state.applications, state.pendingApplications) {
+    buildSet {
+        state.applications
+            .asSequence()
+            .filter { it.status == "pending" }
+            .forEach { add(it.courseId) }
+        state.pendingApplications.forEach { add(it.courseId) }
+    }
+}
+
+state.availableCourses.forEach { course ->
+    val isApplied = course.hasApplied || appliedCourseIds.contains(course.id)
+
+    AvailableCourseCardCompact(
+        course = course.copy(hasApplied = isApplied),
+        onCardClick = { onCourseSelected?.invoke(course.id) },
+        onApplyClick = {
+            selectedCourseForApplication = course
+            showApplicationDialog = true
+            applicationNotes = ""
+        }
+    )
+}
+```
+
+### Profiling After Optimization
+
+Run the identical Courses screen scrolling scenario and capture the profiler.
+
+| Metric | Before | After | Improvement |
+|---|---|---|---|
+| CPU Usage | Repeated O(n) scans per card | Single layout set built per state change, then O(1) lookups | Significantly reduced Main thread blocking during recomposition |
+| Memory Usage | 362.6 MB (471,030 `Object[]` allocations) | 341.2 MB (Top allocation reduced to 14,171 `String` objects) | Eliminated temporary array/lambda churn (21.4 MB memory reduction) |
+| Render Time | Janky frames up to 272 ms | Reduced rendering overhead and fewer missed deadlines | Faster frame rendering due to minimized recomposition workload |
+| Other | Continuous GC pressure | Stable memory graph | Mitigation of micro-stutters during scrolling |
+
+#### Evidence
+
+* Screenshot: (CPU Trace)
+
+<img width="1377" height="740" alt="image" src="https://github.com/user-attachments/assets/c777cecf-0093-4aec-af0c-2a671cb0f34b" />
+
+* Screenshot: (Memory Allocations)
+
+<img width="1600" height="593" alt="image" src="https://github.com/user-attachments/assets/4fbccbbe-188d-4854-86d6-77be2441cea9" />
+
+* Profiling tool used: Android Studio Profiler
+
 
 
 ---
