@@ -1800,7 +1800,7 @@ tutoring_sessions         in-memory aggregation          GET /analytics/peak-ses
 
 
 
-### 5.4 BQ16 - Use of history by tutor
+### 5.5 BQ16 - Use of history by tutor
 
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
