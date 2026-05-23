@@ -457,9 +457,9 @@ RepaintBoundary(
 
 # 3. New Features
 
-# Flutter Version
+# 3.1 Flutter Version
 
-## 3.1 Features Summary
+## 3.1.1 Features Summary
 
 | Feature ID | Feature Name | Team Member | Sprint | Category | Owner
 | ---------- | ------------ | ----------- | ------ | -------- |--------|
@@ -472,11 +472,11 @@ RepaintBoundary(
 
 ---
 
-### 3.2 Multi-threading
+### 3.1.2 Multi-threading
 
 ---
 
-### 3.3 Local Storage
+### 3.1.3 Local Storage
 
 ---
 
@@ -493,7 +493,7 @@ A new dedicated search screen that allows students to search for tutors by cours
 
 ---
 
-### 3.4 Caching Strategy
+### 3.1.4 Caching Strategy
 
 #### What it does
 When a student searches for tutors for a given course, the result is stored in an LRU Cache keyed by the search parameters. If the same search is performed again within 5 minutes, the cached result is returned instantly without a network call. This avoids redundant API calls for repeated or back-navigated searches.
@@ -553,7 +553,7 @@ Future<List<AvailableTutorModel>> searchTutors({
 
 ---
 
-### 3.5 Eventual Connectivity Strategy
+### 3.1.5 Eventual Connectivity Strategy
 
 #### What it does
 When a student opens the tutor search screen without internet, the app serves the last cached search results instead of an error screen. A connectivity banner notifies the user they are offline. When internet returns, the screen automatically refreshes with fresh data.
@@ -636,31 +636,28 @@ Future<void> _search(Map<String, dynamic> params) async {
 
 ---
 
-# Kotlin Version
+# 3.2 Kotlin Version
 
-## 3.3 Features Summary
+## 3.2.1 Features Summary
 
 | Feature ID | Feature Name | Team Member | Sprint | Category |
 |:---|:---|:---|:---|:---|
 | F001 | Secure Multi-Provider Auth (Firebase Email/Password + Google Login) | Daniel Camilo Quimbay Velazquez | 1 | Authentication |
 | F002 | Profile Management (Triple-Layer Cache: LRU, Disk, Network) | Daniel Camilo Quimbay Velazquez | 1 | User Profile |
 | F003 | Course Catalog & Application (Offline support with SQLite) | Daniel Camilo Quimbay Velazquez | 3 | Courses |
-| F004 | Availability Management (CRUD de horarios) | Daniel Camilo Quimbay Velazquez | 3 | Availability |
-| F005 | Shake-to-Report Bug (Acelerómetro + intent de correo) | Daniel Camilo Quimbay Velazquez | 4 | Sensor Feature |
-| F006 | Session Overview (Sesiones entrantes y próximas) | Nikol Katherin Rodriguez Ortiz | 2 | Home Page |
-| F007 | Occupancy Analysis (Análisis de carga horaria vs. disponibilidad) | Nikol Katherin Rodriguez Ortiz | 2 | Home Page |
-| F008 | Tutor Recommendations (Filtrado colaborativo por historial de reservas) | Daniel Camilo Quimbay Velazquez | 3 | Home Page |
-| F009 | Stability Dashboard (Telemetría: sesiones sin crash, latencia API) | Daniel Camilo Quimbay Velazquez | 4 | Analytics |
-| F010 | Session History (Últimas 2 y próximas 2 tutorías) | Daniel Camilo Quimbay Velazquez | 4 | External Service |
-| F011 | Google Authentication (Registro e inicio de sesión con Google) | Nikol Katherin Rodriguez Ortiz | 2 | Authentication |
-| F012 | Past Tutoring History (Historial completo de tutorías pasadas) | Nikol Katherin Rodriguez Ortiz | 4 | Tutor History |
-
-
-
+| F004 | Availability Management (CRUD for time slots) | Daniel Camilo Quimbay Velazquez | 3 | Availability |
+| F005 | Shake-to-Report Bug (Accelerometer + email intent) | Daniel Camilo Quimbay Velazquez | 4 | Sensor Feature |
+| F006 | Session Overview (Incoming and upcoming sessions) | Nikol Katherin Rodriguez Ortiz | 2 | Home Page |
+| F007 | Occupancy Analysis (Workload vs. available slots analysis) | Nikol Katherin Rodriguez Ortiz | 2 | Home Page |
+| F008 | Tutor Recommendations (Collaborative filtering based on booking history) | Daniel Camilo Quimbay Velazquez | 3 | Home Page |
+| F009 | Stability Dashboard (Telemetry: crash-free sessions, API latency) | Daniel Camilo Quimbay Velazquez | 4 | Analytics |
+| F010 | Session History (Last 2 and next 2 tutoring sessions) | Daniel Camilo Quimbay Velazquez | 4 | External Service |
+| F011 | Google Authentication (Sign-up and login with Google) | Nikol Katherin Rodriguez Ortiz | 2 | Authentication |
+| F012 | Past Tutoring History (Complete history of past tutoring sessions) | Nikol Katherin Rodriguez Ortiz | 4 | Tutor History |
 
 ---
 
-## 3.4 Feature Detail Template
+## 3.2.2 Feature Detail Template
 
 # Feature [ID] – [FEATURE_NAME]
 
@@ -688,9 +685,9 @@ Future<void> _search(Map<String, dynamic> params) async {
 
 # 4. New Views
 
-# Flutter Version
+# 4.1 Flutter Version
 
-## 4.1 Views Summary
+## 4.1.1 Views Summary
 
 | View ID | View Name | Team Member | Related Feature | Owner         |
 | ------- | --------- | ----------- | --------------- |---------------|
@@ -698,7 +695,7 @@ Future<void> _search(Map<String, dynamic> params) async {
 |         |           |             |                 |               |
 
 ---
-### 4.2 Tutor Search Screen
+### 4.1.2 Tutor Search Screen
 
 #### View Description
 
@@ -738,7 +735,7 @@ A dedicated tutor discovery screen accessible from the bottom navigation bar (Se
 
 # Kotlin Version
 
-## 4.3 Views Summary
+## 4.1.3 Views Summary
 
 | View ID | View Name | Team Member | Related Feature |
 | ------- | --------- | ----------- | --------------- |
@@ -747,7 +744,7 @@ A dedicated tutor discovery screen accessible from the bottom navigation bar (Se
 
 ---
 
-## 4.4 View Template
+## 4.1.4 View Template
 
 # View [ID] – [VIEW_NAME]
 
@@ -780,7 +777,7 @@ A dedicated tutor discovery screen accessible from the bottom navigation bar (Se
 
 # 5. Business Questions (BQ)
 
-# Flutter Version
+# 5.1 Flutter Version
 
 ## 5.1 BQ Summary
 
