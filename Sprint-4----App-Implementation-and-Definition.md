@@ -1667,6 +1667,7 @@ The screen follows offline-first behavior: cached course details and cached rece
 | **BQ8** | Which student-side features correlate most strongly with higher booking frequency and repeat session rates over time? | Type 3 | Maria Lucia Benavides Domínguez | 3 |
 | **BQ9** | How often do tutors use profile optimization tools, and which elements are most frequently updated? | Type 3 | Paola Catherine Jimenez Jaque | 4 |
 | **BQ10** | What percentage of booked sessions originate from the "Combined availability" view versus the standard search results with specific availability? | Type 3 | Paola Catherine Jimenez Jaque | 4 |
+| **BQ11** | During which specific hours of the week do we observe the highest volume of active tutoring sessions and bookings, and how can this aggregated schedule be packaged for local commerce (e.g., Rappi, cafes) to run targeted promotions during peak student activity? | Type 4 | Daniel Camilo Quimbay Velásquez | 4 |
 | **BQ14** | What is the cancellation rate of confirmed tutoring sessions within 12 hours of start time under the current deposit-based confirmation policy during exam weeks? | Type 5 | Daniel Camilo Quimbay Velásquez | 4 |
 | **BQ15** | Does the average homepage load time exceed the performance threshold of 2 seconds, and in what percentage of sessions is this target not met? | Type 1 | Nikol Katherin Rodriguez Ortiz | 3 |
 | **BQ16** | What is the weekly percentage of tutors who use the history view feature? | Type 3 | Nikol Katherin Rodriguez Ortiz | 4 |
@@ -2173,6 +2174,7 @@ Same BQs, two perspectives — the table makes it obvious which sprint a BQ was 
 | BQ8 | Student-side features correlated with higher booking frequency | 3 | 4 | Maria Lucia Benavides | ✅ | |
 | BQ9 | Tutor profile-optimization usage (which fields updated, how often) | 3 | 4 | Paola Catherine Jimenez | ✅ | |
 | BQ10 | % of bookings originating from carousel vs search | 3 | 4 | Paola Catherine Jimenez | ✅ | |
+| BQ11 | Peak tutoring session hours packaged for local commerce promotions | 4 | 4 | Daniel Camilo Quimbay | | ✅ |
 | BQ14 | Cancellation rate within 12 h under the deposit policy (exam weeks) | 5 | 4 | Daniel Camilo Quimbay | | ✅ |
 | BQ15 | Does Home load exceed the 2 s performance threshold? | 1 | 3 | Nikol Katherine Rodriguez | | ✅ |
 | BQ16 | Weekly % of tutors using the history view feature | 3 | 4 | Nikol Katherine Rodriguez | | ✅ |
