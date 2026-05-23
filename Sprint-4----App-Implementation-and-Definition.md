@@ -712,7 +712,7 @@ This prevents previous-user session data from leaking into a new session.
 
 ---
 
-## 3.2.3 Multithreading Strategies
+## 3.2.4 Multithreading Strategies
 
 ### Strategy 1 — `viewModelScope.launch` with `withContext(Dispatchers.IO)`
 
@@ -741,7 +741,7 @@ This prevents previous-user session data from leaking into a new session.
 | **Code location** | `features/history/presentation/HistoryViewModel.kt` → `_uiState`, `uiState`, `filterState` · `features/history/presentation/HistoryScreen.kt` → `val state by viewModel.uiState.collectAsState()` |
 
 ---
-## 3.2.4 Caching Strategies
+## 3.2.5 Caching Strategies
 
 **Owner:** Nikol Katherin Rodriguez Ortiz 
 
