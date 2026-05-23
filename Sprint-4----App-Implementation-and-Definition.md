@@ -657,29 +657,121 @@ Future<void> _search(Map<String, dynamic> params) async {
 
 ---
 
-## 3.2.2 Feature Detail Template
+## 3.2.2 New feature tutoring History View with Offline Cache
 
-# Feature [ID] – [FEATURE_NAME]
+**Owner:** Nikol Katherin Rodriguez Ortiz
 
-## Description
-
-[WRITE HERE]
+| Field | Content |
+|-------|---------|
+| **Event description** | User opens the History View screen, which must display their complete list of past tutoring sessions with tutor name, profile picture, course, date, price, and payment status. Optional filters by date range and course can be applied. The event occurs regardless of network availability. |
+| **System response** | Offline: L1 memory cache is checked first; if cold, L2 SQLite (cache_history) is queried and stale data is displayed immediately — the session list is never empty. Online: Fresh data is fetched from GET /tutoring-sessions/student/{studentId}/history via Dispatchers.IO. The backend queries Firestore for sessions and enriches each one with tutor info (name, profile picture) from the users collection, then returns { sessions, count, stats, uniqueCourses }. The full response is stored in both L1 (in-memory) and L2 (SQLite with TTL), then rendered on Dispatchers.Main. API failure despite connection: Stale cached data is served as a silent fallback with an orange "Showing saved data" badge, without blocking the UI. On app relaunch: L1 is cold but L2 persists across restarts, guaranteeing history is always visible. |
+| **Possible anti-patterns** | Calling the API on the main thread (UI freeze) · Skipping the TTL check and serving indefinitely stale sessions · Not persisting the enriched response (sessions + stats) to L2 after a successful API call · Relying solely on in-memory cache and losing all history on restart · Not switching to Dispatchers.Main before updating UI state · Applying date/course filters on the API call instead of in-memory (unnecessary re-fetches) · Not invalidating the cache when a new session is created or cancelled. |
+| **Caching strategy** | Two-level cache. L1: In-memory LinkedHashMap with LRU eviction (max 20 entries, keyed by studentId) — nanosecond access, ideal for filter changes and UI recompositions. L2: SQLite cache_history table with a configurable 5-minute TTL. Read policy: L1 → L2 → API. If TTL expired: refresh from API when online, serve stale when offline. Cache is invalidated on every successful session creation or cancellation. |
+| **Storage type** | SQLite for the L2 persistent cache — lightweight, supports TTL-based validation, and survives app restarts. SQLite was preferred over Room here due to its simplicity for a single cached JSON payload per user session. |
+| **Stored data type** | json_data TEXT (full enriched API response serialized as a JSON string — includes sessions[], stats { totalSessions, totalSpent, uniqueCourses, paidSessions, pendingSessions }, and uniqueCourses[]) + timestamp INTEGER stored in the cache_history table. Deserialized to HistoryResponse data class in the repository layer inside Dispatchers.IO. |
+ 
 
 ---
 
-## Objective
+## 3.2.3 Local Storage Strategies
 
-[WRITE HERE]
+### Local Storage Strategy
+
+**Owner:** Nikol Katherin Rodriguez Ortiz
+
+The History View uses three complementary local-storage strategies. Each was chosen based on data shape, query needs, and offline behavior.
+
+| Technology | Feature / data stored | Why chosen | Access pattern | Persistence / invalidation |
+|------------|-----------------------|------------|----------------|-----------------------------|
+| MemoryCache (L1) | Full enriched history response keyed by studentId: session list with tutor name and photo, stats, and uniqueCourses | Sub-millisecond reads for filter changes and UI recompositions without hitting disk or network. LRU eviction keeps memory bounded (max 20 entries). | Read on every screen open; populated after every successful L2 or API read. LinkedHashMap keyed by studentId. | Cleared on app restart. Always superseded by L2 — no standalone TTL. |
+| SQLite (sqflite) | Offline fallback cache for History View: complete enriched API payload (sessions with tutor name + profile picture, stats, uniqueCourses) | Structured single-row cache keyed by student_id with TTL validation. Survives app restarts and guarantees the session list is always available offline. | upsert() on every successful API response; queryOne(student_id) on L1 miss or cold start. Table: cache_history. | Persists until replaced by a fresh API response (TTL 5 min) or cleared on logout via clearAll(). Invalidated on session creation or cancellation. |
+| SharedPreferences | Active filter state: history_filter_course, history_filter_start_date, history_filter_end_date | Small, scalar filter values. Persists the user's last selection across restarts so the screen reopens in the same filtered state without re-prompting. | load() on screen init; save() on filter change; clear() on logout. | Persists across restarts. Cleared on logout for privacy. |
+
+### History cache strategy (clear flow)
+
+- **Remote-first:** `getStudentHistory(studentId)` requests the full list from `GET /tutoring-sessions/student/{studentId}/history` via `Dispatchers.IO`.
+- **Enrichment at backend:** the API resolves `tutorName` and `profilePicture` from the Firestore `users` collection per session before returning — the client stores the already-enriched payload, avoiding per-session lookups on the mobile side.
+- **SQLite write shape:** stores one row in `cache_history` (`AppDatabaseService.tableHistoryCache`) with `student_id`, `json_data` (full serialized response: `sessions[]`, `stats { totalSessions, totalSpent, uniqueCourses, paidSessions, pendingSessions }`, `uniqueCourses[]`), and `timestamp` (epoch ms for TTL check).
+- **L1 populate:** on every successful read from either API or L2, the full response is written to the in-memory `LinkedHashMap` under key `studentId`.
+- **Filter application:** date range and course filters are always applied **in-memory** over the cached session list — no re-fetch is triggered by a filter change, keeping the experience instant even offline.
+- **Offline fallback:** if the remote call fails, reads `cache_history` by `student_id`. If a row exists, decodes `json_data` and returns `CachedResult(..., isFromCache: true)`, showing an orange "Showing saved data" badge. If no row exists (first offline run), it rethrows and shows an error state.
+- **Invalidation:** the `cache_history` row is deleted and the L1 entry is evicted when the student creates or cancels a session, forcing a fresh fetch on the next screen open.
+
+**Code location:** `lib/features/history/data/repositories/history_repository_impl.dart` → `getStudentHistory()`, `_safeUpsert()`, `_readHistoryCache()`.
+
+### Privacy decision
+
+Because session history contains sensitive data (tutor names, course details, prices, payment status), logout cleanup always:
+
+- Deletes `cache_history` rows for the current user from SQLite
+- Removes filter state keys from SharedPreferences
+- Evicts the user's L1 `LinkedHashMap` entry
+
+This prevents previous-user session data from leaking into a new session.
+
 
 ---
 
-## Implementation Evidence
+## 3.2.3 Multithreading Strategies
 
-### Screenshots
+### Strategy 1 — `viewModelScope.launch` with `withContext(Dispatchers.IO)`
 
-* Add screenshots here
+**Owner:** Nikol Katherin Rodriguez Ortiz
 
+| Field | Content |
+|-------|---------|
+| **How it works** | When the History screen initializes, `viewModelScope.launch` starts a coroutine on the main thread and immediately emits Loading state. Inside, `withContext(Dispatchers.IO)` suspends execution and resumes it on the IO dispatcher thread pool to perform all I/O work in sequence: L1 memory cache check → L2 SQLite query (`cache_history`) → API call if needed. After data is retrieved, date range and course filters are applied **in-memory** on the same IO thread before `withContext` completes. Control then automatically returns to `Dispatchers.Main`, where `_uiState.value = Success(data)` is assigned safely. The full L1 → L2 → API cascade runs sequentially inside a single coroutine — each layer is only queried if the previous one misses or is expired. |
+| **Why this over alternatives** | `Thread`/`AsyncTask` (deprecated) require manual `runOnUiThread` marshaling. `RxJava` adds heavy dependency overhead. `Handler`/`Looper` is verbose boilerplate. Kotlin Coroutines with `Dispatchers.IO` is the idiomatic Android solution: structured concurrency, automatic ViewModel-scoped cancellation, and sequential readable code with no callback nesting. Unlike Flutter's `Future`, `withContext` switches the actual execution context — the coroutine is truly moved to the IO thread pool, not just queued on an event loop. Applying filters inside `withContext` avoids a redundant dispatcher hop that would occur if filtering were done after returning to Main. |
+| **Threading model** | Coroutine starts on **`Dispatchers.Main`** (main thread via `viewModelScope`), suspends into **`Dispatchers.IO`** (shared thread pool, up to 64 threads) for all cache reads, network I/O, and in-memory filter application, then automatically returns to **`Dispatchers.Main`** for the UI state update. No thread is ever blocked — suspension releases the thread to do other work while waiting. |
+| **Error handling** | `try/catch` wraps the entire `withContext` block. Any exception from cache reads or the API call is caught, and the ViewModel falls back to serving stale L2 SQLite data. If no cached row exists either, `_uiState.value = Error(message)` is emitted with a retry action. The coroutine is bound to `viewModelScope` and cancelled automatically if the user navigates away before the load completes. |
+| **Code location** | `features/history/presentation/HistoryViewModel.kt` → `loadHistory(studentId)` · `features/history/data/HistoryRepositoryImpl.kt` → `getStudentHistory()`, `_safeUpsert()`, `_readHistoryCache()` · `features/history/data/local/HistoryCacheDao.kt` → `getCachedHistory()`, `saveHistory()` |
 
+---
+
+### Strategy 2 — `MutableStateFlow` as a thread-safe UI state bridge
+
+**Owner:** Nikol Katherin Rodriguez Ortiz 
+
+| Field | Content |
+|-------|---------|
+| **How it works** | The ViewModel declares `private val _uiState = MutableStateFlow<HistoryUiState>(Loading)` and exposes `val uiState: StateFlow<HistoryUiState> = _uiState.asStateFlow()`. After any coroutine completes work on `Dispatchers.IO` and returns to `Dispatchers.Main`, it assigns `_uiState.value = Success(sessions, stats, uniqueCourses)` or `_uiState.value = Error(message)`. The Compose UI collects with `val state by viewModel.uiState.collectAsState()`, which triggers recomposition only on the parts of the tree that depend on the changed state. Filter changes do not emit a new `Success` — they reuse the already-cached list and trigger recomposition through a separate `filterState: StateFlow<HistoryFilter>`. |
+| **Why this over alternatives** | `LiveData` requires lifecycle-aware observers and does not integrate as cleanly with Compose `collectAsState()`. `mutableStateOf` is UI-layer only and cannot be safely written from a background thread without an explicit dispatcher hop. `StateFlow` is coroutine-native, thread-safe by design, and the correct choice for ViewModel → Compose UI communication in a coroutine-first architecture. It also supports multiple collectors and replays the last value to new subscribers — essential for screen rotation without re-fetching. |
+| **Threading model** | `_uiState.value` is always assigned on **`Dispatchers.Main`** after `withContext(Dispatchers.IO)` returns. `StateFlow` is internally thread-safe, but assigning on the main thread ensures Compose recomposition is triggered without needing `Dispatchers.Main.immediate` workarounds. Collectors on the UI side always receive emissions on the main thread via `collectAsState()`. |
+| **Error handling** | `HistoryUiState` is a sealed class with `Loading`, `Success(sessions, stats, uniqueCourses, isFromCache)`, and `Error(message, retryAction)` subclasses. The ViewModel always emits `Loading` first, then transitions to `Success` or `Error`. `isFromCache = true` triggers the orange "Showing saved data" badge in the UI. This provides a clear state machine that the composable switches on exhaustively, preventing any partially-rendered state. |
+| **Code location** | `features/history/presentation/HistoryViewModel.kt` → `_uiState`, `uiState`, `filterState` · `features/history/presentation/HistoryScreen.kt` → `val state by viewModel.uiState.collectAsState()` |
+
+---
+## 3.2.4 Caching Strategies
+
+**Owner:** Nikol Katherin Rodriguez Ortiz 
+
+### Cache 1 — LRU In-Memory Cache (InMemoryCache.kt)
+
+| Field | Content |
+|-------|---------|
+| **Data structure** | `InMemoryCache` wrapping a `LinkedHashMap<String, CacheEntry>` with `accessOrder = true`. Each `CacheEntry` stores the raw value and an insertion timestamp in milliseconds. |
+| **Eviction policy** | Least Recently Used — `LinkedHashMap` with `accessOrder = true` automatically moves any accessed entry to the map's tail (MRU position) on every `get()` or `put()`. When `size > maxSize`, `removeEldestEntry()` fires and removes the head entry (LRU position) in O(1). |
+| **Complexity** | `get`: O(1) · `put`: O(1) · `evict`: O(1) — access-ordered `LinkedHashMap` maintains LRU discipline natively with no extra bookkeeping. |
+| **TTL** | No automatic per-entry expiry for session lists — staleness is resolved by the stale-while-revalidate background refresh. For user profiles resolved inside `mapCompletedSessions`, the insertion timestamp is compared against `userPrefs.cacheExpiryMs` before use; an expired entry falls through to SQLite, and a stale-but-existing profile is kept as offline fallback if the network call fails. |
+| **Parameters** | `maxSize = 20` — fits simultaneous session and user-profile entries across navigated tutors without unbounded heap growth. |
+| **Where used** | `HistoryCacheLoader` — keyed by `history_tutor_{tutorId}` / `history_student_{...}` for raw session lists, and `history_user_{userId}` for resolved user profiles. L1 is checked first on every screen entry; an L1 hit returns data with zero disk I/O. On an L2 (SQLite) hit, the entry is immediately promoted into L1 so subsequent accesses stay in RAM. |
+| **Thread-safety** | Every public method is `@Synchronized`. `LinkedHashMap` is not thread-safe by default; the annotation serializes concurrent access from `Dispatchers.IO` and `Dispatchers.Main` coroutines without data races. |
+| **Why LRU over alternatives** | FIFO would evict recently navigated tutors. LFU adds per-entry frequency counters with no benefit at n ≤ 20. LRU evicts the tutor whose sessions were accessed least recently — the most likely to be irrelevant — with zero extra bookkeeping. A plain `HashMap` cannot express access order and would require a separate eviction pass. |
+
+---
+
+### Cache 2 — SQLite Persistent Store (CacheDatabase.kt)
+
+| Field | Content |
+|-------|---------|
+| **Data structure** | SQLite table `cache_home` with schema `(id TEXT PRIMARY KEY, json_data TEXT NOT NULL, timestamp INTEGER NOT NULL)`. Session lists and user profiles are serialized to JSON via Gson before storage and deserialized on read. |
+| **Write policy** | `INSERT OR REPLACE` (upsert via `CONFLICT_REPLACE`) — each successful API response atomically overwrites the previous row for the same key. Only the latest snapshot is kept; no versioning or append logic. |
+| **Read policy** | `SELECT` by primary key `id`; returns a `Pair<String?, Long>` of `(jsonData, timestamp)`. A null `json` signals a cache miss and triggers a network call. |
+| **TTL** | Implicit via the `timestamp` column. Session lists have no hard expiry — the stale-while-revalidate pattern shows the existing row immediately and silently replaces it once the background fetch completes. User profiles check `(now − timestamp) < userPrefs.cacheExpiryMs`; a stale profile is kept as a graceful fallback when the network is unavailable. |
+| **Concurrency** | All `saveCache` / `getCache` calls are suspend functions dispatched on `Dispatchers.IO`. SQLite operations never block the Main Thread; `withContext(Dispatchers.IO)` enforces this at the call site. |
+| **Where used** | `HistoryCacheLoader.fetchAndCacheTutorHistory` / `fetchAndCacheStudentHistory` — write session JSON after each successful API call. `readCachedTutorHistory` / `readCachedStudentHistory` — read on L1 miss. `resolveUserProfile` — reads and writes per-user profile JSON with expiry validation. `HistoryViewModel` also writes `history_last_access_{tutorId}` fire-and-forget as an audit timestamp on every screen visit. |
+| **Why SQLite over SharedPreferences** | `SharedPreferences` serializes all keys into a single XML file read entirely into memory. The history cache can hold arbitrarily large JSON arrays; SQLite provides row-level access, primary-key O(log n) lookup, and no full-file deserialization cost. |
+| **Why two tiers** | L1 (`InMemoryCache`) absorbs repeated accesses within the same session with O(1) latency and no disk I/O; L2 (SQLite) survives navigation events, configuration changes, and app restarts, guaranteeing a readable offline state. The combination produces the stale-while-revalidate UX: instant response from local data + silent background update from the network. |
 ---
 
 
