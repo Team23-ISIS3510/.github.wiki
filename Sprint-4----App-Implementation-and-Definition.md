@@ -1300,62 +1300,6 @@ features/home/
     └── courses_screen.dart                 ← consumes both, renders Favorites strip
 ```
 
-#### Code Reference
-
-The full BQ6 computation lives in a single pure Dart file with no Flutter dependencies, which is what allows it to run identically on device, in tests, and in any future analytics export:
-
-```dart
-// features/home/domain/services/course_session_recency.dart
-static Map<String, int> daysSinceLastSessionByCourse(
-  Iterable<SessionEntity> sessions, {
-  DateTime? reference,
-}) {
-  final now = _dateOnly(reference ?? DateTime.now());
-  final latestByCourse = <String, DateTime>{};
-
-  for (final session in sessions) {
-    final courseId = session.courseId;
-    final start = session.startDateTime;
-    if (courseId == null ||
-        courseId.isEmpty ||
-        start == null ||
-        !_countsAsPastSession(session, reference: reference)) {
-      continue;
-    }
-    final sessionDay = _dateOnly(start);
-    if (sessionDay.isAfter(now)) continue;
-
-    final current = latestByCourse[courseId];
-    if (current == null || sessionDay.isAfter(current)) {
-      latestByCourse[courseId] = sessionDay;
-    }
-  }
-
-  return {
-    for (final entry in latestByCourse.entries)
-      entry.key: now.difference(entry.value).inDays,
-  };
-}
-```
-
-And the call site in the Courses screen:
-
-```dart
-// features/home/presentation/screens/courses_screen.dart
-final results = await Future.wait([
-  _repo.getCourses(),
-  _sessionRepo.getStudentSessions(studentId),
-]);
-final courses = results[0] as List<CourseEntity>;
-final sessions = results[1] as List<SessionEntity>;
-
-setState(() {
-  _allCourses = courses;
-  _daysSinceLastSession =
-      CourseSessionRecency.daysSinceLastSessionByCourse(sessions);
-  // …
-});
-```
 
 #### Eventual-connectivity Behavior
 
@@ -1373,6 +1317,8 @@ Because BQ6 is computed from a cached source list, the answer is available in ev
 - Recency surfaces directly on each favorite chip ("Last session 3 days ago"), so the answer to BQ6 is visible at a glance — no extra screen or modal needed.
 - Ordering favorites by recency turns the strip itself into a visual answer: leftmost = most active course, rightmost = stale or never-booked.
 - The 7-day nudge threshold matches typical academic weekly cadence, encouraging consistent practice without spamming users who just had a session.
+
+<img width="717" height="1600" alt="image" src="https://github.com/user-attachments/assets/97849219-e51e-42a3-9d53-720ad4a0d8e5" />
 
 #### Business Value
 - **Personalized re-engagement**: students see at a glance which favorite course they've neglected, lowering the discovery cost of "what should I book next?".
