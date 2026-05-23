@@ -154,7 +154,13 @@ When loading Home, the framework immediately builds all `CourseCard` and `Sessio
 | Other | "Raster Jank Detected" warning on Impeller engine during fast scroll; visible spikes around frames 1996–1999 while the rest of the timeline stays near 0 ms |
 
 ##### Evidence
-- Screenshot: `microptimization_1_pics/Screenshot 2026-05-22 204308.png` (Android Studio Memory Profiler), `Screenshot 2026-05-22 204516.png` (Flutter DevTools Memory — Matrix4 / Vector4 allocations), `Screenshot 2026-05-22 204610.png` (CPU Profiler flame chart — rendering pipeline), `Screenshot 2026-05-22 204811.png` (Flutter Frames — Raster Jank on frame 1998)
+- Screenshots: 
+<img width="1825" height="814" alt="Screenshot 2026-05-22 204308" src="https://github.com/user-attachments/assets/c611969d-8423-4346-8199-5fb37416440e" />
+<img width="1912" height="961" alt="Screenshot 2026-05-22 204610" src="https://github.com/user-attachments/assets/67e7e77a-008f-4a3c-81ba-6db292ec615b" />
+<img width="1898" height="733" alt="Screenshot 2026-05-22 204811" src="https://github.com/user-attachments/assets/81403dcd-73c5-4332-bb9c-2d8a4ed04b23" />
+
+<img width="1902" height="974" alt="Screenshot 2026-05-22 204516" src="https://github.com/user-attachments/assets/5581fd96-5dd5-49de-aa5a-66b05cb3f140" />
+
 - Profiling Tool Used: Flutter DevTools (Performance, Memory, CPU Profiler) and Android Studio Profiler (Java/Kotlin Allocations) on a scroll test over the Home screen
 
 ---
