@@ -167,23 +167,23 @@ When loading Home, the framework immediately builds all `CourseCard` and `Sessio
 
 #### Code Snippet Before
 
-<img width="1296" height="886" alt="Screenshot 2026-05-22 211717" src="https://github.com/user-attachments/assets/2ed1dc88-8617-4d20-8a87-658e8fd85e51" />
-<img width="1250" height="858" alt="Screenshot 2026-05-22 211656" src="https://github.com/user-attachments/assets/ce614f15-b799-4b3b-bf9d-a04669e85962" />
-<img width="1324" height="566" alt="Screenshot 2026-05-22 211609" src="https://github.com/user-attachments/assets/cc3fa6e0-61b7-4399-971c-18a66867a246" />
-<img width="1563" height="612" alt="Screenshot 2026-05-22 211513" src="https://github.com/user-attachments/assets/d4641999-997b-476e-a16b-1cf35af2f261" />
-<img width="1877" height="659" alt="Screenshot 2026-05-22 211413" src="https://github.com/user-attachments/assets/f941729a-66cb-4f27-b238-74653bd197ca" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 211717" src="https://github.com/user-attachments/assets/2ed1dc88-8617-4d20-8a87-658e8fd85e51" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 211656" src="https://github.com/user-attachments/assets/ce614f15-b799-4b3b-bf9d-a04669e85962" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 211609" src="https://github.com/user-attachments/assets/cc3fa6e0-61b7-4399-971c-18a66867a246" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 211513" src="https://github.com/user-attachments/assets/d4641999-997b-476e-a16b-1cf35af2f261" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 211413" src="https://github.com/user-attachments/assets/f941729a-66cb-4f27-b238-74653bd197ca" />
 
 ---
 
 #### Code Snippet After
 
 
-<img width="1182" height="624" alt="Screenshot 2026-05-22 212234" src="https://github.com/user-attachments/assets/97ee46ab-70f3-4339-91f3-c79bfbb0a719" />
-<img width="1166" height="631" alt="Screenshot 2026-05-22 212153" src="https://github.com/user-attachments/assets/15bd8dcc-596c-473c-b236-5efbdb87e212" />
-<img width="1146" height="602" alt="Screenshot 2026-05-22 212111" src="https://github.com/user-attachments/assets/28ea1ce3-b595-47e2-86b0-c51d67105c39" />
-<img width="1194" height="640" alt="Screenshot 2026-05-22 212044" src="https://github.com/user-attachments/assets/fd72eb1b-4ccf-4c72-a155-1f7f7c1a70c3" />
-<img width="1180" height="608" alt="Screenshot 2026-05-22 212006" src="https://github.com/user-attachments/assets/5e9381cb-070f-42c1-af48-ffa8b47333c4" />
-<img width="902" height="588" alt="Screenshot 2026-05-22 211945" src="https://github.com/user-attachments/assets/3e4d6282-cbe6-4317-af2a-840d083922fe" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 212234" src="https://github.com/user-attachments/assets/97ee46ab-70f3-4339-91f3-c79bfbb0a719" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 212153" src="https://github.com/user-attachments/assets/15bd8dcc-596c-473c-b236-5efbdb87e212" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 212111" src="https://github.com/user-attachments/assets/28ea1ce3-b595-47e2-86b0-c51d67105c39" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 212044" src="https://github.com/user-attachments/assets/fd72eb1b-4ccf-4c72-a155-1f7f7c1a70c3" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 212006" src="https://github.com/user-attachments/assets/5e9381cb-070f-42c1-af48-ffa8b47333c4" />
+<img width="100%" height="100%" alt="Screenshot 2026-05-22 211945" src="https://github.com/user-attachments/assets/3e4d6282-cbe6-4317-af2a-840d083922fe" />
 
 
 ---
