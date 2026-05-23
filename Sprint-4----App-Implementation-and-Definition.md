@@ -971,18 +971,18 @@ The interface was designed with real mobile devices in mind, prioritizing readab
 
 ## 5.1 BQ Summary
 
-| ID | Business Question | Type | Owner |
-|:---|:---|:---|:---|
-| **BQ1** | How stable and performant is the application during peak academic periods (crash rate, API latency, and failed booking/payment events)? | Type 1 — Technical telemetry to ensure system reliability during high-demand weeks. | Daniel Camilo Quimbay Velásquez |
-| **BQ3** | For a given student, which tutors with rating >4.5 and availability within the next 4 hours should be recommended? | Type 2 — Real-time query of availability and ratings shown directly to students | Maria Lucia Benavides Domínguez |
-| **BQ4** | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? | Type 2 — Combines real-time search logs with availability data to balance supply and demand | Nikol Katherin Rodriguez Ortiz |
-| **BQ5** | What percentage of booking attempts for the earliest available slot succeed instantly without manual confirmation? | Type 2 — Measures the success rate of the "Earliest Available" flow | Paola Catherine Jimenez Jaque |
-| **BQ8** | Which student-side features correlate most strongly with higher booking frequency and repeat session rates over time? | Type 3 | Maria Lucia Benavides Domínguez |
-| **BQ9** | How often do tutors use profile optimization tools, and which elements are most frequently updated? | Type 3 | Paola Catherine Jimenez Jaque |
-| **BQ10** | What percentage of booked sessions originate from the "Combined availability" view versus the standard search results with specific availability? | Type 3 | Paola Catherine Jimenez Jaque |
-| **BQ14** | What is the cancellation rate of confirmed tutoring sessions within 12 hours of start time under the current deposit-based confirmation policy during exam weeks? | Type 5 | Daniel Camilo Quimbay Velásquez |
-| **BQ15** | Does the average homepage load time exceed the performance threshold of 2 seconds, and in what percentage of sessions is this target not met? | Type 1 | Nikol Katherin Rodriguez Ortiz |
-| **BQ16** | What is the weekly percentage of tutors who use the history view feature? | Type 3 | Nikol Katherin Rodriguez Ortiz |
+| ID | Business Question | Type | Owner | Sprint |
+|:---|:---|:---|:---|:---|
+| **BQ1** | How stable and performant is the application during peak academic periods (crash rate, API latency, and failed booking/payment events)? | Type 1  | Daniel Camilo Quimbay Velásquez | 4 |
+| **BQ3** | For a given student, which tutors with rating >4.5 and availability within the next 4 hours should be recommended? | Type 2 | Maria Lucia Benavides Domínguez | 4 |
+| **BQ4** | What is the student search volume per hour for a tutor's specific subjects compared to their current availability? | Type 2 | Nikol Katherin Rodriguez Ortiz | 2 |
+| **BQ5** | What percentage of booking attempts for the earliest available slot succeed instantly without manual confirmation? | Type 2 | Paola Catherine Jimenez Jaque | 4 |
+| **BQ8** | Which student-side features correlate most strongly with higher booking frequency and repeat session rates over time? | Type 3 | Maria Lucia Benavides Domínguez | 4 |
+| **BQ9** | How often do tutors use profile optimization tools, and which elements are most frequently updated? | Type 3 | Paola Catherine Jimenez Jaque | 4 |
+| **BQ10** | What percentage of booked sessions originate from the "Combined availability" view versus the standard search results with specific availability? | Type 3 | Paola Catherine Jimenez Jaque | 4 |
+| **BQ14** | What is the cancellation rate of confirmed tutoring sessions within 12 hours of start time under the current deposit-based confirmation policy during exam weeks? | Type 5 | Daniel Camilo Quimbay Velásquez | 4 |
+| **BQ15** | Does the average homepage load time exceed the performance threshold of 2 seconds, and in what percentage of sessions is this target not met? | Type 1 | Nikol Katherin Rodriguez Ortiz | 3 |
+| **BQ16** | What is the weekly percentage of tutors who use the history view feature? | Type 3 | Nikol Katherin Rodriguez Ortiz | 4 |
 
 
 ---
@@ -1082,149 +1082,70 @@ The pipeline follows a **Bronze → Silver → Gold architecture**:
 
 <img width="35%" alt="image" src="https://github.com/user-attachments/assets/93d03cc4-62f5-43ae-9069-af52a48d4083" />
 
-# Kotlin Version
 
-## 5.3 BQ Summary
+### 5.2 BQ16 - Use of history by tutor
 
-| BQ ID | Business Question | Team Member | Type        |
-| ----- | ----------------- | ----------- | ----------- |
-|       |                   |             |             |
-|       |                   |             |             |
+**Owner:** Nikol Katherin Rodriguez Ortiz
+
+> **Question:** What is the weekly percentage of tutors who use the history view feature?
+---
+### 5.3 Type of BQ
+This is a **Type 3 Business Question (Features Analysis)** because it:
+- Measures the adoption rate of an existing feature (the history view)
+- Uses internal telemetry data collected from tutor interactions
+- Helps the business decide whether to keep, improve, or remove the history view feature based on real usage
+- Provides evidence about user acceptance to support UX/UI decisions
+---
+### 5.4 How the Question Is Answered
+For each tutor interaction with the history view within a defined weekly window, an analytics event is built containing:
+- The tutor identifier (`tutorId`)
+- The type of event triggered (`eventType = "history_view_opened"`)
+- The exact moment the event occurred (`timestamp`)
+- Optional contextual data (`metadata`)
+
+Then, across all events of the selected week, the following are computed:
+- **Unique tutors using the feature** — distinct count of `tutorId` values across all events
+- **Total active tutors** — total number of registered tutors retrieved from the users collection
+- **Weekly usage percentage** — percentage of active tutors who opened the history view at least once
+
+The BQ is answered with one main outcome:
+1. What percentage of tutors used the history view this week? → **X%**
+
+Complementary outputs include the daily event distribution and the top tutors by event count.
 
 ---
-
-## 5.4 Business Question Template
-
-# BQ [ID]
-
-## Question
-
-[WRITE HERE]
-
+### 5.5 Processing Steps (High-Level Summary)
+1. Read raw events from the `history_analytics` Firestore collection, filtering by `eventType = 'history_view_opened'` and the selected weekly window (`weekStart` to `weekEnd`)
+2. Join with the `users` collection to retrieve all registered tutors (`isTutor = true`) and enrich event data with tutor names
+3. Filter valid events — exclude:
+   - Events with missing or null `tutorId`
+   - Events outside the selected weekly range
+4. Per event, evaluate:
+   - Whether the tutor is already counted in the unique tutors set
+5. Aggregate:
+   - `totalEvents` — total valid history view events in the week
+   - `uniqueTutorsUsing` — distinct tutors who triggered at least one event
+   - `totalActiveTutors` — total tutors retrieved from the users collection
+6. Calculate final metrics:
+   - `weeklyPercentage = (uniqueTutorsUsing / totalActiveTutors) × 100`
+   - `eventsByDay` — grouped event count per day of the week
+   - `topTutors` — ranked list of tutors by event count, including tutor name
+7. Return BQ16 answer via `GET /analytics/history/bq16` or `GET /analytics/history/bq16/week?start=...&end=...`
 ---
-
-## Business Importance
-
-[WRITE HERE]
-
+#### Metrics Derived from This Processing
+| Metric | Description |
+|---|---|
+| **Active Tutors (Cohort)** | Total number of registered tutors retrieved from the users collection |
+| **Unique Tutors Using Feature** | Distinct tutors who opened the history view at least once in the week |
+| **Weekly Usage Percentage (%)** | Percentage of active tutors who used the history view during the selected week |
+| **Total Events** | Raw count of all history view events recorded in the week |
+| **Events by Day** | Distribution of events across each day of the selected week |
+| **Top Tutors** | Ranked list of the most active tutors by event count, including their names |
+| **BQ16 Answer** | Numeric: the weekly percentage of tutors using the history view |
+| **Temporal Trend** | Whether the weekly usage percentage grows, remains stable, or decreases across multiple weeks |
 ---
+### 5.6  Pipeline Diagram
 
-## Data Pipeline
-
-
-
----
-
-## Query / Logic
-
-
-
----
-
-## Visualization
-
-| Visualization Type | Purpose |
-| ------------------ | ------- |
-|                    |         |
-
----
-
-
-# 6. Technical Strategies
-
-# Flutter Version
-
-## 6.1 Eventual Connectivity Strategy
-
-| Feature | Strategy | Implementation |
-| ------- | -------- | -------------- |
-|         |          |                |
-|         |          |                |
-
----
-
-## 6.2 Local Storage Strategy
-
-| Feature | Storage Type | Technology Used |
-| ------- | ------------ | --------------- |
-|         |              |                 |
-|         |              |                 |
-
----
-
-## 6.3 Multi-threading Strategy
-
-| Feature | Strategy | Technology |
-| ------- | -------- | ---------- |
-|         |          |            |
-|         |          |            |
-
----
-
-## 6.4 Caching Strategy
-
-| Feature | Cache Type | Expiration Policy |
-| ------- | ---------- | ----------------- |
-|         |            |                   |
-|         |            |                   |
-
----
-
-# Kotlin Version
-
-## 6.5 Eventual Connectivity Strategy
-
-| Feature | Strategy | Implementation |
-| ------- | -------- | -------------- |
-|         |          |                |
-|         |          |                |
-
----
-
-## 6.6 Local Storage Strategy
-
-| Feature | Storage Type | Technology Used |
-| ------- | ------------ | --------------- |
-|         |              |                 |
-|         |              |                 |
-
----
-
-## 6.7 Multi-threading Strategy
-
-| Feature | Strategy | Technology |
-| ------- | -------- | ---------- |
-|         |          |            |
-|         |          |            |
-
----
-
-## 6.8 Caching Strategy
-
-| Feature | Cache Type | Expiration Policy |
-| ------- | ---------- | ----------------- |
-|         |            |                   |
-|         |            |                   |
-
----
-
-# 7. Sprint Functionalities Summary
-
-## 7.1 Features by Sprint
-
-| Functionality | Sprint 2 | Sprint 3 | Sprint 4 |
-| ------------- | -------- | -------- | -------- |
-|               |          |          |          |
-|               |          |          |          |
-
----
-
-## 7.2 BQs by Sprint
-
-| Business Question | Sprint 2 | Sprint 3 | Sprint 4 |
-| ----------------- | -------- | -------- | -------- |
-|                   |          |          |          |
-|                   |          |          |          |
 
 ---
 
