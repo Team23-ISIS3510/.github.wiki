@@ -1076,18 +1076,65 @@ Future<void> _search(Map<String, dynamic> params) async {
 
 | Feature ID | Feature Name | Team Member | Sprint | Category |
 |:---|:---|:---|:---|:---|
-| F001 | Secure Multi-Provider Auth (Firebase Email/Password + Google Login) | Daniel Camilo Quimbay Velazquez | 1 | Authentication |
-| F002 | Profile Management (Triple-Layer Cache: LRU, Disk, Network) | Daniel Camilo Quimbay Velazquez | 1 | User Profile |
+| F001 | Secure Multi-Provider Auth (Firebase Email/Password) | Daniel Camilo Quimbay Velazquez | 2 | Authentication |
+| F002 | Profile Management (Triple-Layer Cache: LRU, Disk, Network) | Daniel Camilo Quimbay Velazquez | 3 | User Profile |
 | F003 | Course Catalog & Application (Offline support with SQLite) | Daniel Camilo Quimbay Velazquez | 3 | Courses |
-| F004 | Availability Management (CRUD for time slots) | Daniel Camilo Quimbay Velazquez | 3 | Availability |
-| F005 | Shake-to-Report Bug (Accelerometer + email intent) | Daniel Camilo Quimbay Velazquez | 4 | Sensor Feature |
+| F004 | Availability Management (CRUD for time slots) | Nikol Katherin Rodriguez Ortiz | 3 | Availability |
+| F005 | Shake-to-Report Bug (Accelerometer + email intent) | Daniel Camilo Quimbay Velazquez | 2 | Sensor Feature |
 | F006 | Session Overview (Incoming and upcoming sessions) | Nikol Katherin Rodriguez Ortiz | 2 | Home Page |
 | F007 | Occupancy Analysis (Workload vs. available slots analysis) | Nikol Katherin Rodriguez Ortiz | 2 | Home Page |
-| F008 | Tutor Recommendations (Collaborative filtering based on booking history) | Daniel Camilo Quimbay Velazquez | 3 | Home Page |
-| F009 | Stability Dashboard (Telemetry: crash-free sessions, API latency) | Daniel Camilo Quimbay Velazquez | 4 | Analytics |
-| F010 | Session History (Last 2 and next 2 tutoring sessions) | Daniel Camilo Quimbay Velazquez | 4 | External Service |
+| F008 | Tutor Recommendations (Collaborative filtering based on booking history) | Nikol Katherin Rodriguez Ortiz | 2 | Home Page |
+| F009 | Stability Dashboard (Telemetry: crash-free sessions, API latency) | Daniel Camilo Quimbay Velazquez | 2 | Analytics |
 | F011 | Google Authentication (Sign-up and login with Google) | Nikol Katherin Rodriguez Ortiz | 2 | Authentication |
 | F012 | Past Tutoring History (Complete history of past tutoring sessions) | Nikol Katherin Rodriguez Ortiz | 4 | Tutor History |
+| F013 | Course Details and Notes (Course notes, recent sessions and toggle favorite) | Daniel Camilo Quimbay Velazquez | 4 | Courses |
+
+---
+
+### 3.2.1 New feature: Course Details and Notes
+
+**Owner:** Daniel Camilo Quimbay Velazquez>
+
+| Field | Content |
+| :--- | :--- |
+| **Event description** | User navigates to the Course Details screen to access course context, study notes, and recent sessions. The view functions reliably under offline conditions. |
+| **System response** | L2 SQLite cache is queried first via `Dispatchers.IO` to ensure immediate UI rendering. If the network is available, fresh course context and recent sessions are fetched, updating both the L2 cache and UI state on `Dispatchers.Main`. |
+| **Possible anti-patterns** | Re-fetching static course notes repeatedly; executing database reads on the main thread; failing to sync offline notes edits when connectivity is restored. |
+| **Caching strategy** | Single-level persistent cache (SQLite) inherited from the Sprint 3 course flow. Read policy: SQLite → API → SQLite update. |
+| **Storage type** | SQLite. Selected for robust offline persistence across application restarts. |
+| **Stored data type** | Relational or serialized JSON payload containing course metadata, text-based notes, and session identifiers. |
+
+#### Local Storage Strategies
+
+
+| Technology | Feature / data stored | Why chosen | Access pattern | Persistence / invalidation |
+| :--- | :--- | :--- | :--- | :--- |
+| **SQLite** | Course Details & Notes | Ensures offline availability and reuses the Sprint 3 architecture. Avoids repeated network calls for static context. | Read on screen load, upsert on network sync. | Persists across restarts. Invalidated on explicit user sync or predefined TTL. |
+
+#### Multithreading Strategies
+
+
+**Strategy 1 — `viewModelScope.launch` with `withContext(Dispatchers.IO)`**
+
+| Field | Content |
+| :--- | :--- |
+| **How it works** | A coroutine launched on the main thread suspends to `Dispatchers.IO` for SQLite querying and API fetching. The UI state is updated upon return to `Dispatchers.Main`. |
+| **Why this over alternatives** | Provides structured concurrency without blocking the main thread. Avoids callback hell and integrates seamlessly with Kotlin's architecture. |
+| **Threading model** | Main thread (initiation) → IO thread pool (Database/Network operations) → Main thread (UI update). |
+| **Error handling** | `try/catch` wraps the I/O block. Falls back to offline SQLite data if the API call fails. Emits an Error state if the local cache is empty. |
+
+#### Caching Strategies
+
+**Cache 1 — SQLite Persistent Store (Course Details)**
+
+| Field | Content |
+| :--- | :--- |
+| **Data structure** | SQLite tables holding course details and notes payloads. |
+| **Write policy** | Upsert on successful API retrieval. |
+| **Read policy** | Queried via primary key (e.g., `course_id`). |
+| **TTL** | Controlled by Sprint 3 synchronization logic. |
+| **Concurrency** | Suspended execution on `Dispatchers.IO` ensures thread safety and prevents Main Thread blocking. |
+| **Where used** | Course details initialization and offline viewing states. |
 
 ---
 
