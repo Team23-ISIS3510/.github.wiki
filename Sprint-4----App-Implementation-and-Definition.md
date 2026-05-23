@@ -1555,7 +1555,7 @@ BQ6 deliberately avoids a backend pipeline because the question is **per-student
 
 ---
 
-### 5.2 BQ9 – Tutor Profile Optimization Usage
+### 5.3 BQ9 – Tutor Profile Optimization Usage
 **Question:** How often do tutors use profile optimization tools, and which elements are most frequently updated?
 > Implemented by Paola Catherine Jimenez Jaque
 
@@ -1651,7 +1651,7 @@ The pipeline follows a **Bronze → Silver → Gold architecture**:
 <img width="35%" alt="image" src="https://github.com/user-attachments/assets/93d03cc4-62f5-43ae-9069-af52a48d4083" />
 
 
-### 5.3 BQ11 -- Peak Tutoring Session Hours for Local Commerce
+### 5.4 BQ11 - Peak Tutoring Session Hours for Local Commerce
 
 **Question:** During which specific hours of the week do we observe the highest volume of active tutoring sessions, and how can this aggregated schedule be packaged for local commerce (e.g., Rappi, cafes) to run targeted promotions during peak student activity?
 > Implemented by Daniel Camilo Quimbay Velasquez
@@ -1806,7 +1806,7 @@ tutoring_sessions         in-memory aggregation          GET /analytics/peak-ses
 
 > **Question:** What is the weekly percentage of tutors who use the history view feature?
 ---
-### 5.3 Type of BQ
+#### Type of BQ
 This is a **Type 3 Business Question (Features Analysis)** because it:
 - Measures the adoption rate of an existing feature (the history view)
 - Uses internal telemetry data collected from tutor interactions
