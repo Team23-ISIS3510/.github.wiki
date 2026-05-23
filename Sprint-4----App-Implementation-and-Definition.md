@@ -85,11 +85,11 @@ This creates a **network effect**: the more students use Calico, the more valuab
 
 ---
 
-# 2. Micro-Optimization Strategies
+## 2. Micro-Optimization Strategies
 
-# 2.1 Flutter 
+### 2.1 Flutter 
 
-## 2.1.1 Optimization Overview
+#### 2.1.1 Optimization Overview
 
 | Optimization ID | Feature | Objective | Status | Owner
 |---|---|---|---|---|
@@ -98,7 +98,7 @@ This creates a **network effect**: the more students use Calico, the more valuab
 
 ---
 
-## 2.1.2 Optimization Details
+#### 2.1.2 Optimization Details
 
 ## Micro-optimization Strategies
 
@@ -421,9 +421,9 @@ RepaintBoundary(
 `RepaintBoundary` promotes its child to a separate compositing layer in Skia/Impeller. When the banner animates, only that layer is repainted and re-composited — the course list and session cards below it are untouched. This is especially impactful for animations that run continuously or frequently, since every saved repaint directly reduces GPU work.
 
 ---
-## 2.2 Kotlin Version
+### 2.2 Kotlin Version
 
-### 2.2.1 Optimization Overview
+#### 2.2.1 Optimization Overview
 
 | Optimization ID | Feature | Objective | Status |
 |:---|:---|:---|:---|
@@ -431,9 +431,9 @@ RepaintBoundary(
 
 ---
 
-### 2.2.2 Optimization Details
+#### 2.2.2 Optimization Details
 
-#### Optimization OPT-001
+##### Optimization OPT-001
 
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
@@ -686,11 +686,11 @@ With `LazyColumn`, only visible items are composed, reducing initial work by ~70
 The only trade-off is slightly more code (`item` and `items`), but the performance gain is well worth it.
 ---
 
-# 3. New Features
+## 3. New Features
 
-# 3.1 Flutter Version
+### 3.1 Flutter Version
 
-## 3.1.1 Features Summary
+### 3.1.1 Features Summary
 
 | Feature ID | Feature Name | Team Member | Sprint | Category | Owner
 | ---------- | ------------ | ----------- | ------ | -------- |--------|
@@ -703,7 +703,7 @@ The only trade-off is slightly more code (`item` and `items`), but the performan
 
 ---
 
-### 3.1.2 Multi-threading
+#### 3.1.2 Multi-threading
 
 ---
 
@@ -867,9 +867,9 @@ Future<void> _search(Map<String, dynamic> params) async {
 
 ---
 
-# 3.2 Kotlin Version
+### 3.2 Kotlin Version
 
-## 3.2.1 Features Summary
+#### #3.2.1 Features Summary
 
 | Feature ID | Feature Name | Team Member | Sprint | Category |
 |:---|:---|:---|:---|:---|
@@ -888,7 +888,7 @@ Future<void> _search(Map<String, dynamic> params) async {
 
 ---
 
-## 3.2.2 New feature tutoring History View with Offline Cache
+#### 3.2.2 New feature tutoring History View with Offline Cache
 
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
@@ -901,12 +901,18 @@ Future<void> _search(Map<String, dynamic> params) async {
 | **Storage type** | SQLite for the L2 persistent cache — lightweight, supports TTL-based validation, and survives app restarts. SQLite was preferred over Room here due to its simplicity for a single cached JSON payload per user session. |
 | **Stored data type** | json_data TEXT (full enriched API response serialized as a JSON string — includes sessions[], stats { totalSessions, totalSpent, uniqueCourses, paidSessions, pendingSessions }, and uniqueCourses[]) + timestamp INTEGER stored in the cache_history table. Deserialized to HistoryResponse data class in the repository layer inside Dispatchers.IO. |
  
+#### Feature History
 
+<img width="45%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/sprint%204/history%20feature.jpeg" />
+
+#### Feature History without network 
+
+<img width="45%" alt="image src="https://github.com/Team23-ISIS3510/.github/blob/main/sprint%204/hsitory%20eventual%20conectivity.jpeg" />
 ---
 
-## 3.2.3 Local Storage Strategies
+#####  Local Storage Strategies
 
-### Local Storage Strategy
+###### Local Storage Strategy
 
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
@@ -918,7 +924,7 @@ The History View uses three complementary local-storage strategies. Each was cho
 | SQLite (sqflite) | Offline fallback cache for History View: complete enriched API payload (sessions with tutor name + profile picture, stats, uniqueCourses) | Structured single-row cache keyed by student_id with TTL validation. Survives app restarts and guarantees the session list is always available offline. | upsert() on every successful API response; queryOne(student_id) on L1 miss or cold start. Table: cache_history. | Persists until replaced by a fresh API response (TTL 5 min) or cleared on logout via clearAll(). Invalidated on session creation or cancellation. |
 | SharedPreferences | Active filter state: history_filter_course, history_filter_start_date, history_filter_end_date | Small, scalar filter values. Persists the user's last selection across restarts so the screen reopens in the same filtered state without re-prompting. | load() on screen init; save() on filter change; clear() on logout. | Persists across restarts. Cleared on logout for privacy. |
 
-### History cache strategy (clear flow)
+###### History cache strategy (clear flow)
 
 - **Remote-first:** `getStudentHistory(studentId)` requests the full list from `GET /tutoring-sessions/student/{studentId}/history` via `Dispatchers.IO`.
 - **Enrichment at backend:** the API resolves `tutorName` and `profilePicture` from the Firestore `users` collection per session before returning — the client stores the already-enriched payload, avoiding per-session lookups on the mobile side.
@@ -930,7 +936,7 @@ The History View uses three complementary local-storage strategies. Each was cho
 
 **Code location:** `lib/features/history/data/repositories/history_repository_impl.dart` → `getStudentHistory()`, `_safeUpsert()`, `_readHistoryCache()`.
 
-### Privacy decision
+###### Privacy decision
 
 Because session history contains sensitive data (tutor names, course details, prices, payment status), logout cleanup always:
 
@@ -940,12 +946,15 @@ Because session history contains sensitive data (tutor names, course details, pr
 
 This prevents previous-user session data from leaking into a new session.
 
+#### Diagram Local Storage Strategies
+
+<img width="45%" alt="https://github.com/Team23-ISIS3510/.github/blob/main/sprint%204/diagrama%20de%20la%20feature%20local%20storage.png" />
 
 ---
 
-## 3.2.4 Multithreading Strategies
+##### 3.2.4 Multithreading Strategies
 
-### Strategy 1 — `viewModelScope.launch` with `withContext(Dispatchers.IO)`
+###### Strategy 1 — `viewModelScope.launch` with `withContext(Dispatchers.IO)`
 
 **Owner:** Nikol Katherin Rodriguez Ortiz
 
@@ -957,9 +966,15 @@ This prevents previous-user session data from leaking into a new session.
 | **Error handling** | `try/catch` wraps the entire `withContext` block. Any exception from cache reads or the API call is caught, and the ViewModel falls back to serving stale L2 SQLite data. If no cached row exists either, `_uiState.value = Error(message)` is emitted with a retry action. The coroutine is bound to `viewModelScope` and cancelled automatically if the user navigates away before the load completes. |
 | **Code location** | `features/history/presentation/HistoryViewModel.kt` → `loadHistory(studentId)` · `features/history/data/HistoryRepositoryImpl.kt` → `getStudentHistory()`, `_safeUpsert()`, `_readHistoryCache()` · `features/history/data/local/HistoryCacheDao.kt` → `getCachedHistory()`, `saveHistory()` |
 
+###### Diagram
+
+<img width="45%" alt="https://github.com/Team23-ISIS3510/.github/blob/main/sprint%204/diagrama%20de%20la%20feature%20local%20storage.png" />
+
+
+
 ---
 
-### Strategy 2 — `MutableStateFlow` as a thread-safe UI state bridge
+###### Strategy 2 — `MutableStateFlow` as a thread-safe UI state bridge
 
 **Owner:** Nikol Katherin Rodriguez Ortiz 
 
@@ -972,11 +987,11 @@ This prevents previous-user session data from leaking into a new session.
 | **Code location** | `features/history/presentation/HistoryViewModel.kt` → `_uiState`, `uiState`, `filterState` · `features/history/presentation/HistoryScreen.kt` → `val state by viewModel.uiState.collectAsState()` |
 
 ---
-## 3.2.5 Caching Strategies
+##### 3.2.5 Caching Strategies
 
 **Owner:** Nikol Katherin Rodriguez Ortiz 
 
-### Cache 1 — LRU In-Memory Cache (InMemoryCache.kt)
+###### Cache 1 — LRU In-Memory Cache (InMemoryCache.kt)
 
 | Field | Content |
 |-------|---------|
@@ -991,7 +1006,7 @@ This prevents previous-user session data from leaking into a new session.
 
 ---
 
-### Cache 2 — SQLite Persistent Store (CacheDatabase.kt)
+###### Cache 2 — SQLite Persistent Store (CacheDatabase.kt)
 
 | Field | Content |
 |-------|---------|
@@ -1008,9 +1023,9 @@ This prevents previous-user session data from leaking into a new session.
 
 # 4. New Views
 
-# 4.1 Flutter Version
+## 4.1 Flutter Version
 
-## 4.1.1 Views Summary
+### 4.1.1 Views Summary
 
 | View ID | View Name | Team Member | Related Feature | Owner         |
 | ------- | --------- | ----------- | --------------- |---------------|
@@ -1114,9 +1129,9 @@ A dedicated course discovery screen accessible from the bottom navigation bar (C
 
 ---
 
-# 4.2 Kotlin Version
+## 4.2 Kotlin Version
 
-## 4.2.1 Views Summary
+### 4.2.1 Views Summary
 
 | View ID | View Name | Team Member | Related Feature |
 |:---|:---|:---|:---|
@@ -1128,7 +1143,7 @@ A dedicated course discovery screen accessible from the bottom navigation bar (C
 
 ---
 
-## 4.2.2 History Screen
+### 4.2.2 History Screen
 
 **View Description**
 
@@ -1190,9 +1205,9 @@ The interface was designed with real mobile devices in mind, prioritizing readab
 
 ---
 
-# 5. Business Questions (BQ)
+## 5. Business Questions (BQ)
 
-## 5.1 BQ Summary
+### 5.1 BQ Summary
 
 | ID | Business Question | Type | Owner | Sprint |
 |:---|:---|:---|:---|:---|
@@ -1525,7 +1540,7 @@ This is a **Type 3 Business Question (Features Analysis)** because it:
 - Helps the business decide whether to keep, improve, or remove the history view feature based on real usage
 - Provides evidence about user acceptance to support UX/UI decisions
 ---
-### 5.4 How the Question Is Answered
+#### How the Question Is Answered
 For each tutor interaction with the history view within a defined weekly window, an analytics event is built containing:
 - The tutor identifier (`tutorId`)
 - The type of event triggered (`eventType = "history_view_opened"`)
@@ -1543,7 +1558,7 @@ The BQ is answered with one main outcome:
 Complementary outputs include the daily event distribution and the top tutors by event count.
 
 ---
-### 5.5 Processing Steps (High-Level Summary)
+#### Processing Steps (High-Level Summary)
 1. Read raw events from the `history_analytics` Firestore collection, filtering by `eventType = 'history_view_opened'` and the selected weekly window (`weekStart` to `weekEnd`)
 2. Join with the `users` collection to retrieve all registered tutors (`isTutor = true`) and enrich event data with tutor names
 3. Filter valid events — exclude:
@@ -1573,7 +1588,10 @@ Complementary outputs include the daily event distribution and the top tutors by
 | **BQ16 Answer** | Numeric: the weekly percentage of tutors using the history view |
 | **Temporal Trend** | Whether the weekly usage percentage grows, remains stable, or decreases across multiple weeks |
 ---
-### 5.6  Pipeline Diagram
+#### Pipeline Diagram
+
+<img width="45%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/sprint%204/bq16.png" />
+
 
 
 ---
