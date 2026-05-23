@@ -907,7 +907,7 @@ Future<void> _search(Map<String, dynamic> params) async {
 
 #### Feature History without network 
 
-<img width="45%" alt="image src="https://github.com/Team23-ISIS3510/.github/blob/main/sprint%204/hsitory%20eventual%20conectivity.jpeg" />
+<img width="45%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/sprint%204/hsitory%20eventual%20conectivity.jpeg" />
 ---
 
 #####  Local Storage Strategies
@@ -948,7 +948,7 @@ This prevents previous-user session data from leaking into a new session.
 
 #### Diagram Local Storage Strategies
 
-<img width="45%" alt="https://github.com/Team23-ISIS3510/.github/blob/main/sprint%204/diagrama%20de%20la%20feature%20local%20storage.png" />
+<img width="45%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/sprint%204/diagrama%20de%20la%20feature%20local%20storage.png" />
 
 ---
 
@@ -968,9 +968,9 @@ This prevents previous-user session data from leaking into a new session.
 
 ###### Diagram
 
-<img width="45%" alt="https://github.com/Team23-ISIS3510/.github/blob/main/sprint%204/diagrama%20de%20la%20feature%20local%20storage.png" />
 
 
+<img width="45%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/sprint%204/multithreading%201.png" />
 
 ---
 
@@ -985,6 +985,9 @@ This prevents previous-user session data from leaking into a new session.
 | **Threading model** | `_uiState.value` is always assigned on **`Dispatchers.Main`** after `withContext(Dispatchers.IO)` returns. `StateFlow` is internally thread-safe, but assigning on the main thread ensures Compose recomposition is triggered without needing `Dispatchers.Main.immediate` workarounds. Collectors on the UI side always receive emissions on the main thread via `collectAsState()`. |
 | **Error handling** | `HistoryUiState` is a sealed class with `Loading`, `Success(sessions, stats, uniqueCourses, isFromCache)`, and `Error(message, retryAction)` subclasses. The ViewModel always emits `Loading` first, then transitions to `Success` or `Error`. `isFromCache = true` triggers the orange "Showing saved data" badge in the UI. This provides a clear state machine that the composable switches on exhaustively, preventing any partially-rendered state. |
 | **Code location** | `features/history/presentation/HistoryViewModel.kt` → `_uiState`, `uiState`, `filterState` · `features/history/presentation/HistoryScreen.kt` → `val state by viewModel.uiState.collectAsState()` |
+
+
+<img width="45%" alt="image" src="https://github.com/Team23-ISIS3510/.github/blob/main/sprint%204/multithreading%202.png" />
 
 ---
 ##### 3.2.5 Caching Strategies
