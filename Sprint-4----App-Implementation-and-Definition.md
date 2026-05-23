@@ -232,6 +232,51 @@ Cualquier evento que llame a `notifyListeners()` en `HomeController` —carga de
 
 **Criterio de éxito (a medir en profiling):** menos muestras de CPU en `recommendedCourses`, `List.sort` y creación de `Map` durante búsqueda o rebuilds repetidos; frames más estables al teclear en el campo de búsqueda.
 
+#### Profiling Before Optimization
+
+> Escenario: enfocar el buscador del Home y **escribir/borrar de forma continua durante ~10 s**, forzando rebuilds repetidos del árbol de widgets.
+
+| Metric | Value |
+|---|---|
+| CPU Usage | Flame chart dominado por la cadena `drawFrame` → `WidgetsBinding.drawFrame` → `BuildOwner.buildScope` → `Element.rebuild` con trabajo recurrente en `PipelineOwner.flushLayout` y `Element.update`: **4424 muestras / 1.6 s** a 2754 Hz (sampling depth 130) |
+| Memory Usage | Hotspots de asignaciones temporales (`Map`, `List`, `Map.entries`) visibles en la vista "Find CPU Hotspots (Callback Sample)" de Android Studio (7 threads activos) — presión sobre el GC en cada tecla |
+| Render Time | Coste de `build` elevado en cada keystroke: el getter `recommendedCourses` ejecuta `Map` aux + `sort` + `take(3)` + `map → toList` por cada rebuild |
+| Other | `recommendedCourses` se recomputa una vez por `notifyListeners()` aunque `_sessions` y `_allCourses` no hayan cambiado durante la sesión de búsqueda |
+
+##### Evidence
+- Screenshot: `microptimizations_2_before/Screenshot 2026-05-22 210845.png` (Android Studio Profiler — Find CPU Hotspots / Callback Sample), `Screenshot 2026-05-22 210945.png` (Flutter DevTools CPU Flame Chart — 4424 samples en 1.6 s)
+- Video: —
+- Profiling Tool Used: Flutter DevTools (CPU Profiler) y Android Studio Profiler (CPU Hotspots / Callback Sample) durante un test de tipeo/borrado continuo de ~10 s en el buscador de Home
+
+---
+
+#### Code Snippet Before
+
+```dart
+// CODE HERE
+```
+
+---
+
+#### Code Snippet After
+
+```dart
+// CODE HERE
+```
+
+---
+
+#### Profiling After Optimization
+
+| Metric       | Before | After | Improvement |
+| ------------ | ------ | ----- | ----------- |
+| CPU Usage    | 4424 samples / 1.6 s en flame chart durante 10 s de tipeo (buildScope / Element.rebuild dominantes) |        |             |
+| Memory Usage | Asignaciones recurrentes de `Map`/`List`/entries por rebuild (hotspots en 7 threads) |        |             |
+| Render Time  | `build` costoso por recomputación de `recommendedCourses` por tecla |        |             |
+| Other        | `recommendedCourses` se recalcula en cada `notifyListeners()` sin cambios reales en sesiones/cursos |        |             |
+
+---
+
 ### Micro-optimization  3 — Rebuilds acotados en Home
 
 #### Context
