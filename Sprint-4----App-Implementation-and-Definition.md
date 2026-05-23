@@ -59,11 +59,7 @@ Calico is a **centralized peer-tutoring marketplace** that replaces informal neg
 
 ### 1.6 Revenue Model
 
-| Stream | Description |
-|--------|-------------|
-|  |  |
-| |  |
-|  |  |
+Calico generates revenue through a **commission-based model** applied to each successfully completed tutoring session. The platform retains a **15% service fee** from the total session price paid by the student, while the remaining 85% is transferred directly to the tutor. This model aligns incentives: tutors earn more by delivering high-quality sessions that encourage repeat bookings, and the platform scales its revenue naturally with transaction volume. No subscription fees or upfront costs are charged to either party, lowering the barrier to adoption. Future revenue streams may include **promoted tutor listings** (featured profiles in search results) and **analytics dashboards** for tutors (premium insights on booking patterns and student preferences). During the initial launch phase, all commissions are waived to accelerate user acquisition and marketplace liquidity.
 
 ---
 
