@@ -259,9 +259,9 @@ Cualquier evento que llame a `notifyListeners()` en `HomeController` —carga de
 
 #### Code Snippet After
 
-```dart
-// CODE HERE
-```
+<img width="968" height="356" alt="image" src="https://github.com/user-attachments/assets/d5979f77-671e-46c9-98a6-3c16acd9c85a" />
+<img width="1066" height="571" alt="image" src="https://github.com/user-attachments/assets/0f9fb905-c49c-4ca8-9264-34ca948f0864" />
+
 
 ---
 
