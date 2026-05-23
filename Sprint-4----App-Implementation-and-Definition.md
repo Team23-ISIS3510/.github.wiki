@@ -692,26 +692,211 @@ The only trade-off is slightly more code (`item` and `items`), but the performan
 
 ### 3.1.1 Features Summary
 
-| Feature ID | Feature Name | Team Member | Sprint | Category | Owner
-| ---------- | ------------ | ----------- | ------ | -------- |--------|
-|            |              |             |        |          |        |
-|            |              |             |        |          |        |
+| Feature ID | Feature Name | Team Member | Sprint | Category | Owner |
+| ---------- | ------------ | ----------- | ------ | -------- | ----- |
+| FF001 | Courses Catalog Browser with Favorites & Offline Mode | Maria Lucia Benavides Domínguez | 4 | Courses · Local storage · Multi-threading | Maria Lucia Benavides Domínguez |
+| FF002 | Tutor Search with Filters | Paola Catherine Jimenez Jaque | 4 | Tutor discovery · Caching | Paola Catherine Jimenez Jaque |
 
 ---
-## New Feature: 
+## New Feature: Courses Catalog Browser with Favorites & Offline Mode
+> Implemented by Maria Lucia Benavides Domínguez
+
 ### Feature Description
+
+A dedicated **Courses screen** reachable from the bottom navigation bar that gives the student a fast, personal view of every course in the catalog. The screen is built around three ideas:
+
+1. **A favorites strip on top** — the student can heart any course to pin it in a horizontal carousel. The strip is sorted by **how long it has been since the student had a tutoring session in that course** (BQ6), so the most "neglected" favorite appears first and the screen acts as a gentle nudge to re-book.
+2. **A searchable list of every course** below — typing in the search bar filters the list in real time by name or course code.
+3. **Works offline** — opening the screen after the API is unreachable still shows the catalog, the favorites strip, and the recency labels exactly as they were the last time the device had internet.
+
+The screen also coexists with a trimmed Home view: Home now shows only "4 of your most recent courses" with a *See all courses* link, while the full catalog and the discovery experience live in this view.
+
+The feature combines three implementation pillars worth documenting on their own:
+
+- **Multi-threading** so the screen stays at 60 fps even when the student has hundreds of past sessions.
+- **Local storage** at three layers (in-memory LRU, SQLite, SharedPreferences) so the data is always available without re-hitting the network.
+- **Eventual connectivity** (already covered in `4.1.3 Course Search Screen`) so reconnects refresh the screen silently.
 
 ---
 
 #### 3.1.2 Multi-threading
 
+##### What it does
+
+Opening the Courses screen triggers three kinds of CPU work that, naively done, would all land on the **UI thread** and risk dropped frames while the spinner is still fading out:
+
+1. Walking the student's full session history to compute, per course, "how many days since the last session" (the answer to BQ6).
+2. Sorting the favorite courses by that recency so the strip is ordered.
+3. Filtering the full catalog by the active search query when the student types.
+
+The Flutter app pushes all three pieces of work off the main thread using **Dart Isolates** (background workers with their own memory heap, accessed through the high-level `compute()` helper from `package:flutter/foundation.dart`) and protects keystroke handling with a **debounce timer** so a fast typist doesn't fire one isolate per character.
+
+##### Strategy 1 — Isolate for BQ6 + favorites sort (`compute()`)
+
+| Field | Detail |
+|-------|--------|
+| **How it works** | When `_loadData()` resolves the parallel network calls (`Future.wait([getCourses, getStudentSessions])`), the screen calls `prepareCoursesViewInIsolate(sessions, favoriteIds, allCourses)`. That function spawns a background isolate via `compute()`, which runs the pure-Dart function `CourseSessionRecency.daysSinceLastSessionByCourse` and sorts the favorite course IDs by recency. The isolate returns a small serializable object (`CoursesViewSnapshot` — a `Map<courseId,int>` plus a `List<String>` of sorted favorite IDs). On the main thread, that list of IDs is re-bound to `CourseEntity` objects via an O(n) hash lookup before `setState()`. |
+| **Why this over alternatives** | Doing this on the main thread is fine for a small history but becomes risky at scale — a single linear scan of, say, 1,000 sessions plus a string-key sort can blow past the 16 ms frame budget on weaker phones and cause visible jank exactly when the user is staring at the just-faded spinner. Spawning a `Future.microtask` would still execute on the main isolate's event loop and therefore still block frames. `compute()` is the idiomatic Flutter answer: it uses a real OS thread and the API is one function call. |
+| **Threading model** | The function called inside `compute()` is a top-level pure function (`_computeCoursesViewSnapshot`) so the VM can serialize it across the isolate boundary. Only primitives cross the wire: `List<SessionEntity>`, `Set<String>` of favorite IDs, and two parallel `List<String>` arrays for course `id` and `name`. `CourseEntity` objects never cross — the main thread re-resolves IDs to entities locally, which is cheaper than re-serializing them back. |
+| **Stale-result handling** | A monotonic `int _snapshotSeq` is bumped before each call and captured by the future. When the isolate resolves, the result is dropped if `seq != _snapshotSeq` — this discards a slow snapshot whose newer sibling (e.g. triggered by a favorites toggle) has already completed. |
+| **Edge-case fast path** | When there are no favorites *and* no sessions, the function short-circuits on the main thread without paying the ~1–2 ms isolate spawn cost. |
+| **Where it lives** | Service: `lib/features/home/domain/services/courses_view_snapshot_isolate.dart` · Domain logic invoked inside the isolate: `lib/features/home/domain/services/course_session_recency.dart` · Caller: `lib/features/home/presentation/screens/courses_screen.dart` → `_runSnapshot()` |
+
+##### Strategy 2 — Isolate-backed search with debounce
+
+| Field | Detail |
+|-------|--------|
+| **How it works** | Every keystroke on the course search field triggers `_onSearchChanged(query)`. Instead of firing the filter immediately, the handler **cancels any pending `Timer?`** and schedules a new one 300 ms in the future. Only if 300 ms pass without another keystroke does `_runFilter(query)` actually call `filterCoursesInIsolate(_allCourses, query)`. The isolate runs a case-insensitive `where` on the full catalog and returns a filtered list. The same path is reused whenever the catalog is reloaded so the visible list always reflects the current query. |
+| **Why this over alternatives** | A per-keystroke isolate spawn would waste CPU on 6 throwaway filters when the student types `"calculo"` — 5 of them get discarded the instant the next character arrives. The 300 ms window matches typical inter-keystroke pauses, converting the worst case from "one isolate per character" to "one isolate per word". Running the filter on the main thread (the original implementation) was fine for tens of courses but scales poorly with a real university catalog. Doing it as a `Future.microtask` would not help — it still runs on the main isolate. |
+| **Threading model** | The actual filtering function (`_filterCourses`) is top-level so it crosses the isolate boundary. The debounce `Timer` lives on the main isolate's event loop; it does not block anything when waiting. |
+| **Stale-result handling** | A monotonic `int _searchSeq` is bumped per filter call. When the isolate resolves, the result is dropped if `seq != _searchSeq`, so a slow filter for `"cal"` never overwrites a fast filter for `"calc"`. The empty-query case skips the isolate entirely and assigns `_visibleCourses = _allCourses` synchronously — the fast path stays fast. |
+| **Lifecycle hygiene** | The debounce `Timer` is cancelled in `dispose()`. Without that, a timer firing after the widget unmounts would attempt a `setState()` on a disposed `State`, causing a Flutter assertion in debug and a leak in release. |
+| **Where it lives** | Isolate function: `lib/core/utils/course_filter_isolate.dart` (`filterCoursesInIsolate`) · Caller + debounce: `lib/features/home/presentation/screens/courses_screen.dart` → `_onSearchChanged()` + `_runFilter()` |
+
+##### Strategy 3 — `Future.wait` for parallel I/O
+
+| Field | Detail |
+|-------|--------|
+| **How it works** | Loading the screen needs two independent network calls (the catalog `GET /courses` and the student's history `GET /tutoring-sessions/student/:id`). `_loadData()` kicks them off as two `Future`s and awaits them through `Future.wait([coursesFuture, sessionsFuture])`. The two requests travel in parallel on the HTTP client; the screen waits only as long as the **slower** of the two. |
+| **Why this over alternatives** | Awaiting them sequentially would double perceived latency. `Future.wait` is the cheapest possible concurrency primitive in Dart — no threads involved, just two coexisting futures on the same event loop. |
+| **Threading model** | Both `Future`s run on the main isolate's event loop; the parallelism is at the I/O layer, not the CPU layer. The CPU work (BQ6 snapshot + search filter) gets dispatched to background isolates *after* this step. |
+| **Where it lives** | `lib/features/home/presentation/screens/courses_screen.dart` → `_loadData()` |
+
+##### Threading diagram
+
+The diagram shows what happens on the main thread vs background isolates when the user opens Courses, then immediately starts typing. UI work never blocks on CPU work.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    participant UI as Main isolate (UI)
+    participant Net as ApiClient
+    participant SnapIso as Background isolate<br/>(snapshot)
+    participant SearchIso as Background isolate<br/>(search)
+
+    UI->>Net: Future.wait([getCourses, getStudentSessions])
+    Net-->>UI: courses + sessions (parallel)
+    UI->>SnapIso: prepareCoursesViewInIsolate(...)
+    UI->>UI: render skeleton / spinner hides
+    SnapIso-->>UI: CoursesViewSnapshot (map + sorted IDs)
+    UI->>UI: setState() — favorites strip re-renders
+
+    Note over UI: user types "calc"<br/>(4 keystrokes in 200 ms)
+    UI->>UI: cancel prior Timer, start new (300 ms)
+    UI->>UI: cancel prior Timer, start new (300 ms)
+    UI->>UI: cancel prior Timer, start new (300 ms)
+    UI->>UI: cancel prior Timer, start new (300 ms)
+    Note over UI: 300 ms idle elapses
+    UI->>SearchIso: filterCoursesInIsolate(allCourses, "calc")
+    SearchIso-->>UI: filtered list
+    UI->>UI: setState() — All Courses list re-renders
+```
+
 ---
 
 ### 3.1.3 Local Storage
 
+#### What it does
+
+The Courses screen needs three pieces of state to render without a network call:
+1. **The catalog of courses** — the list of every course offered.
+2. **The student's full session history** — required to compute the per-course recency for BQ6 and to sort the favorites strip.
+3. **The list of favorite course IDs** — the student's personal pinning state.
+
+Each piece of state has a different shape, a different update frequency, and a different sensitivity to staleness, so each one uses a different storage technology. Reads always start from the **fastest** tier and fall back through slower tiers until data is found. Writes happen on the **success path of the network call** — there is no separate background sync.
+
+#### Storage layers at a glance
+
+| Technology | Feature / data stored | Why chosen | Access pattern | Persistence / invalidation |
+|------------|----------------------|------------|----------------|----------------------------|
+| **In-memory LRU cache** | Course catalog (1 row, fixed key `'all'`); student session list (keyed by `studentId`) | Sub-millisecond reads on warm navigation (Home → Courses → back). Bounded memory via `maxSize`; built-in TTL avoids serving stale data within the same session. | Read first on every repository call; populated on every successful API response and on every L2 (SQLite) read; dropped on pull-to-refresh. | Lives in process memory; lost on app restart. TTL: 10 minutes for the catalog (`CourseRepositoryImpl`), tuned for sessions in `HomeRemoteMemoryCachePolicy`. |
+| **SQLite (sqflite)** | Same catalog and same session history, serialized as JSON payloads in two single-row-per-key tables: `cache_courses_catalog` and `cache_student_sessions_full` | Survives app restarts, runs out of process memory, can hold an arbitrarily large catalog and history without blowing up RAM. Simple primary-key lookup is O(log n) and never blocks the UI thread when used via `await`. | Written on every successful API response. Read **only when the L1 cache is empty AND the API call fails** — that is, exactly the offline-cold-start path. | Persists across restarts; overwritten in place (`INSERT OR REPLACE`) by the next successful fetch. Wiped wholesale by `AppDatabaseService.clearAll()` (called on logout). |
+| **SharedPreferences** | Favorite course IDs (`favorite_course_ids`, a `List<String>`) | Tiny, scalar payload that needs to survive restarts and be readable instantly without async I/O on the hot path. Already supported by the app for other simple preferences (motion alerts, etc.). | Loaded once on screen entry; mirrored in an in-memory `Set<String>` so toggles are O(1) reads. Writes happen on every favorite toggle, best-effort. | Persists across restarts. There is no TTL — favorites are intentionally permanent until the student removes them. |
+
+#### Strategy 1 — L1 in-memory LRU cache
+
+| Field | Detail |
+|-------|--------|
+| **Data structure** | `LRUCache<String, List<CourseEntity>>` and `LRUCache<String, List<SessionEntity>>`. Both are static, so the cache outlives widget rebuilds and is shared between Home and Courses. |
+| **Eviction / TTL** | Least-Recently-Used eviction once `maxSize` is exceeded, plus a per-entry TTL. Catalog: `maxSize=1`, `ttl=10 min`. Sessions: tuned in `HomeRemoteMemoryCachePolicy`. |
+| **Why static** | A new repository instance is created every time a screen rebuilds. If the cache lived on the instance, the cache would die with the screen and nothing would ever hit. Static fields persist for the lifetime of the process. |
+| **Read policy** | Checked first inside `getCourses()` / `getStudentSessions()` — an L1 hit returns instantly with zero I/O. |
+| **Write policy** | Written on every successful API response **and** on every successful SQLite L2 read, so the next call within the TTL window stays in RAM. |
+| **Invalidation** | `CourseRepositoryImpl.invalidate()` / `SessionRepositoryImpl.invalidate(studentId)` drop L1 only. SQLite is intentionally **not** dropped — it is the safety net. |
+| **Where it lives** | `lib/core/cache/lru_cache.dart` (the data structure) · `lib/features/home/data/repositories/course_repository_impl.dart` and `lib/features/home/data/repositories/session_repository_impl.dart` (the static fields) |
+
+#### Strategy 2 — L2 SQLite cache (catalog + session history)
+
+| Field | Detail |
+|-------|--------|
+| **Schema** | Two tables, both with the same shape: a primary key, a JSON `payload TEXT`, and a `last_updated INTEGER` (epoch milliseconds). `cache_courses_catalog (id PK, payload, last_updated)` holds the full catalog under the fixed key `'all'`. `cache_student_sessions_full (student_id PK, payload, last_updated)` holds the per-student full history. Schema migrations are handled via `_dbVersion`, bumped to 3 with an `oldVersion < 3` branch that creates the new tables on devices upgrading from v2. |
+| **Why SQLite over alternatives** | SharedPreferences serializes everything into one XML file read whole into memory — a multi-row catalog would force that file to grow unbounded. Hive is overkill for a single-row-per-key table and adds another dependency. SQLite via `sqflite` is already used in the project (upcoming sessions, go-to tutor), so reusing the same singleton (`AppDatabaseService`) avoids opening a second database. |
+| **Read policy** | Read **only on the offline-cold-start path**: the repository tries the API, and only if the call throws does it attempt to read the SQLite row. If a row is found, it is decoded into entities and pushed back into L1 so subsequent calls in the same session stay in RAM. |
+| **Write policy** | Written on every successful API response via a `_safeUpsert*` helper that swallows storage errors — a transient SQLite failure must never break a successful network response. The write is `INSERT OR REPLACE`, so the row always reflects the latest snapshot. |
+| **Invalidation** | Pull-to-refresh drops the L1 LRU entry **without** touching the SQLite row, on purpose: if the forced refresh fails (e.g. the user yanked the spinner just as Wi-Fi died), the old SQLite snapshot is still the user's offline safety net. Logout calls `AppDatabaseService.clearAll()` which deletes the rows for privacy. |
+| **Why a separate `cache_student_sessions_full` table** | The existing `cache_upcoming_sessions` table only stores the **filtered future** subset. BQ6 specifically needs **past** sessions to compute "days since last session", so a second table that stores the full unfiltered list was added rather than overloading the existing one. |
+| **Concurrency** | All operations are `async` and dispatched through the `sqflite` plugin's background thread pool — the UI thread is never blocked on a database I/O. |
+| **Where it lives** | Schema + helpers: `lib/core/storage/app_database.dart` · Catalog cache wiring: `lib/features/home/data/repositories/course_repository_impl.dart` · Session cache wiring: `lib/features/home/data/repositories/session_repository_impl.dart` |
+
+#### Strategy 3 — SharedPreferences for favorites
+
+| Field | Detail |
+|-------|--------|
+| **Data structure** | A single `List<String>` under the key `favorite_course_ids`, mirrored in process memory as a `Set<String>` so reads (`isFavorite`, `ids`) are O(1) without async I/O. |
+| **Why SharedPreferences over SQLite** | The payload is tiny (course IDs only), there are no relational queries, and the access pattern is read-many-write-rarely. SharedPreferences was already used elsewhere in the app (motion alert preferences) so reusing it adds zero new dependencies. |
+| **Read policy** | Loaded once on screen entry via `FavoriteCoursesRepository.load()`; subsequent reads go straight to the in-memory `Set`. A `ValueNotifier<Set<String>>` (`changes`) lets widgets `addListener` and re-render the heart icon the instant a toggle happens. |
+| **Write policy** | `toggle(courseId)` updates the in-memory `Set` synchronously and notifies listeners on the same frame; persistence to SharedPreferences happens best-effort after. A persistence failure keeps the favorite alive in memory for the rest of the session. |
+| **Lifecycle** | Persists across restarts. No TTL — favorites are intentionally permanent. Cleared on logout for privacy. |
+| **Where it lives** | `lib/features/home/data/repositories/favorite_courses_repository.dart` |
+
+#### Read-path diagram
+
+This is the exact flow followed by `CourseRepositoryImpl.getCourses()` and `SessionRepositoryImpl.getStudentSessions()`. Both repositories implement the same three-tier remote-first pattern.
+
+```mermaid
+flowchart TD
+    Start([Repository call: getCourses or getStudentSessions])
+    L1{L1 LRU<br/>has fresh entry?}
+    Net[Call API endpoint]
+    NetOk{API succeeded?}
+    SaveBoth[Write to L1 + L2 SQLite]
+    L2{L2 SQLite<br/>row exists?}
+    Promote[Decode JSON, push back into L1]
+    Return([Return List of entities])
+    Error([Rethrow → screen shows retry UI])
+
+    Start --> L1
+    L1 -->|yes| Return
+    L1 -->|no| Net
+    Net --> NetOk
+    NetOk -->|yes| SaveBoth
+    SaveBoth --> Return
+    NetOk -->|no| L2
+    L2 -->|yes| Promote
+    Promote --> Return
+    L2 -->|no| Error
+```
+
+#### Storage anti-patterns explicitly avoided
+
+| Anti-pattern | How it was avoided |
+|--------------|--------------------|
+| Blocking the UI thread on SQLite I/O | Every `sqflite` call is `await`-ed and dispatched on the plugin's background thread pool. |
+| Letting a SQLite write failure break a successful network response | Writes go through `_safeUpsertCatalog` / `_safeUpsertSessions` which swallow exceptions. |
+| Indefinitely stale data | L1 has a real TTL; L2 is overwritten on every successful fetch. |
+| Cache amnesia on logout | `AppDatabaseService.clearAll()` wipes every cache table on logout to prevent the next user from seeing previous data. |
+| Reading the LRU on every widget rebuild | Reads are gated through repository method calls, not consumed inside `build()`. The `ValueNotifier` for favorites is the only thing that triggers UI rebuilds. |
+| Holding open SQLite connections | `AppDatabaseService` is a singleton with a single `Database?` reference and a `Completer` to serialize concurrent open requests — no connection leak. |
+
 ---
 
 ### Business Value
+
+- **Always-on browsing.** Students on weak campus Wi-Fi or in classrooms with no signal can still open the Courses screen, see their favorites, and read "Last session 3 days ago" exactly as they would online.
+- **A fast feeling app.** Offloading BQ6 + favorites sort + search to background isolates keeps the UI thread free for animations, scrolls and taps — the screen does not freeze when the student has months of session history.
+- **Re-engagement.** Sorting favorites by staleness turns the strip into a "what should I book next?" hint, directly feeding the booking-completion metrics behind BQ5.
+- **Zero new backend cost.** Both new SQLite tables and the multithreading work reuse existing endpoints (`/courses`, `/tutoring-sessions/student/:id`) — there is no schema change on the server.
+- **Private by default.** Logout wipes the SQLite cache and the SharedPreferences favorites so a shared device never leaks one student's history into another's session.
 
 ---
 
