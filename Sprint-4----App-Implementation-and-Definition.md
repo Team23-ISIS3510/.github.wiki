@@ -185,10 +185,15 @@ When loading Home, the framework immediately builds all `CourseCard` and `Sessio
 
 | Metric       | Before | After | Improvement |
 | ------------ | ------ | ----- | ----------- |
-| CPU Usage    | drawFrame / flushLayout / flushPaint dominate flame chart (4172 samples / 1.7 s) |       |             |
-| Memory Usage | 365.5 MB total · 306,677 allocations · Matrix4 = 397 instances |       |             |
-| Render Time  | Raster 76.6 ms on frame 1998 (UI Build 0.6 / Layout 0.5 / Paint 0.2 ms) |       |             |
-| Other        | Raster Jank Detected during scroll (Impeller) |       |             |
+| CPU Usage    | drawFrame / flushLayout / flushPaint dominate flame chart (4172 samples / 1.7 s) | Same rendering pipeline rooted at `drawFrame`, but much shorter: **478 samples / 1.6 s** at 1881 Hz | ~**88 % fewer CPU samples** for the same scroll scenario |
+| Memory Usage | 365.5 MB total · 306,677 allocations · Matrix4 = 397 instances | Total **~230 MB** on device · Dart heap **11.9 MB** (Allocated 18.06 MB) · **Matrix4 = 29 instances (0.5 KB)** | Matrix4 instances reduced **~13×** (397 → 29); overall device memory **~−37 %** |
+| Render Time  | Raster 76.6 ms on frame 1998 (UI Build 0.6 / Layout 0.5 / Paint 0.2 ms) | Most frames stay **< 7 ms**; worst observed frame (964) ~**17 ms** — one isolated slow frame, no sustained jank | Peak frame time **76.6 ms → ~17 ms** (~**4.5× faster**); 60 FPS average sustained |
+| Other        | Raster Jank Detected during scroll (Impeller) | No "Raster Jank Detected" warning during the scroll session | Jank eliminated on the scroll path |
+
+##### Evidence
+- Screenshot: `microptimization_1_pics_despues/image.png` (Android Studio Memory Profiler — after), `image copy.png` (Flutter Frames — 60 FPS, no sustained jank), `image copy 2.png` (CPU Profiler flame chart — 478 samples), `image copy 3.png` (Flutter DevTools Memory — Matrix4 = 29 instances)
+- Video: —
+- Profiling Tool Used: Flutter DevTools (Performance, Memory, CPU Profiler) and Android Studio Profiler (Java/Kotlin Allocations) — same Home scroll scenario as the *Before* run
 
 
 
